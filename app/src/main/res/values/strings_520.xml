@@ -32,9 +32,9 @@
     <string name="anilist_open">Open AniList</string>
     <string name="anilist_connect">Connect</string>
     <string name="anilist_paste_hint">Paste the code here</string>
-    <string name="anilist_phone_steps">Open AniList, sign in and allow Just Player Pro. AniList then shows a long code: copy it, come back here and paste it.</string>
+    <string name="anilist_phone_steps">Open AniList, sign in and allow Flow Player. AniList then shows a long code: copy it, come back here and paste it.</string>
     <string name="anilist_tv_steps">AniList has no code to type on a TV. On your phone or computer, open the page from Settings, Online info, Set up from your phone, and use its AniList part.</string>
-    <string name="anilist_setup_note">Open AniList, allow Just Player Pro, copy the long code it shows and paste it here.</string>
+    <string name="anilist_setup_note">Open AniList, allow Flow Player, copy the long code it shows and paste it here.</string>
     <string name="anilist_bad_token">That code was not accepted. Copy the whole code AniList shows and try again.</string>
     <string name="anilist_connected_as">Connected as %1$s</string>
     <string name="osd_look">Look and info card</string>

@@ -31,9 +31,9 @@
     <string name="anilist_open">開啟 AniList</string>
     <string name="anilist_connect">連結</string>
     <string name="anilist_paste_hint">在此貼上代碼</string>
-    <string name="anilist_phone_steps">開啟 AniList，登入並允許 Just Player Pro。AniList 會顯示一段長代碼：複製後回到這裡貼上。</string>
+    <string name="anilist_phone_steps">開啟 AniList，登入並允許 Flow Player。AniList 會顯示一段長代碼：複製後回到這裡貼上。</string>
     <string name="anilist_tv_steps">AniList 沒有可在電視上輸入的代碼。請在手機或電腦上從 設定、線上資訊、用手機設定 開啟頁面，使用其中的 AniList 部分。</string>
-    <string name="anilist_setup_note">開啟 AniList，允許 Just Player Pro，複製顯示的長代碼並貼到這裡。</string>
+    <string name="anilist_setup_note">開啟 AniList，允許 Flow Player，複製顯示的長代碼並貼到這裡。</string>
     <string name="anilist_bad_token">代碼未被接受。請複製 AniList 顯示的完整代碼後再試一次。</string>
     <string name="anilist_connected_as">已連線為 %1$s</string>
     <string name="osd_look">外觀和資訊卡</string>

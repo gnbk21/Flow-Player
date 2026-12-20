@@ -31,9 +31,9 @@
     <string name="anilist_open">Buka AniList</string>
     <string name="anilist_connect">Hubungkan</string>
     <string name="anilist_paste_hint">Tempel kode di sini</string>
-    <string name="anilist_phone_steps">Buka AniList, masuk, dan izinkan Just Player Pro. AniList lalu menampilkan kode panjang: salin, kembali ke sini, dan tempel.</string>
+    <string name="anilist_phone_steps">Buka AniList, masuk, dan izinkan Flow Player. AniList lalu menampilkan kode panjang: salin, kembali ke sini, dan tempel.</string>
     <string name="anilist_tv_steps">AniList tidak punya kode untuk diketik di TV. Di ponsel atau komputer, buka halaman dari Setelan, Info online, Siapkan dari ponsel, dan gunakan bagian AniList-nya.</string>
-    <string name="anilist_setup_note">Buka AniList, izinkan Just Player Pro, salin kode panjangnya, dan tempel di sini.</string>
+    <string name="anilist_setup_note">Buka AniList, izinkan Flow Player, salin kode panjangnya, dan tempel di sini.</string>
     <string name="anilist_bad_token">Kode itu tidak diterima. Salin seluruh kode yang ditampilkan AniList dan coba lagi.</string>
     <string name="anilist_connected_as">Terhubung sebagai %1$s</string>
     <string name="osd_look">Tampilan dan kartu info</string>

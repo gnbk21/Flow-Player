@@ -255,7 +255,7 @@ PIN डाले जाने तक फ़ोन पर कुछ नहीं 
     <string name="pref_adaptive_buffering">अडैप्टिव बफ़रिंग</string>
     <string name="pref_adaptive_buffering_on">मेमोरी और स्रोत के हिसाब से साइज़</string>
     <string name="pref_subtitle_folder">डाउनलोड फ़ोल्डर</string>
-    <string name="pref_subtitle_folder_default">Downloads / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Downloads / Flow Player</string>
     <string name="pref_subtitle_folder_choose">फ़ोल्डर चुनें</string>
     <string name="pref_subtitle_folder_clear">डिफ़ॉल्ट फ़ोल्डर इस्तेमाल करें</string>
     <string name="pref_subtitle_folder_failed">उस फ़ोल्डर का इस्तेमाल नहीं हो सकता।</string>
@@ -358,7 +358,7 @@ PIN डाले जाने तक फ़ोन पर कुछ नहीं 
     <string name="pref_backup_note">प्लेयर जिन फ़ोल्डरों को पढ़ सकता है, वे फ़ाइल में नहीं जा सकते — Android उनकी अनुमति सिर्फ़ इसी इंस्टॉलेशन को देता है। इंपोर्ट करने के बाद उनकी अनुमति फिर से दें।</string>
     <string name="pref_backup_exported">%1$d चीज़ें एक्सपोर्ट की गईं</string>
     <string name="pref_backup_imported">%1$d चीज़ें इंपोर्ट की गईं। कुछ के लिए प्लेयर फिर से खोलना होगा।</string>
-    <string name="pref_backup_not_ours">यह Just Player Pro की बैकअप फ़ाइल नहीं है</string>
+    <string name="pref_backup_not_ours">यह Flow Player की बैकअप फ़ाइल नहीं है</string>
     <string name="pref_backup_failed">वह फ़ाइल पढ़ी नहीं जा सकी।</string>
     <string name="pref_backup_nothing">कुछ भी नहीं चुना गया</string>
     <string name="pref_dangerous_header">बेहतर सेटिंग</string>
@@ -479,7 +479,7 @@ PIN डाले जाने तक फ़ोन पर कुछ नहीं 
     <string name="accent_fuchsia">रानी गुलाबी</string>
     <string name="accent_pink">गुलाबी</string>
     <string name="accent_slate">स्लेटी</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">वीडियो चुनें</string>
     <string name="home_search">खोजें</string>
     <string name="home_search_hint">वीडियो खोजें</string>
@@ -552,7 +552,7 @@ PIN डाले जाने तक फ़ोन पर कुछ नहीं 
     <string name="home_section_folders">फ़ोल्डर</string>
     <string name="home_section_results">नतीजे</string>
     <string name="home_grant">ऐक्सेस दें</string>
-    <string name="home_empty_permission">Just Player Pro को इस डिवाइस के वीडियो की सूची बनाने के लिए अनुमति चाहिए।\n\nकुछ भी कहीं अपलोड नहीं होता, और इसके बिना भी फ़ाइलें एक-एक करके खोली जा सकती हैं।</string>
+    <string name="home_empty_permission">Flow Player को इस डिवाइस के वीडियो की सूची बनाने के लिए अनुमति चाहिए।\n\nकुछ भी कहीं अपलोड नहीं होता, और इसके बिना भी फ़ाइलें एक-एक करके खोली जा सकती हैं।</string>
     <string name="home_empty_none">इस डिवाइस पर अभी कोई वीडियो नहीं है।\n\nऊपर वाला लिंक बटन नेटवर्क पता चलाता है, और किसी दूसरे ऐप से यहां भेजी गई कोई भी चीज़ हमेशा की तरह खुलती है।\n\nकोई फ़ोल्डर ढूंढ रहे हैं जो यहां नहीं है? यह सूची Android के अपने मीडिया इंडेक्स से आती है, और जो फ़ोल्डर उस इंडेक्स में नहीं है वह यहां नहीं दिखेगा। सेटिंग → फ़ाइल ऐक्सेस में डिवाइस पढ़ने के दो और तरीके हैं।</string>
     <string name="home_empty_folder">यह फ़ोल्डर खाली है।</string>
     <string name="home_empty_results">उस नाम से कोई वीडियो नहीं मिला।</string>

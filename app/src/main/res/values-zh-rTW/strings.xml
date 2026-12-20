@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">自動調整緩衝</string>
     <string name="pref_adaptive_buffering_on">依記憶體和來源調整大小</string>
     <string name="pref_subtitle_folder">下載資料夾</string>
-    <string name="pref_subtitle_folder_default">下載 / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">下載 / Flow Player</string>
     <string name="pref_subtitle_folder_choose">選擇資料夾</string>
     <string name="pref_subtitle_folder_clear">使用預設資料夾</string>
     <string name="pref_subtitle_folder_failed">無法使用該資料夾。</string>
@@ -355,7 +355,7 @@
     <string name="pref_backup_note">播放器可讀取的資料夾無法隨檔案轉移——Android 只會將其授予這次安裝。匯入後請重新授予。</string>
     <string name="pref_backup_exported">已匯出 %1$d 個項目</string>
     <string name="pref_backup_imported">已匯入 %1$d 個項目。部分內容需要重新開啟播放器才會生效。</string>
-    <string name="pref_backup_not_ours">這個檔案不是 Just Player Pro 備份</string>
+    <string name="pref_backup_not_ours">這個檔案不是 Flow Player 備份</string>
     <string name="pref_backup_failed">無法讀取該檔案。</string>
     <string name="pref_backup_nothing">未選擇任何項目</string>
     <string name="pref_dangerous_header">進階</string>
@@ -476,7 +476,7 @@
     <string name="accent_fuchsia">紫紅色</string>
     <string name="accent_pink">粉紅色</string>
     <string name="accent_slate">石板灰</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">選擇影片</string>
     <string name="home_search">搜尋</string>
     <string name="home_search_hint">搜尋影片</string>
@@ -549,7 +549,7 @@
     <string name="home_section_folders">資料夾</string>
     <string name="home_section_results">搜尋結果</string>
     <string name="home_grant">允許存取</string>
-    <string name="home_empty_permission">Just Player Pro 需要權限才能列出這部裝置上的影片。\n\n不會上傳任何內容；即使不授予權限，仍可逐一開啟檔案。</string>
+    <string name="home_empty_permission">Flow Player 需要權限才能列出這部裝置上的影片。\n\n不會上傳任何內容；即使不授予權限，仍可逐一開啟檔案。</string>
     <string name="home_empty_none">這部裝置上還沒有影片。\n\n上方的連結按鈕可播放網路位址，其他應用程式傳送到這裡的內容也會照常開啟。\n\n找不到某個資料夾嗎？這份清單來自 Android 本身的媒體索引，不在索引中的資料夾不會顯示。「設定 → 檔案存取」提供另外兩種讀取裝置的方式。</string>
     <string name="home_empty_folder">這個資料夾是空的。</string>
     <string name="home_empty_results">沒有符合這個名稱的影片。</string>

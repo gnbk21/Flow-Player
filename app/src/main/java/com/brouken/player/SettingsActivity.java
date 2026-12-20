@@ -911,7 +911,7 @@ public class SettingsActivity extends AppCompatActivity {
             preference.setOnPreferenceClickListener(clicked -> {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/Zain-Imam")));
+                            Uri.parse("https://github.com/Zain-Imam/just-player-pro/tree/v5.5.0")));
                 } catch (Exception ignored) {
                     // no browser, as on some TVs
                 }
@@ -1221,10 +1221,10 @@ public class SettingsActivity extends AppCompatActivity {
                 });
             }
 
-            final Preference update = findPreference("checkUpdate");
-            if (update != null) {
-                update.setOnPreferenceClickListener(clicked -> {
-                    new Updater(requireActivity()).check(false);
+            final Preference discovery = findPreference("flowDiscovery");
+            if (discovery != null) {
+                discovery.setOnPreferenceClickListener(clicked -> {
+                    FlowDiscovery.show(requireActivity());
                     return true;
                 });
             }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="flow_discovery">Find Flow servers</string>
+    <string name="flow_discovery_summary">Private experiment · Search this network for 12 seconds without sending credentials.</string>
+    <string name="flow_searching">Looking for nearby servers…</string>
+    <string name="flow_scan_empty">No announcements found. Check that Flow is running on LAN and that Wi-Fi or VPN settings allow local traffic.</string>
+    <string name="flow_scan_error">Discovery unavailable. Check local network permissions.</string>
+    <string name="flow_untrusted">These addresses are unverified. Confirm the address on your PC before using it. You can also scan the Play on phone QR or open the LAN address from Flow in a browser.</string>
+    <string name="flow_upstream">Based on Just Player Pro 5.5.0</string>
+</resources>

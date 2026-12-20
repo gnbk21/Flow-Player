@@ -255,7 +255,7 @@ Tidak ada yang ditampilkan di ponsel sampai PIN dimasukkan. Halaman berhenti saa
     <string name="pref_adaptive_buffering">Buffering adaptif</string>
     <string name="pref_adaptive_buffering_on">Diukur dari memori dan sumber</string>
     <string name="pref_subtitle_folder">Folder unduhan</string>
-    <string name="pref_subtitle_folder_default">Unduhan / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Unduhan / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Pilih folder</string>
     <string name="pref_subtitle_folder_clear">Gunakan folder default</string>
     <string name="pref_subtitle_folder_failed">Folder itu tidak bisa dipakai.</string>
@@ -355,7 +355,7 @@ URL yang Anda buka lewat jaringan diingat agar bisa dibuka lagi tanpa mengetik u
     <string name="pref_backup_note">Folder yang boleh dibaca pemutar tidak bisa dibawa dalam file — Android memberikannya ke instalasi ini. Berikan lagi setelah mengimpor.</string>
     <string name="pref_backup_exported">%1$d item diekspor</string>
     <string name="pref_backup_imported">%1$d item diimpor. Sebagian perlu pemutar dibuka ulang.</string>
-    <string name="pref_backup_not_ours">File itu bukan cadangan Just Player Pro</string>
+    <string name="pref_backup_not_ours">File itu bukan cadangan Flow Player</string>
     <string name="pref_backup_failed">File itu tidak bisa dibaca.</string>
     <string name="pref_backup_nothing">Tidak ada yang dipilih</string>
     <string name="pref_dangerous_header">Lanjutan</string>
@@ -476,7 +476,7 @@ Add-on 1 sudah disetel ke add-on resmi OpenSubtitles, yang langsung berfungsi. S
     <string name="accent_fuchsia">Fusia</string>
     <string name="accent_pink">Merah muda</string>
     <string name="accent_slate">Abu kebiruan</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Pilih video</string>
     <string name="home_search">Cari</string>
     <string name="home_search_hint">Cari video</string>
@@ -549,7 +549,7 @@ Add-on 1 sudah disetel ke add-on resmi OpenSubtitles, yang langsung berfungsi. S
     <string name="home_section_folders">Folder</string>
     <string name="home_section_results">Hasil</string>
     <string name="home_grant">Izinkan akses</string>
-    <string name="home_empty_permission">Just Player Pro memerlukan izin untuk menampilkan daftar video di perangkat ini.\n\nTidak ada yang diunggah ke mana pun, dan file tetap bisa dibuka satu per satu tanpa izin ini.</string>
+    <string name="home_empty_permission">Flow Player memerlukan izin untuk menampilkan daftar video di perangkat ini.\n\nTidak ada yang diunggah ke mana pun, dan file tetap bisa dibuka satu per satu tanpa izin ini.</string>
     <string name="home_empty_none">Belum ada video di perangkat ini.\n\nTombol link di atas memutar alamat jaringan, dan apa pun yang dikirim ke sini dari aplikasi lain terbuka seperti biasa.\n\nMencari folder yang tidak ada di sini? Daftar ini berasal dari indeks media Android sendiri, dan folder yang tidak ada di indeks itu tidak akan muncul. Setelan → Akses file menawarkan dua cara lain untuk membaca perangkat.</string>
     <string name="home_empty_folder">Folder ini kosong.</string>
     <string name="home_empty_results">Tidak ada video yang cocok.</string>

@@ -45,8 +45,8 @@ public final class YtDlp {
     private static final long CHECK_EVERY_MS = TimeUnit.HOURS.toMillis(24);
 
     private static final String PYTHON = "3.14.9";
-    private static final String PACK_BASE =
-            "https://github.com/Zain-Imam/just-player-pro-runtime/releases/download/python-" + PYTHON + "/";
+    private static final String PACK_BASE = "";
+
     // fixed per app version, so a changed pack is refused
     private static final Map<String, String> PACK_SHA256 = new HashMap<>();
 
@@ -141,6 +141,7 @@ public final class YtDlp {
     }
 
     public static void install(final Context context, final Progress progress) throws IOException {
+        if (PACK_BASE.isEmpty()) throw new IOException("Runtime unavailable in this preview");
         final File root = root(context);
         //noinspection ResultOfMethodCallIgnored
         root.mkdirs();

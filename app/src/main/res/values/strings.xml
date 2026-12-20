@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Just Player Pro</string>
+    <string name="app_name" translatable="false">Flow Player</string>
     <string name="video_resize_16_9" translatable="false">16:9</string>
     <string name="video_resize_4_3" translatable="false">4:3</string>
     <string name="video_resize_16_10" translatable="false">16:10</string>
@@ -273,7 +273,7 @@ Nothing is shown on the phone until the PIN is entered. The page stops when you 
     <string name="pref_adaptive_buffering">Adaptive buffering</string>
     <string name="pref_adaptive_buffering_on">Sized from memory and the source</string>
     <string name="pref_subtitle_folder">Download folder</string>
-    <string name="pref_subtitle_folder_default">Downloads / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Downloads / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Choose a folder</string>
     <string name="pref_subtitle_folder_clear">Use the default folder</string>
     <string name="pref_subtitle_folder_failed">Can\'t use that folder.</string>
@@ -376,7 +376,7 @@ URLs you open over the network are remembered so you can return to them without 
     <string name="pref_backup_note">The folders the player may read cannot travel in a file — Android grants those to this installation. Grant them again after importing.</string>
     <string name="pref_backup_exported">Exported %1$d things</string>
     <string name="pref_backup_imported">Imported %1$d things. Some of it needs the player reopened.</string>
-    <string name="pref_backup_not_ours">That file is not a Just Player Pro backup</string>
+    <string name="pref_backup_not_ours">That file is not a Flow Player backup</string>
     <string name="pref_backup_failed">Can\'t read that file.</string>
     <string name="pref_backup_nothing">Nothing was chosen</string>
     <string name="pref_backup_network">Network connections</string>
@@ -512,7 +512,7 @@ Addon 1 comes set to the official OpenSubtitles addon, which works as-is. The ot
     <string name="accent_pink">Pink</string>
     <string name="accent_slate">Slate</string>
 
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Choose a video</string>
     <string name="home_search">Search</string>
     <string name="home_search_hint">Search videos</string>
@@ -604,7 +604,7 @@ Addon 1 comes set to the official OpenSubtitles addon, which works as-is. The ot
     <string name="playback_connection_failed">Could not reach the video</string>
     <string name="playback_connection_help">Check your internet connection or media server, then open the video again.</string>
     <string name="home_grant">Allow access</string>
-    <string name="home_empty_permission">Just Player Pro needs permission to list the videos on this device.\n\nNothing is uploaded anywhere, and files can still be opened one at a time without it.</string>
+    <string name="home_empty_permission">Flow Player needs permission to list the videos on this device.\n\nNothing is uploaded anywhere, and files can still be opened one at a time without it.</string>
     <string name="home_empty_none">No videos on this device yet.\n\nThe link button above plays a network address, and anything sent here from another app opens as usual.\n\nExpecting a folder that is not here? This list comes from Android\'s own index of media, and a folder missing from that index will not appear. Settings → File access offers two other ways of reading the device.</string>
     <string name="home_empty_folder">This folder is empty.</string>
     <string name="home_empty_results">No videos match that name.</string>

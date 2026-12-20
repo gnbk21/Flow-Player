@@ -255,7 +255,7 @@ và nhập mã PIN này khi được hỏi:
     <string name="pref_adaptive_buffering">Bộ đệm thích ứng</string>
     <string name="pref_adaptive_buffering_on">Theo bộ nhớ và nguồn phát</string>
     <string name="pref_subtitle_folder">Thư mục tải xuống</string>
-    <string name="pref_subtitle_folder_default">Downloads / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Downloads / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Chọn thư mục</string>
     <string name="pref_subtitle_folder_clear">Dùng thư mục mặc định</string>
     <string name="pref_subtitle_folder_failed">Không dùng được thư mục đó.</string>
@@ -355,7 +355,7 @@ Các URL bạn mở qua mạng sẽ được ghi nhớ để bạn quay lại m�
     <string name="pref_backup_note">Các thư mục mà trình phát được đọc không thể chuyển qua tệp — Android chỉ cấp quyền đó cho bản cài đặt này. Hãy cấp lại sau khi nhập.</string>
     <string name="pref_backup_exported">Đã xuất %1$d mục</string>
     <string name="pref_backup_imported">Đã nhập %1$d mục. Một số mục cần mở lại trình phát.</string>
-    <string name="pref_backup_not_ours">Tệp đó không phải bản sao lưu Just Player Pro</string>
+    <string name="pref_backup_not_ours">Tệp đó không phải bản sao lưu Flow Player</string>
     <string name="pref_backup_failed">Không đọc được tệp đó.</string>
     <string name="pref_backup_nothing">Chưa chọn gì</string>
     <string name="pref_dangerous_header">Nâng cao</string>
@@ -476,7 +476,7 @@ Tiện ích 1 được đặt sẵn là tiện ích OpenSubtitles chính thức,
     <string name="accent_fuchsia">Hồng cánh sen</string>
     <string name="accent_pink">Hồng</string>
     <string name="accent_slate">Xám đá</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Chọn video</string>
     <string name="home_search">Tìm kiếm</string>
     <string name="home_search_hint">Tìm video</string>
@@ -549,7 +549,7 @@ Tiện ích 1 được đặt sẵn là tiện ích OpenSubtitles chính thức,
     <string name="home_section_folders">Thư mục</string>
     <string name="home_section_results">Kết quả</string>
     <string name="home_grant">Cấp quyền</string>
-    <string name="home_empty_permission">Just Player Pro cần quyền để liệt kê video trên thiết bị này.\n\nKhông có gì được tải lên đâu cả, và vẫn có thể mở từng tệp một mà không cần quyền này.</string>
+    <string name="home_empty_permission">Flow Player cần quyền để liệt kê video trên thiết bị này.\n\nKhông có gì được tải lên đâu cả, và vẫn có thể mở từng tệp một mà không cần quyền này.</string>
     <string name="home_empty_none">Chưa có video nào trên thiết bị này.\n\nNút liên kết ở trên phát một địa chỉ mạng, và mọi thứ được gửi tới từ ứng dụng khác vẫn mở như bình thường.\n\nKhông thấy thư mục mình cần? Danh sách này lấy từ chỉ mục phương tiện của chính Android, và thư mục nào không có trong chỉ mục đó sẽ không xuất hiện. Cài đặt → Truy cập tệp có hai cách khác để đọc thiết bị.</string>
     <string name="home_empty_folder">Thư mục này trống.</string>
     <string name="home_empty_results">Không có video khớp tên đó.</string>

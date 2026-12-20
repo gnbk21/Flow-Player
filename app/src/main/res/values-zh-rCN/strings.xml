@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">自适应缓冲</string>
     <string name="pref_adaptive_buffering_on">根据内存和片源调整大小</string>
     <string name="pref_subtitle_folder">下载文件夹</string>
-    <string name="pref_subtitle_folder_default">下载 / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">下载 / Flow Player</string>
     <string name="pref_subtitle_folder_choose">选择文件夹</string>
     <string name="pref_subtitle_folder_clear">使用默认文件夹</string>
     <string name="pref_subtitle_folder_failed">无法使用该文件夹。</string>
@@ -355,7 +355,7 @@
     <string name="pref_backup_note">播放器可读取的文件夹无法随文件迁移——Android 只将其授予此次安装。导入后请重新授权。</string>
     <string name="pref_backup_exported">已导出 %1$d 项</string>
     <string name="pref_backup_imported">已导入 %1$d 项。部分内容需要重新打开播放器才能生效。</string>
-    <string name="pref_backup_not_ours">该文件不是 Just Player Pro 备份</string>
+    <string name="pref_backup_not_ours">该文件不是 Flow Player 备份</string>
     <string name="pref_backup_failed">无法读取该文件。</string>
     <string name="pref_backup_nothing">未选择任何内容</string>
     <string name="pref_dangerous_header">高级</string>
@@ -476,7 +476,7 @@
     <string name="accent_fuchsia">紫红色</string>
     <string name="accent_pink">粉色</string>
     <string name="accent_slate">石板灰</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">选择视频</string>
     <string name="home_search">搜索</string>
     <string name="home_search_hint">搜索视频</string>
@@ -549,7 +549,7 @@
     <string name="home_section_folders">文件夹</string>
     <string name="home_section_results">搜索结果</string>
     <string name="home_grant">允许访问</string>
-    <string name="home_empty_permission">Just Player Pro 需要权限才能列出此设备上的视频。\n\n不会上传任何内容；即使不授予权限，仍可逐个打开文件。</string>
+    <string name="home_empty_permission">Flow Player 需要权限才能列出此设备上的视频。\n\n不会上传任何内容；即使不授予权限，仍可逐个打开文件。</string>
     <string name="home_empty_none">此设备上还没有视频。\n\n上方的链接按钮可播放网络地址，从其他应用发送到这里的内容也会照常打开。\n\n找不到某个文件夹？此列表来自 Android 自己的媒体索引，不在该索引中的文件夹不会显示。“设置 → 文件访问”提供了另外两种读取设备的方式。</string>
     <string name="home_empty_folder">此文件夹为空。</string>
     <string name="home_empty_results">没有与该名称匹配的视频。</string>

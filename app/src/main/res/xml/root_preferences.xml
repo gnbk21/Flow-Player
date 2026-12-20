@@ -660,7 +660,7 @@
         app:title="@string/pref_integrations_header">
 
         <PreferenceCategory
-            app:key="websites"
+            app:key="websites" app:isPreferenceVisible="false"
             app:title="@string/pref_websites_header">
 
         <Preference
@@ -814,13 +814,13 @@
             app:title="@string/app_name" />
 
         <Preference
-            app:key="checkUpdate"
-            app:summary="@string/pref_update_summary"
-            app:title="@string/pref_update" />
+            app:key="flowDiscovery"
+            app:summary="@string/flow_discovery_summary"
+            app:title="@string/flow_discovery" />
 
         <Preference
             app:key="aboutProject"
-            app:title="@string/pref_about_title"
+            app:title="@string/flow_upstream"
             app:widgetLayout="@layout/preference_widget_github" />
 
         <Preference

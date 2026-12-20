@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">تخزين مؤقت تكيّفي</string>
     <string name="pref_adaptive_buffering_on">حجمه حسب الذاكرة والمصدر</string>
     <string name="pref_subtitle_folder">مجلد التنزيل</string>
-    <string name="pref_subtitle_folder_default">التنزيلات / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">التنزيلات / Flow Player</string>
     <string name="pref_subtitle_folder_choose">اختيار مجلد</string>
     <string name="pref_subtitle_folder_clear">استخدام المجلد الافتراضي</string>
     <string name="pref_subtitle_folder_failed">تعذّر استخدام هذا المجلد.</string>
@@ -370,7 +370,7 @@
     <string name="pref_backup_note">لا يمكن نقل المجلدات المسموح للمشغّل بقراءتها داخل ملف — إذ يمنحها Android لهذا التثبيت تحديدًا. امنح الإذن لها مجددًا بعد الاستيراد.</string>
     <string name="pref_backup_exported">العناصر المُصدَّرة: %1$d</string>
     <string name="pref_backup_imported">العناصر المستورَدة: %1$d. يحتاج بعضها إلى إعادة فتح المشغّل.</string>
-    <string name="pref_backup_not_ours">هذا الملف ليس نسخة احتياطية من Just Player Pro</string>
+    <string name="pref_backup_not_ours">هذا الملف ليس نسخة احتياطية من Flow Player</string>
     <string name="pref_backup_failed">تعذّرت قراءة هذا الملف.</string>
     <string name="pref_backup_nothing">لم يتم اختيار أي شيء</string>
     <string name="pref_dangerous_header">الإعدادات المتقدمة</string>
@@ -491,7 +491,7 @@
     <string name="accent_fuchsia">فوشيا</string>
     <string name="accent_pink">وردي</string>
     <string name="accent_slate">رمادي أردوازي</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">اختر فيديو</string>
     <string name="home_search">بحث</string>
     <string name="home_search_hint">ابحث عن فيديو</string>
@@ -564,7 +564,7 @@
     <string name="home_section_folders">المجلدات</string>
     <string name="home_section_results">النتائج</string>
     <string name="home_grant">السماح بالوصول</string>
-    <string name="home_empty_permission">يحتاج Just Player Pro إلى إذن لعرض الفيديوهات الموجودة على هذا الجهاز.\n\nلا يُرفع أي شيء إلى أي مكان، ويمكن فتح الملفات واحدًا تلو الآخر من دون هذا الإذن.</string>
+    <string name="home_empty_permission">يحتاج Flow Player إلى إذن لعرض الفيديوهات الموجودة على هذا الجهاز.\n\nلا يُرفع أي شيء إلى أي مكان، ويمكن فتح الملفات واحدًا تلو الآخر من دون هذا الإذن.</string>
     <string name="home_empty_none">لا توجد فيديوهات على هذا الجهاز بعد.\n\nيشغّل زر الرابط في الأعلى عنوانًا من الشبكة، وأي شيء يُرسل إلى هنا من تطبيق آخر يُفتح كالمعتاد.\n\nهل تتوقع مجلدًا غير موجود هنا؟ تأتي هذه القائمة من فهرس الوسائط الخاص بـ Android، والمجلد الغائب عن هذا الفهرس لن يظهر. يوفّر خيار «الإعدادات ← الوصول إلى الملفات» طريقتين أخريين لقراءة محتوى الجهاز.</string>
     <string name="home_empty_folder">هذا المجلد فارغ.</string>
     <string name="home_empty_results">لا فيديوهات تطابق هذا الاسم.</string>

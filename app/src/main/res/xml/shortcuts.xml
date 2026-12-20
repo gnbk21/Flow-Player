@@ -6,7 +6,7 @@
         android:shortcutShortLabel="@string/shortcut_videos">
         <intent
             android:action="com.brouken.player.action.SHORTCUT_VIDEOS"
-            android:targetPackage="app.justplayerpro.android"
+            android:targetPackage="io.github.gnbk21.flowplayer"
             android:targetClass="com.brouken.player.PlayerActivity" />
     </shortcut>
 </shortcuts>

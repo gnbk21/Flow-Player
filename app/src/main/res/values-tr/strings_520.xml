@@ -31,9 +31,9 @@
     <string name="anilist_open">AniList’i aç</string>
     <string name="anilist_connect">Bağlan</string>
     <string name="anilist_paste_hint">Kodu buraya yapıştır</string>
-    <string name="anilist_phone_steps">AniList’i aç, giriş yap ve Just Player Pro’ya izin ver. AniList uzun bir kod gösterir: kopyala, buraya dön ve yapıştır.</string>
+    <string name="anilist_phone_steps">AniList’i aç, giriş yap ve Flow Player’ya izin ver. AniList uzun bir kod gösterir: kopyala, buraya dön ve yapıştır.</string>
     <string name="anilist_tv_steps">AniList’in televizyonda yazılacak bir kodu yok. Telefonunda ya da bilgisayarında Ayarlar, Çevrimiçi bilgiler, Telefondan kur sayfasını aç ve AniList bölümünü kullan.</string>
-    <string name="anilist_setup_note">AniList’i aç, Just Player Pro’ya izin ver, gösterilen uzun kodu kopyala ve buraya yapıştır.</string>
+    <string name="anilist_setup_note">AniList’i aç, Flow Player’ya izin ver, gösterilen uzun kodu kopyala ve buraya yapıştır.</string>
     <string name="anilist_bad_token">Bu kod kabul edilmedi. AniList’in gösterdiği kodun tamamını kopyala ve yeniden dene.</string>
     <string name="anilist_connected_as">%1$s olarak bağlı</string>
     <string name="osd_look">Görünüm ve bilgi kartı</string>

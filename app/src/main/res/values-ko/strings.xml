@@ -255,7 +255,7 @@ PIN을 입력하기 전에는 휴대전화에 아무것도 표시되지 않습�
     <string name="pref_adaptive_buffering">적응형 버퍼링</string>
     <string name="pref_adaptive_buffering_on">메모리와 소스에 맞춰 크기 조정</string>
     <string name="pref_subtitle_folder">다운로드 폴더</string>
-    <string name="pref_subtitle_folder_default">다운로드 / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">다운로드 / Flow Player</string>
     <string name="pref_subtitle_folder_choose">폴더 선택</string>
     <string name="pref_subtitle_folder_clear">기본 폴더 사용</string>
     <string name="pref_subtitle_folder_failed">그 폴더는 사용할 수 없습니다.</string>
@@ -355,7 +355,7 @@ PIN을 입력하기 전에는 휴대전화에 아무것도 표시되지 않습�
     <string name="pref_backup_note">플레이어가 읽을 수 있는 폴더는 파일로 옮길 수 없습니다 — Android가 이 설치에 권한을 부여하기 때문입니다. 가져온 후 다시 권한을 부여하세요.</string>
     <string name="pref_backup_exported">항목 %1$d개를 내보냈습니다</string>
     <string name="pref_backup_imported">항목 %1$d개를 가져왔습니다. 일부는 플레이어를 다시 열어야 적용됩니다.</string>
-    <string name="pref_backup_not_ours">Just Player Pro 백업 파일이 아닙니다</string>
+    <string name="pref_backup_not_ours">Flow Player 백업 파일이 아닙니다</string>
     <string name="pref_backup_failed">그 파일을 읽을 수 없습니다.</string>
     <string name="pref_backup_nothing">선택된 항목이 없습니다</string>
     <string name="pref_dangerous_header">고급</string>
@@ -476,7 +476,7 @@ PIN을 입력하기 전에는 휴대전화에 아무것도 표시되지 않습�
     <string name="accent_fuchsia">자홍</string>
     <string name="accent_pink">분홍</string>
     <string name="accent_slate">청회색</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">동영상 선택</string>
     <string name="home_search">검색</string>
     <string name="home_search_hint">동영상 검색</string>
@@ -549,7 +549,7 @@ PIN을 입력하기 전에는 휴대전화에 아무것도 표시되지 않습�
     <string name="home_section_folders">폴더</string>
     <string name="home_section_results">검색 결과</string>
     <string name="home_grant">액세스 허용</string>
-    <string name="home_empty_permission">Just Player Pro가 이 기기의 동영상 목록을 표시하려면 권한이 필요합니다.\n\n어떤 것도 업로드되지 않으며, 권한이 없어도 파일을 하나씩 열 수 있습니다.</string>
+    <string name="home_empty_permission">Flow Player가 이 기기의 동영상 목록을 표시하려면 권한이 필요합니다.\n\n어떤 것도 업로드되지 않으며, 권한이 없어도 파일을 하나씩 열 수 있습니다.</string>
     <string name="home_empty_none">이 기기에 아직 동영상이 없습니다.\n\n위의 링크 버튼으로 네트워크 주소를 재생할 수 있으며, 다른 앱에서 보낸 항목도 평소처럼 열립니다.\n\n찾는 폴더가 없나요? 이 목록은 Android 자체의 미디어 색인에서 가져오므로 색인에 없는 폴더는 표시되지 않습니다. 설정 → 파일 액세스에서 기기를 읽는 다른 두 가지 방법을 선택할 수 있습니다.</string>
     <string name="home_empty_folder">이 폴더는 비어 있습니다.</string>
     <string name="home_empty_results">해당 이름의 동영상이 없습니다.</string>

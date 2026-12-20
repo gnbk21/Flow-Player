@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">بافر تطبیقی</string>
     <string name="pref_adaptive_buffering_on">اندازه بر اساس حافظه و منبع</string>
     <string name="pref_subtitle_folder">پوشه بارگیری</string>
-    <string name="pref_subtitle_folder_default">بارگیری‌ها / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">بارگیری‌ها / Flow Player</string>
     <string name="pref_subtitle_folder_choose">انتخاب پوشه</string>
     <string name="pref_subtitle_folder_clear">استفاده از پوشه پیش‌فرض</string>
     <string name="pref_subtitle_folder_failed">از این پوشه نمی‌شود استفاده کرد.</string>
@@ -358,7 +358,7 @@
     <string name="pref_backup_note">پوشه‌هایی که پخش‌کننده اجازه خواندنشان را دارد در فایل منتقل نمی‌شوند — Android آن‌ها را فقط به همین نصب می‌دهد. پس از وارد کردن، دوباره اجازه دهید.</string>
     <string name="pref_backup_exported">%1$d مورد صادر شد</string>
     <string name="pref_backup_imported">%1$d مورد وارد شد. برای بخشی از آن‌ها باید پخش‌کننده دوباره باز شود.</string>
-    <string name="pref_backup_not_ours">این فایل نسخه پشتیبان Just Player Pro نیست</string>
+    <string name="pref_backup_not_ours">این فایل نسخه پشتیبان Flow Player نیست</string>
     <string name="pref_backup_failed">این فایل خوانده نشد.</string>
     <string name="pref_backup_nothing">چیزی انتخاب نشد</string>
     <string name="pref_dangerous_header">پیشرفته</string>
@@ -479,7 +479,7 @@
     <string name="accent_fuchsia">سرخابی</string>
     <string name="accent_pink">صورتی</string>
     <string name="accent_slate">سربی</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">انتخاب ویدیو</string>
     <string name="home_search">جستجو</string>
     <string name="home_search_hint">جستجوی ویدیوها</string>
@@ -552,7 +552,7 @@
     <string name="home_section_folders">پوشه‌ها</string>
     <string name="home_section_results">نتایج</string>
     <string name="home_grant">اجازه دسترسی</string>
-    <string name="home_empty_permission">برای فهرست کردن ویدیوهای این دستگاه، Just Player Pro به اجازه نیاز دارد.\n\nهیچ چیزی جایی بارگذاری نمی‌شود و بدون این اجازه هم می‌توان فایل‌ها را یکی‌یکی باز کرد.</string>
+    <string name="home_empty_permission">برای فهرست کردن ویدیوهای این دستگاه، Flow Player به اجازه نیاز دارد.\n\nهیچ چیزی جایی بارگذاری نمی‌شود و بدون این اجازه هم می‌توان فایل‌ها را یکی‌یکی باز کرد.</string>
     <string name="home_empty_none">هنوز ویدیویی در این دستگاه نیست.\n\nدکمه پیوند در بالا یک نشانی شبکه را پخش می‌کند، و هر چیزی که از برنامه دیگری به اینجا فرستاده شود طبق معمول باز می‌شود.\n\nمنتظر پوشه‌ای هستید که اینجا نیست؟ این فهرست از نمایه رسانه‌های خود Android می‌آید و پوشه‌ای که در آن نمایه نباشد نشان داده نمی‌شود. «تنظیمات ← دسترسی به فایل» دو راه دیگر برای خواندن دستگاه ارائه می‌دهد.</string>
     <string name="home_empty_folder">این پوشه خالی است.</string>
     <string name="home_empty_results">هیچ ویدیویی با این نام نیست.</string>

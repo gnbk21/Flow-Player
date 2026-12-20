@@ -31,9 +31,9 @@
     <string name="anilist_open">AniList 열기</string>
     <string name="anilist_connect">연결</string>
     <string name="anilist_paste_hint">여기에 코드를 붙여 넣으세요</string>
-    <string name="anilist_phone_steps">AniList를 열고 로그인한 뒤 Just Player Pro를 허용하세요. AniList가 긴 코드를 보여 주면 복사해서 여기로 돌아와 붙여 넣으세요.</string>
+    <string name="anilist_phone_steps">AniList를 열고 로그인한 뒤 Flow Player를 허용하세요. AniList가 긴 코드를 보여 주면 복사해서 여기로 돌아와 붙여 넣으세요.</string>
     <string name="anilist_tv_steps">AniList에는 TV에서 입력할 코드가 없습니다. 휴대폰이나 컴퓨터에서 설정, 온라인 정보, 휴대폰으로 설정 페이지를 열고 AniList 부분을 사용하세요.</string>
-    <string name="anilist_setup_note">AniList를 열고 Just Player Pro를 허용한 뒤, 보이는 긴 코드를 복사해 여기에 붙여 넣으세요.</string>
+    <string name="anilist_setup_note">AniList를 열고 Flow Player를 허용한 뒤, 보이는 긴 코드를 복사해 여기에 붙여 넣으세요.</string>
     <string name="anilist_bad_token">코드가 받아들여지지 않았습니다. AniList가 보여 주는 코드 전체를 복사해 다시 시도하세요.</string>
     <string name="anilist_connected_as">%1$s(으)로 연결됨</string>
     <string name="osd_look">모양과 정보 카드</string>

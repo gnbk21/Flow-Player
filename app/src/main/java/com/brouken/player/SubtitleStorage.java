@@ -23,7 +23,7 @@ public final class SubtitleStorage {
 
     static final String PREF_KEY_SUBTITLE_FOLDER = "subtitleFolder";
 
-    private static final String FOLDER_NAME = "Just Player Pro";
+    private static final String FOLDER_NAME = "Flow Player";
 
     private SubtitleStorage() {
     }

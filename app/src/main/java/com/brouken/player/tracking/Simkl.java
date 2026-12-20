@@ -29,7 +29,7 @@ final class Simkl implements Tracking.Service {
     static final Simkl INSTANCE = new Simkl();
 
     private static final String API = "https://api.simkl.com";
-    static final String REDIRECT = "justplayerpro://auth/simkl";
+    static final String REDIRECT = "flowplayer-gnbk21://auth/simkl";
     private static final String SCOPE = "media:read media:write";
     private static final String DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code";
 
@@ -185,7 +185,7 @@ final class Simkl implements Tracking.Service {
     private static HttpUrl.Builder url(final String path) {
         return HttpUrl.get(API + path).newBuilder()
                 .addQueryParameter("client_id", BuildConfig.SIMKL_CLIENT_ID)
-                .addQueryParameter("app-name", "justplayerpro")
+                .addQueryParameter("app-name", "flowplayer-gnbk21")
                 .addQueryParameter("app-version", BuildConfig.VERSION_NAME);
     }
 

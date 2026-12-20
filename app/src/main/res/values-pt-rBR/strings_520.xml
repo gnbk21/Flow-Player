@@ -31,9 +31,9 @@
     <string name="anilist_open">Abrir o AniList</string>
     <string name="anilist_connect">Conectar</string>
     <string name="anilist_paste_hint">Cole o código aqui</string>
-    <string name="anilist_phone_steps">Abra o AniList, entre e permita o Just Player Pro. O AniList mostra então um código longo: copie, volte aqui e cole.</string>
+    <string name="anilist_phone_steps">Abra o AniList, entre e permita o Flow Player. O AniList mostra então um código longo: copie, volte aqui e cole.</string>
     <string name="anilist_tv_steps">O AniList não tem um código para digitar na TV. No celular ou computador, abra a página em Configurações, Informações online, Configurar pelo celular, e use a parte do AniList.</string>
-    <string name="anilist_setup_note">Abra o AniList, permita o Just Player Pro, copie o código longo e cole aqui.</string>
+    <string name="anilist_setup_note">Abra o AniList, permita o Flow Player, copie o código longo e cole aqui.</string>
     <string name="anilist_bad_token">Esse código não foi aceito. Copie o código inteiro que o AniList mostra e tente de novo.</string>
     <string name="anilist_connected_as">Conectado como %1$s</string>
     <string name="osd_look">Aparência e cartão de informações</string>

@@ -31,9 +31,9 @@
     <string name="anilist_open">Mở AniList</string>
     <string name="anilist_connect">Kết nối</string>
     <string name="anilist_paste_hint">Dán mã vào đây</string>
-    <string name="anilist_phone_steps">Mở AniList, đăng nhập và cho phép Just Player Pro. AniList sẽ hiện một mã dài: sao chép, quay lại đây và dán vào.</string>
+    <string name="anilist_phone_steps">Mở AniList, đăng nhập và cho phép Flow Player. AniList sẽ hiện một mã dài: sao chép, quay lại đây và dán vào.</string>
     <string name="anilist_tv_steps">AniList không có mã để nhập trên TV. Trên điện thoại hoặc máy tính, mở trang từ Cài đặt, Thông tin trực tuyến, Thiết lập từ điện thoại, và dùng phần AniList.</string>
-    <string name="anilist_setup_note">Mở AniList, cho phép Just Player Pro, sao chép mã dài và dán vào đây.</string>
+    <string name="anilist_setup_note">Mở AniList, cho phép Flow Player, sao chép mã dài và dán vào đây.</string>
     <string name="anilist_bad_token">Mã đó không được chấp nhận. Sao chép toàn bộ mã AniList hiện ra và thử lại.</string>
     <string name="anilist_connected_as">Đã kết nối là %1$s</string>
     <string name="osd_look">Giao diện và thẻ thông tin</string>

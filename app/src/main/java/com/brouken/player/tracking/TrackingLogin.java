@@ -26,7 +26,7 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 
-// Simkl on a phone signs in through the browser, which comes back here (justplayerpro://auth/simkl).
+// Simkl on a phone signs in through the browser, which comes back here (flowplayer-gnbk21://auth/simkl).
 // Trakt always uses a code, as its new apps may only redirect to localhost; so do TVs and phones without a browser.
 public class TrackingLogin extends Activity {
 

@@ -31,9 +31,9 @@
     <string name="anilist_open">AniList खोलें</string>
     <string name="anilist_connect">जोड़ें</string>
     <string name="anilist_paste_hint">कोड यहाँ पेस्ट करें</string>
-    <string name="anilist_phone_steps">AniList खोलें, साइन इन करें और Just Player Pro को अनुमति दें। AniList एक लंबा कोड दिखाएगा: उसे कॉपी करें, यहाँ लौटें और पेस्ट करें।</string>
+    <string name="anilist_phone_steps">AniList खोलें, साइन इन करें और Flow Player को अनुमति दें। AniList एक लंबा कोड दिखाएगा: उसे कॉपी करें, यहाँ लौटें और पेस्ट करें।</string>
     <string name="anilist_tv_steps">AniList में टीवी पर टाइप करने वाला कोड नहीं है। अपने फ़ोन या कंप्यूटर पर सेटिंग्स, ऑनलाइन जानकारी, फ़ोन से सेट अप करें वाला पेज खोलें और उसका AniList हिस्सा इस्तेमाल करें।</string>
-    <string name="anilist_setup_note">AniList खोलें, Just Player Pro को अनुमति दें, दिखाया गया लंबा कोड कॉपी करें और यहाँ पेस्ट करें।</string>
+    <string name="anilist_setup_note">AniList खोलें, Flow Player को अनुमति दें, दिखाया गया लंबा कोड कॉपी करें और यहाँ पेस्ट करें।</string>
     <string name="anilist_bad_token">वह कोड स्वीकार नहीं हुआ। AniList का दिखाया पूरा कोड कॉपी करें और फिर कोशिश करें।</string>
     <string name="anilist_connected_as">%1$s के रूप में जुड़ा है</string>
     <string name="osd_look">रूप और जानकारी कार्ड</string>

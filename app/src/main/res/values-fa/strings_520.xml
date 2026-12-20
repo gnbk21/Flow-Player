@@ -31,9 +31,9 @@
     <string name="anilist_open">باز کردن AniList</string>
     <string name="anilist_connect">اتصال</string>
     <string name="anilist_paste_hint">کد را اینجا بچسبانید</string>
-    <string name="anilist_phone_steps">AniList را باز کنید، وارد شوید و به Just Player Pro اجازه دهید. AniList یک کد طولانی نشان می‌دهد: آن را کپی کنید، به اینجا برگردید و بچسبانید.</string>
+    <string name="anilist_phone_steps">AniList را باز کنید، وارد شوید و به Flow Player اجازه دهید. AniList یک کد طولانی نشان می‌دهد: آن را کپی کنید، به اینجا برگردید و بچسبانید.</string>
     <string name="anilist_tv_steps">AniList کدی برای وارد کردن روی تلویزیون ندارد. روی گوشی یا رایانه، صفحه را از تنظیمات، اطلاعات آنلاین، راه‌اندازی از گوشی باز کنید و بخش AniList آن را به کار ببرید.</string>
-    <string name="anilist_setup_note">AniList را باز کنید، به Just Player Pro اجازه دهید، کد طولانی را کپی و اینجا بچسبانید.</string>
+    <string name="anilist_setup_note">AniList را باز کنید، به Flow Player اجازه دهید، کد طولانی را کپی و اینجا بچسبانید.</string>
     <string name="anilist_bad_token">این کد پذیرفته نشد. کل کدی را که AniList نشان می‌دهد کپی کنید و دوباره امتحان کنید.</string>
     <string name="anilist_connected_as">متصل به‌عنوان %1$s</string>
     <string name="osd_look">ظاهر و کارت اطلاعات</string>

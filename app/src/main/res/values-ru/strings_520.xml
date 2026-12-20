@@ -31,9 +31,9 @@
     <string name="anilist_open">Открыть AniList</string>
     <string name="anilist_connect">Подключить</string>
     <string name="anilist_paste_hint">Вставьте код сюда</string>
-    <string name="anilist_phone_steps">Откройте AniList, войдите и разрешите Just Player Pro. AniList покажет длинный код: скопируйте его, вернитесь сюда и вставьте.</string>
+    <string name="anilist_phone_steps">Откройте AniList, войдите и разрешите Flow Player. AniList покажет длинный код: скопируйте его, вернитесь сюда и вставьте.</string>
     <string name="anilist_tv_steps">У AniList нет кода для ввода на телевизоре. На телефоне или компьютере откройте страницу из Настройки, Онлайн-информация, Настроить с телефона, и используйте её раздел AniList.</string>
-    <string name="anilist_setup_note">Откройте AniList, разрешите Just Player Pro, скопируйте длинный код и вставьте его сюда.</string>
+    <string name="anilist_setup_note">Откройте AniList, разрешите Flow Player, скопируйте длинный код и вставьте его сюда.</string>
     <string name="anilist_bad_token">Код не принят. Скопируйте весь код, который показывает AniList, и попробуйте снова.</string>
     <string name="anilist_connected_as">Подключено как %1$s</string>
     <string name="osd_look">Вид и карточка</string>

@@ -58,7 +58,7 @@ public final class PlaybackError {
     private static String details(final Activity activity, @Nullable final PlaybackException error,
                                   final String engine, @Nullable final String uri) {
         final StringBuilder text = new StringBuilder();
-        text.append("Just Player Pro ").append(BuildConfig.VERSION_NAME).append('\n')
+        text.append("Flow Player ").append(BuildConfig.VERSION_NAME).append('\n')
                 .append("Android ").append(Build.VERSION.RELEASE)
                 .append(" (API ").append(Build.VERSION.SDK_INT).append(")\n")
                 .append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n')
@@ -116,7 +116,7 @@ public final class PlaybackError {
     private static void share(final Activity activity, final String details) {
         final Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
-        intent.putExtra(Intent.EXTRA_SUBJECT, "Just Player Pro playback error");
+        intent.putExtra(Intent.EXTRA_SUBJECT, "Flow Player playback error");
         intent.putExtra(Intent.EXTRA_TEXT, details);
         try {
             activity.startActivity(Intent.createChooser(intent,

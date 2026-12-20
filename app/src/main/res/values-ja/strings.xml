@@ -255,7 +255,7 @@ PINを入力するまで、スマートフォンには何も表示されませ�
     <string name="pref_adaptive_buffering">適応型バッファリング</string>
     <string name="pref_adaptive_buffering_on">メモリとソースに応じてサイズを調整</string>
     <string name="pref_subtitle_folder">ダウンロード先フォルダ</string>
-    <string name="pref_subtitle_folder_default">ダウンロード / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">ダウンロード / Flow Player</string>
     <string name="pref_subtitle_folder_choose">フォルダを選択</string>
     <string name="pref_subtitle_folder_clear">デフォルトのフォルダを使用</string>
     <string name="pref_subtitle_folder_failed">そのフォルダは使えません。</string>
@@ -355,7 +355,7 @@ PINを入力するまで、スマートフォンには何も表示されませ�
     <string name="pref_backup_note">プレーヤーが読み取れるフォルダはファイルに含められません — Androidはこのインストールに対して権限を付与しているためです。インポート後に、もう一度許可してください。</string>
     <string name="pref_backup_exported">%1$d件をエクスポートしました</string>
     <string name="pref_backup_imported">%1$d件をインポートしました。一部はプレーヤーを開き直すと反映されます。</string>
-    <string name="pref_backup_not_ours">Just Player Proのバックアップファイルではありません</string>
+    <string name="pref_backup_not_ours">Flow Playerのバックアップファイルではありません</string>
     <string name="pref_backup_failed">そのファイルを読み込めません。</string>
     <string name="pref_backup_nothing">何も選択されていません</string>
     <string name="pref_dangerous_header">詳細設定</string>
@@ -476,7 +476,7 @@ PINを入力するまで、スマートフォンには何も表示されませ�
     <string name="accent_fuchsia">フクシア</string>
     <string name="accent_pink">ピンク</string>
     <string name="accent_slate">スレート</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">動画を選択</string>
     <string name="home_search">検索</string>
     <string name="home_search_hint">動画を検索</string>
@@ -549,7 +549,7 @@ PINを入力するまで、スマートフォンには何も表示されませ�
     <string name="home_section_folders">フォルダ</string>
     <string name="home_section_results">検索結果</string>
     <string name="home_grant">アクセスを許可</string>
-    <string name="home_empty_permission">Just Player Proがこの端末の動画を一覧表示するには、権限が必要です。\n\nどこにもアップロードされることはありません。権限がなくても、ファイルを1つずつ開くことはできます。</string>
+    <string name="home_empty_permission">Flow Playerがこの端末の動画を一覧表示するには、権限が必要です。\n\nどこにもアップロードされることはありません。権限がなくても、ファイルを1つずつ開くことはできます。</string>
     <string name="home_empty_none">この端末にはまだ動画がありません。\n\n上のリンクボタンでネットワーク上のアドレスを再生できます。他のアプリから送られたものも通常どおり開きます。\n\nフォルダが見つかりませんか？この一覧はAndroidのメディア索引から作られるため、索引にないフォルダは表示されません。「設定 → ファイルアクセス」で、端末を読み取る別の方法を2つ選べます。</string>
     <string name="home_empty_folder">このフォルダは空です。</string>
     <string name="home_empty_results">その名前の動画はありません。</string>

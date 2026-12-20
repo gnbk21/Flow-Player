@@ -31,9 +31,9 @@
     <string name="anilist_open">AniList öffnen</string>
     <string name="anilist_connect">Verbinden</string>
     <string name="anilist_paste_hint">Code hier einfügen</string>
-    <string name="anilist_phone_steps">Öffne AniList, melde dich an und erlaube Just Player Pro. AniList zeigt dann einen langen Code: Kopiere ihn, komm hierher zurück und füge ihn ein.</string>
+    <string name="anilist_phone_steps">Öffne AniList, melde dich an und erlaube Flow Player. AniList zeigt dann einen langen Code: Kopiere ihn, komm hierher zurück und füge ihn ein.</string>
     <string name="anilist_tv_steps">AniList hat keinen Code zum Eintippen am Fernseher. Öffne auf deinem Handy oder Computer die Seite aus Einstellungen, Online-Infos, Vom Handy einrichten, und nutze dort den AniList-Teil.</string>
-    <string name="anilist_setup_note">Öffne AniList, erlaube Just Player Pro, kopiere den langen Code und füge ihn hier ein.</string>
+    <string name="anilist_setup_note">Öffne AniList, erlaube Flow Player, kopiere den langen Code und füge ihn hier ein.</string>
     <string name="anilist_bad_token">Dieser Code wurde nicht angenommen. Kopiere den ganzen Code, den AniList zeigt, und versuche es erneut.</string>
     <string name="anilist_connected_as">Verbunden als %1$s</string>
     <string name="osd_look">Aussehen und Infokarte</string>

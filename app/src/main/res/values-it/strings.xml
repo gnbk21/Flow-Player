@@ -255,7 +255,7 @@ Sul telefono non viene mostrato nulla finché non inserisci il PIN. La pagina si
     <string name="pref_adaptive_buffering">Buffering adattivo</string>
     <string name="pref_adaptive_buffering_on">Dimensionato in base a memoria e sorgente</string>
     <string name="pref_subtitle_folder">Cartella download</string>
-    <string name="pref_subtitle_folder_default">Download / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Download / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Scegli una cartella</string>
     <string name="pref_subtitle_folder_clear">Usa la cartella predefinita</string>
     <string name="pref_subtitle_folder_failed">Impossibile usare quella cartella.</string>
@@ -358,7 +358,7 @@ Gli URL che apri dalla rete vengono ricordati, così puoi riaprirli senza digita
     <string name="pref_backup_note">Le cartelle leggibili dal lettore non possono viaggiare in un file — Android le concede a questa installazione. Concedile di nuovo dopo l\'importazione.</string>
     <string name="pref_backup_exported">%1$d elementi esportati</string>
     <string name="pref_backup_imported">%1$d elementi importati. Per alcuni bisogna riaprire il lettore.</string>
-    <string name="pref_backup_not_ours">Quel file non è un backup di Just Player Pro</string>
+    <string name="pref_backup_not_ours">Quel file non è un backup di Flow Player</string>
     <string name="pref_backup_failed">Impossibile leggere quel file.</string>
     <string name="pref_backup_nothing">Non hai scelto nulla</string>
     <string name="pref_dangerous_header">Avanzate</string>
@@ -479,7 +479,7 @@ L\'addon 1 è già impostato sull\'addon ufficiale di OpenSubtitles, che funzion
     <string name="accent_fuchsia">Fucsia</string>
     <string name="accent_pink">Rosa</string>
     <string name="accent_slate">Ardesia</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Scegli un video</string>
     <string name="home_search">Cerca</string>
     <string name="home_search_hint">Cerca video</string>
@@ -552,7 +552,7 @@ L\'addon 1 è già impostato sull\'addon ufficiale di OpenSubtitles, che funzion
     <string name="home_section_folders">Cartelle</string>
     <string name="home_section_results">Risultati</string>
     <string name="home_grant">Autorizza</string>
-    <string name="home_empty_permission">Just Player Pro ha bisogno del permesso per elencare i video su questo dispositivo.\n\nNon viene caricato nulla da nessuna parte, e i file si possono comunque aprire uno alla volta anche senza.</string>
+    <string name="home_empty_permission">Flow Player ha bisogno del permesso per elencare i video su questo dispositivo.\n\nNon viene caricato nulla da nessuna parte, e i file si possono comunque aprire uno alla volta anche senza.</string>
     <string name="home_empty_none">Ancora nessun video su questo dispositivo.\n\nIl pulsante link qui sopra riproduce un indirizzo di rete, e ciò che arriva qui da un\'altra app si apre come sempre.\n\nTi aspettavi una cartella che non c\'è? Questo elenco viene dall\'indice multimediale di Android, e una cartella assente da quell\'indice non comparirà. Impostazioni → Accesso ai file offre altri due modi di leggere il dispositivo.</string>
     <string name="home_empty_folder">Questa cartella è vuota.</string>
     <string name="home_empty_results">Nessun video con quel nome.</string>

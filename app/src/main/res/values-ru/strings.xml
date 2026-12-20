@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">Адаптивная буферизация</string>
     <string name="pref_adaptive_buffering_on">Размер по памяти и источнику</string>
     <string name="pref_subtitle_folder">Папка загрузок</string>
-    <string name="pref_subtitle_folder_default">Загрузки / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Загрузки / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Выбрать папку</string>
     <string name="pref_subtitle_folder_clear">Папка по умолчанию</string>
     <string name="pref_subtitle_folder_failed">Эту папку нельзя использовать.</string>
@@ -364,7 +364,7 @@ URL, открытые по сети, запоминаются, чтобы к н�
     <string name="pref_backup_note">Папки, доступные плееру, нельзя перенести в файле — Android выдаёт их этой установке. После импорта дайте доступ заново.</string>
     <string name="pref_backup_exported">Экспортировано: %1$d</string>
     <string name="pref_backup_imported">Импортировано: %1$d. Для части изменений нужно перезапустить плеер.</string>
-    <string name="pref_backup_not_ours">Это не резервная копия Just Player Pro</string>
+    <string name="pref_backup_not_ours">Это не резервная копия Flow Player</string>
     <string name="pref_backup_failed">Не удаётся прочитать этот файл.</string>
     <string name="pref_backup_nothing">Ничего не выбрано</string>
     <string name="pref_dangerous_header">Дополнительно</string>
@@ -485,7 +485,7 @@ URL, открытые по сети, запоминаются, чтобы к н�
     <string name="accent_fuchsia">Фуксия</string>
     <string name="accent_pink">Розовый</string>
     <string name="accent_slate">Сланцевый</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Выберите видео</string>
     <string name="home_search">Поиск</string>
     <string name="home_search_hint">Поиск видео</string>
@@ -558,7 +558,7 @@ URL, открытые по сети, запоминаются, чтобы к н�
     <string name="home_section_folders">Папки</string>
     <string name="home_section_results">Результаты</string>
     <string name="home_grant">Дать доступ</string>
-    <string name="home_empty_permission">Just Player Pro нужно разрешение, чтобы показать видео на этом устройстве.\n\nНичего никуда не загружается, а файлы можно открывать по одному и без него.</string>
+    <string name="home_empty_permission">Flow Player нужно разрешение, чтобы показать видео на этом устройстве.\n\nНичего никуда не загружается, а файлы можно открывать по одному и без него.</string>
     <string name="home_empty_none">На этом устройстве пока нет видео.\n\nКнопка ссылки вверху воспроизводит сетевой адрес, а всё, что отправлено сюда из другого приложения, открывается как обычно.\n\nНет нужной папки? Этот список берётся из собственного индекса медиа Android, и папка, которой нет в индексе, здесь не появится. Ещё два способа читать устройство есть в разделе Настройки → Доступ к файлам.</string>
     <string name="home_empty_folder">Эта папка пуста.</string>
     <string name="home_empty_results">Нет видео с таким названием.</string>

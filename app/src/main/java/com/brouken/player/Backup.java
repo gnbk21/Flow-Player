@@ -488,7 +488,7 @@ public final class Backup {
     public static String suggestedFileName() {
         final java.text.SimpleDateFormat day =
                 new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        return "just-player-pro-" + day.format(new java.util.Date()) + ".json";
+        return "flow-player-" + day.format(new java.util.Date()) + ".json";
     }
 
     public static List<String> partsIn(final String json) {

@@ -255,7 +255,7 @@ PIN girilene kadar telefonda hiçbir şey gösterilmez. Sayfa, aşağıdaki dü�
     <string name="pref_adaptive_buffering">Uyarlamalı arabellek</string>
     <string name="pref_adaptive_buffering_on">Belleğe ve kaynağa göre boyutlanır</string>
     <string name="pref_subtitle_folder">İndirme klasörü</string>
-    <string name="pref_subtitle_folder_default">İndirilenler / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">İndirilenler / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Klasör seç</string>
     <string name="pref_subtitle_folder_clear">Varsayılan klasörü kullan</string>
     <string name="pref_subtitle_folder_failed">O klasör kullanılamıyor.</string>
@@ -358,7 +358,7 @@ Ağ üzerinden açtığınız URL\'ler, yeniden yazmadan dönebilmeniz için hat
     <string name="pref_backup_note">Oynatıcının okuyabildiği klasörler dosyayla taşınamaz — Android bu izinleri bu kuruluma verir. İçe aktardıktan sonra izinleri yeniden verin.</string>
     <string name="pref_backup_exported">%1$d öğe dışa aktarıldı</string>
     <string name="pref_backup_imported">%1$d öğe içe aktarıldı. Bazıları için oynatıcı yeniden açılmalı.</string>
-    <string name="pref_backup_not_ours">Bu dosya bir Just Player Pro yedeği değil</string>
+    <string name="pref_backup_not_ours">Bu dosya bir Flow Player yedeği değil</string>
     <string name="pref_backup_failed">O dosya okunamadı.</string>
     <string name="pref_backup_nothing">Hiçbir şey seçilmedi</string>
     <string name="pref_dangerous_header">Gelişmiş</string>
@@ -479,7 +479,7 @@ Eklenti 1, olduğu gibi çalışan resmi OpenSubtitles eklentisine ayarlı gelir
     <string name="accent_fuchsia">Fuşya</string>
     <string name="accent_pink">Pembe</string>
     <string name="accent_slate">Arduvaz grisi</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Video seçin</string>
     <string name="home_search">Ara</string>
     <string name="home_search_hint">Videolarda ara</string>
@@ -552,7 +552,7 @@ Eklenti 1, olduğu gibi çalışan resmi OpenSubtitles eklentisine ayarlı gelir
     <string name="home_section_folders">Klasörler</string>
     <string name="home_section_results">Sonuçlar</string>
     <string name="home_grant">İzin ver</string>
-    <string name="home_empty_permission">Just Player Pro\'nun bu cihazdaki videoları listelemek için izne ihtiyacı var.\n\nHiçbir şey bir yere yüklenmez ve izin olmadan da dosyalar tek tek açılabilir.</string>
+    <string name="home_empty_permission">Flow Player\'nun bu cihazdaki videoları listelemek için izne ihtiyacı var.\n\nHiçbir şey bir yere yüklenmez ve izin olmadan da dosyalar tek tek açılabilir.</string>
     <string name="home_empty_none">Bu cihazda henüz video yok.\n\nÜstteki bağlantı düğmesi bir ağ adresini oynatır; başka bir uygulamadan buraya gönderilen her şey her zamanki gibi açılır.\n\nBurada olmayan bir klasör mü bekliyordunuz? Bu liste Android\'in kendi medya dizininden gelir ve o dizinde olmayan bir klasör görünmez. Ayarlar → Dosya erişimi, cihazı okumanın iki başka yolunu sunar.</string>
     <string name="home_empty_folder">Bu klasör boş.</string>
     <string name="home_empty_results">Bu adla eşleşen video yok.</string>

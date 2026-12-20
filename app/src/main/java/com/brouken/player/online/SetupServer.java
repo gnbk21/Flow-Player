@@ -394,9 +394,9 @@ public final class SetupServer {
     }
 
     private String lock(@Nullable final String error) {
-        final StringBuilder html = new StringBuilder(head("Just Player Pro"));
+        final StringBuilder html = new StringBuilder(head("Flow Player"));
         html.append("<div class=\"center\">" + MARK + "")
-                .append("<h1>Just Player Pro</h1>")
+                .append("<h1>Flow Player</h1>")
                 .append("<small>").append(escape(text(R.string.setup_enter_pin))).append("</small></div>");
         if (error != null) {
             html.append("<div class=\"banner bad\">").append(escape(error)).append("</div>");
@@ -412,9 +412,9 @@ public final class SetupServer {
     }
 
     private String form(@Nullable final String good, @Nullable final String bad) {
-        final StringBuilder html = new StringBuilder(head("Just Player Pro"));
+        final StringBuilder html = new StringBuilder(head("Flow Player"));
         html.append("<div class=\"center\">" + MARK + "")
-                .append("<h1>Just Player Pro</h1></div>");
+                .append("<h1>Flow Player</h1></div>");
 
         if (good != null) {
             html.append("<div class=\"banner ok\">").append(escape(text(R.string.setup_saved, good)))

@@ -255,7 +255,7 @@ No se muestra nada en el teléfono hasta que se introduce el PIN. La página se 
     <string name="pref_adaptive_buffering">Búfer adaptativo</string>
     <string name="pref_adaptive_buffering_on">Según la memoria y la fuente</string>
     <string name="pref_subtitle_folder">Carpeta de descargas</string>
-    <string name="pref_subtitle_folder_default">Descargas / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Descargas / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Elegir una carpeta</string>
     <string name="pref_subtitle_folder_clear">Usar la carpeta por defecto</string>
     <string name="pref_subtitle_folder_failed">No se puede usar esa carpeta.</string>
@@ -358,7 +358,7 @@ Las URL que abres por red se recuerdan para que puedas volver a ellas sin escrib
     <string name="pref_backup_note">Las carpetas que el reproductor puede leer no viajan en un archivo — Android las concede a esta instalación. Vuelve a concederlas tras importar.</string>
     <string name="pref_backup_exported">%1$d elementos exportados</string>
     <string name="pref_backup_imported">%1$d elementos importados. Algunos requieren reabrir el reproductor.</string>
-    <string name="pref_backup_not_ours">Ese archivo no es una copia de Just Player Pro</string>
+    <string name="pref_backup_not_ours">Ese archivo no es una copia de Flow Player</string>
     <string name="pref_backup_failed">No se puede leer ese archivo.</string>
     <string name="pref_backup_nothing">No se eligió nada</string>
     <string name="pref_dangerous_header">Avanzado</string>
@@ -479,7 +479,7 @@ El complemento 1 viene con el oficial de OpenSubtitles, que funciona tal cual. L
     <string name="accent_fuchsia">Fucsia</string>
     <string name="accent_pink">Rosa</string>
     <string name="accent_slate">Pizarra</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Elige un vídeo</string>
     <string name="home_search">Buscar</string>
     <string name="home_search_hint">Buscar vídeos</string>
@@ -552,7 +552,7 @@ El complemento 1 viene con el oficial de OpenSubtitles, que funciona tal cual. L
     <string name="home_section_folders">Carpetas</string>
     <string name="home_section_results">Resultados</string>
     <string name="home_grant">Permitir acceso</string>
-    <string name="home_empty_permission">Just Player Pro necesita permiso para mostrar los vídeos de este dispositivo.\n\nNo se sube nada a ningún sitio, y sin él aún puedes abrir archivos de uno en uno.</string>
+    <string name="home_empty_permission">Flow Player necesita permiso para mostrar los vídeos de este dispositivo.\n\nNo se sube nada a ningún sitio, y sin él aún puedes abrir archivos de uno en uno.</string>
     <string name="home_empty_none">Aún no hay vídeos en este dispositivo.\n\nEl botón de enlace de arriba reproduce una dirección de red, y lo que envíes aquí desde otra app se abre como siempre.\n\n¿Esperabas una carpeta que no aparece? Esta lista sale del índice multimedia del propio Android, y una carpeta que no esté en ese índice no aparecerá. Ajustes → Acceso a archivos ofrece otras dos formas de leer el dispositivo.</string>
     <string name="home_empty_folder">Esta carpeta está vacía.</string>
     <string name="home_empty_results">No hay vídeos con ese nombre.</string>

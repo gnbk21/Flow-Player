@@ -255,7 +255,7 @@
     <string name="pref_adaptive_buffering">Адаптивна буферизація</string>
     <string name="pref_adaptive_buffering_on">Розмір за пам’яттю та джерелом</string>
     <string name="pref_subtitle_folder">Папка завантажень</string>
-    <string name="pref_subtitle_folder_default">Завантаження / Just Player Pro</string>
+    <string name="pref_subtitle_folder_default">Завантаження / Flow Player</string>
     <string name="pref_subtitle_folder_choose">Вибрати папку</string>
     <string name="pref_subtitle_folder_clear">Папка за замовчуванням</string>
     <string name="pref_subtitle_folder_failed">Цю папку не можна використати.</string>
@@ -364,7 +364,7 @@ URL, відкриті через мережу, запам’ятовуються
     <string name="pref_backup_note">Папки, доступні плеєру, не можна перенести у файлі — Android надає їх цьому встановленню. Після імпорту надайте доступ знову.</string>
     <string name="pref_backup_exported">Експортовано: %1$d</string>
     <string name="pref_backup_imported">Імпортовано: %1$d. Частина змін потребує перезапуску плеєра.</string>
-    <string name="pref_backup_not_ours">Це не резервна копія Just Player Pro</string>
+    <string name="pref_backup_not_ours">Це не резервна копія Flow Player</string>
     <string name="pref_backup_failed">Не вдається прочитати цей файл.</string>
     <string name="pref_backup_nothing">Нічого не вибрано</string>
     <string name="pref_dangerous_header">Додатково</string>
@@ -485,7 +485,7 @@ URL, відкриті через мережу, запам’ятовуються
     <string name="accent_fuchsia">Фуксія</string>
     <string name="accent_pink">Рожевий</string>
     <string name="accent_slate">Сланцевий</string>
-    <string name="home_title">Just Player Pro</string>
+    <string name="home_title">Flow Player</string>
     <string name="home_choose">Виберіть відео</string>
     <string name="home_search">Пошук</string>
     <string name="home_search_hint">Пошук відео</string>
@@ -558,7 +558,7 @@ URL, відкриті через мережу, запам’ятовуються
     <string name="home_section_folders">Папки</string>
     <string name="home_section_results">Результати</string>
     <string name="home_grant">Надати доступ</string>
-    <string name="home_empty_permission">Just Player Pro потрібен дозвіл, щоб показати відео на цьому пристрої.\n\nНічого нікуди не вивантажується, а файли можна відкривати по одному й без нього.</string>
+    <string name="home_empty_permission">Flow Player потрібен дозвіл, щоб показати відео на цьому пристрої.\n\nНічого нікуди не вивантажується, а файли можна відкривати по одному й без нього.</string>
     <string name="home_empty_none">На цьому пристрої поки немає відео.\n\nКнопка посилання вгорі відтворює мережеву адресу, а все, що надіслано сюди з іншого застосунку, відкривається як зазвичай.\n\nНемає потрібної папки? Цей список береться з власного індексу медіа Android, і папка, якої немає в індексі, тут не з’явиться. Ще два способи читати пристрій є в розділі Налаштування → Доступ до файлів.</string>
     <string name="home_empty_folder">Ця папка порожня.</string>
     <string name="home_empty_results">Немає відео з такою назвою.</string>
