@@ -170,8 +170,14 @@ public final class MpvPlayer extends BasePlayer
             new com.brouken.player.engine.StallPatience();
     private double basePauseWait = -1;
 
+    public int flowDroppedFrames() {
+        if (mpv == null || released) return -1;
+        Integer frames = mpv.getPropertyInt("frame-drop-count");
+        return frames == null ? -1 : frames;
+    }
+
     private void holdLongerAfterStops() {
-        if (!patient) {
+        if (!patient || openingRead) {
             return;
         }
         if (basePauseWait < 0) {
@@ -179,8 +185,11 @@ public final class MpvPlayer extends BasePlayer
             basePauseWait = base == null ? 1 : base;
         }
         final boolean afterSeek = seekPending || System.nanoTime() - seekIssuedAtNs < 2_000_000_000L;
+        final Double rate = mpv.getPropertyDouble("video-bitrate");
+        final Double bytes = mpv.getPropertyDouble("demuxer-max-bytes");
         final double wait = afterSeek ? basePauseWait : Math.max(basePauseWait,
-                patience.onStall(android.os.SystemClock.elapsedRealtime()) / 1000.0);
+                patience.recoveryMs(android.os.SystemClock.elapsedRealtime(),
+                        rate == null ? 0 : rate.longValue(), bytes == null ? 0 : bytes.longValue()) / 1000.0);
         mpv.setPropertyDouble("cache-pause-wait", wait);
         if (!afterSeek) {
             Log.i(com.brouken.player.Utils.TAG, "Buffering stopped play: on again with "
@@ -206,7 +215,8 @@ public final class MpvPlayer extends BasePlayer
         this.network = options.isNetwork();
         this.streamHeaders = options.headers();
         this.maybeLive = options.isLive();
-        this.patient = network && !maybeLive;
+        this.patient = network && !maybeLive && androidx.preference.PreferenceManager
+                .getDefaultSharedPreferences(context).getBoolean("adaptiveBuffering", true);
 
         mpv = MPVLib.create(this.context);
         options.applyTo(mpv, this.context);
@@ -984,8 +994,9 @@ public final class MpvPlayer extends BasePlayer
                     }
                     break;
                 case PROP_CACHE_BUFFERING:
+                    boolean entering = value && !isBuffering;
                     isBuffering = value;
-                    if (value) {
+                    if (entering) {
                         holdLongerAfterStops();
                     }
                     if (value || seekPending) {

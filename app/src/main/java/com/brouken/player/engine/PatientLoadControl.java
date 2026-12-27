@@ -17,8 +17,15 @@ public final class PatientLoadControl implements LoadControl {
     private final StallPatience patience = new StallPatience();
     private long stallSeenAtMs = C.TIME_UNSET;
     private long goalUs;
+    private long bitrate;
+    private final long forwardBytes;
 
     public PatientLoadControl(@NonNull final LoadControl inner) {
+        this(inner, 0);
+    }
+
+    public PatientLoadControl(@NonNull LoadControl inner, long forwardBytes) {
+        this.forwardBytes = forwardBytes;
         this.inner = inner;
     }
 
@@ -32,7 +39,7 @@ public final class PatientLoadControl implements LoadControl {
         }
         if (parameters.lastRebufferRealtimeMs != stallSeenAtMs) {
             stallSeenAtMs = parameters.lastRebufferRealtimeMs;
-            goalUs = patience.onStall(stallSeenAtMs) * 1000;
+            goalUs = patience.recoveryMs(stallSeenAtMs, bitrate, forwardBytes) * 1000;
             android.util.Log.i(com.brouken.player.Utils.TAG, "Buffering stopped play: on again with "
                     + goalUs / 1_000_000 + " s held");
         }
@@ -47,6 +54,10 @@ public final class PatientLoadControl implements LoadControl {
     @Override
     public void onTracksSelected(@NonNull final Parameters parameters, @NonNull final TrackGroupArray trackGroups,
                                  @NonNull final ExoTrackSelection[] trackSelections) {
+        bitrate = 0;
+        for (ExoTrackSelection selection : trackSelections) {
+            if (selection != null) bitrate += Math.max(0, selection.getSelectedFormat().bitrate);
+        }
         inner.onTracksSelected(parameters, trackGroups, trackSelections);
     }
 

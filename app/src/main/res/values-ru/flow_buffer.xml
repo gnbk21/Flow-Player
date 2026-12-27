@@ -1,0 +1,4 @@
+<resources>
+    <string name="flow_buffer_title">Диагностика воспроизведения</string>
+    <string name="flow_buffer_summary">График буфера за минуту, остановки и пропущенные кадры. Данные остаются на устройстве.</string>
+</resources>

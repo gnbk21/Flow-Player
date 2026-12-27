@@ -131,6 +131,10 @@ public final class BufferProfile {
     }
 
     static LoadControl create(final Context context, final boolean live) {
+        return create(context, live, false);
+    }
+
+    static LoadControl create(final Context context, final boolean live, final boolean streaming) {
         final Tier tier = tierFor(context, live);
 
         final int budgetMb = heapBudgetMb(context, tier);
@@ -145,7 +149,7 @@ public final class BufferProfile {
                         tier.maxBufferMs,
                         DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
                         DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS)
-                .setBackBuffer(tier.backBufferMs, true)
+                .setBackBuffer(streaming && !live ? Math.min(5000, tier.backBufferMs) : tier.backBufferMs, !streaming || live)
                 .setTargetBufferBytes(budgetMb * 1024 * 1024)
                 .setPrioritizeTimeOverSizeThresholds(false)
                 .build();

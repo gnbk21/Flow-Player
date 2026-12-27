@@ -1,0 +1,4 @@
+<resources>
+    <string name="flow_buffer_title">Playback diagnostics</string>
+    <string name="flow_buffer_summary">Show a local 60-second buffer graph, stalls and dropped frames. Nothing is uploaded.</string>
+</resources>

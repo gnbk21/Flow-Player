@@ -238,6 +238,14 @@ public class PlayerActivity extends Activity {
     private static final int CONTROL_TYPE_PAUSE = 2;
 
     private CoordinatorLayout coordinatorLayout;
+    private FlowBufferGraph bufferGraph;
+
+    private void detachBufferGraph() {
+        if (bufferGraph != null) {
+            bufferGraph.close();
+            bufferGraph = null;
+        }
+    }
     private TextView titleView;
     private TextView metaView;
     private LinearLayout titleBar;
@@ -1561,6 +1569,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        detachBufferGraph();
         super.onDestroy();
         if (playerView == null) return;
         // only this screen's own player; a newer screen may already have one playing
@@ -2726,6 +2735,7 @@ public class PlayerActivity extends Activity {
                 sharedSession.release();
                 sharedSession = null;
             }
+            detachBufferGraph();
             player.removeListener(playerListener);
             player.clearMediaItems();
             player.release();
@@ -2861,11 +2871,12 @@ public class PlayerActivity extends Activity {
 
         final boolean live = BufferProfile.looksLive(mPrefs.mediaUri) || (web != null && web.live);
         final androidx.media3.exoplayer.LoadControl loadControl = mPrefs.adaptiveBuffering
-                ? BufferProfile.create(this, live)
+                ? BufferProfile.create(this, live, isNetworkUri)
                 : new androidx.media3.exoplayer.DefaultLoadControl();
         // a live stream wants to stay close to live, not to wait longer each time
-        playerBuilder.setLoadControl(live ? loadControl
-                : new com.brouken.player.engine.PatientLoadControl(loadControl));
+        playerBuilder.setLoadControl(live || !isNetworkUri || !mPrefs.adaptiveBuffering ? loadControl
+                : new com.brouken.player.engine.PatientLoadControl(loadControl,
+                        BufferProfile.heapBudgetMb(this, BufferProfile.tierFor(this, false)) * 1048576L));
         final boolean mpv = useMpvEngine();
         // subtitle size and position are stored per engine
         mPrefs.setSubtitleEngine(mpv ? "mpv" : "media3");
@@ -3144,6 +3155,11 @@ public class PlayerActivity extends Activity {
         }
 
         player.addListener(playerListener);
+        detachBufferGraph();
+        if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean("flowBufferGraph", false)) {
+            bufferGraph = new FlowBufferGraph(coordinatorLayout, player);
+        }
         player.prepare();
         if (askWhereToStart && !isNetworkUri) {
             askWhereToStart = false;
@@ -3327,6 +3343,7 @@ public class PlayerActivity extends Activity {
             if (player.isPlaying() && restorePlayStateAllowed) {
                 restorePlayState = true;
             }
+            detachBufferGraph();
             player.removeListener(playerListener);
             if (playerView.getPlayer() == player) {
                 playerView.setPlayer(null);
@@ -8997,7 +9014,7 @@ public class PlayerActivity extends Activity {
 
     // the player is kept across settings; only these need the file reopened
     private static final String[] REBUILD_ON_RETURN = {
-            "playbackEngine", "adaptiveBuffering", "tunneling",
+            "playbackEngine", "adaptiveBuffering", "flowBufferGraph", "tunneling",
             "decoderPriority", "mapDV7ToHevc", "convertDvToHdr10Plus",
     };
 

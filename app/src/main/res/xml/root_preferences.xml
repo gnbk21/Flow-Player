@@ -312,6 +312,12 @@
                 app:summary="@string/pref_adaptive_buffering_on"
                 app:title="@string/pref_adaptive_buffering" />
 
+            <SwitchPreferenceCompat
+                app:key="flowBufferGraph"
+                app:defaultValue="false"
+                app:summary="@string/flow_buffer_summary"
+                app:title="@string/flow_buffer_title" />
+
         </PreferenceCategory>
 
     </PreferenceScreen>
