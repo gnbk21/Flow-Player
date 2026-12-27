@@ -15,7 +15,8 @@ public final class PlaybackError {
 
     public static void show(final Activity activity, @Nullable final PlaybackException error,
                             final String engine, @Nullable final String uri) {
-        final String plain = plainly(activity, error);
+        final String plain = gone(error, uri)
+                ? activity.getString(R.string.flow_link_gone) : plainly(activity, error);
         final String details = details(activity, error, engine, uri);
 
         Utils.showFocused(new AlertDialog.Builder(activity)
@@ -25,6 +26,24 @@ public final class PlaybackError {
                 .setNegativeButton(R.string.error_code, (dialog, which) -> showCode(activity, details))
                 .setNeutralButton(R.string.error_share, (dialog, which) -> share(activity, details))
                 .create(), AlertDialog.BUTTON_POSITIVE);
+    }
+
+    private static int status(PlaybackException error) {
+        Throwable cause = error;
+        for (int i = 0; i < 6 && cause != null; i++, cause = cause.getCause()) {
+            if (cause instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
+                return ((androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) cause).responseCode;
+            }
+            int code = FlowHttpStatus.read(cause.getMessage());
+            if (code != 0) return code;
+        }
+        return 0;
+    }
+
+    static boolean gone(PlaybackException error, @Nullable String uri) {
+        if (uri == null || status(error) != 410) return false;
+        String path = android.net.Uri.parse(uri).getPath();
+        return path != null && path.startsWith("/flow/play/");
     }
 
     private static String plainly(final Activity activity, @Nullable final PlaybackException error) {
@@ -72,9 +91,11 @@ public final class PlaybackError {
         if (error != null) {
             text.append("Code: ").append(error.getErrorCodeName())
                     .append(" (").append(error.errorCode).append(")\n")
-                    .append("Message: ").append(error.getMessage()).append('\n');
+                    .append("Type: ").append(error.getClass().getSimpleName()).append('\n');
+            int status = status(error);
+            if (status != 0) text.append("HTTP ").append(status).append('\n');
             if (error.getCause() != null) {
-                text.append("Cause: ").append(error.getCause()).append('\n');
+                text.append("Cause: ").append(error.getCause().getClass().getSimpleName()).append('\n');
             }
         }
         return text.toString();

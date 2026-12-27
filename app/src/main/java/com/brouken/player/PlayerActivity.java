@@ -3789,6 +3789,13 @@ public class PlayerActivity extends Activity {
         }
         @Override
         public void onPlayerError(PlaybackException error) {
+            if (mPrefs.mediaUri != null && PlaybackError.gone(error, mPrefs.mediaUri.toString())) {
+                reconnectAttempt = -1;
+                updateLoading(false);
+                if (alive) PlaybackError.show(PlayerActivity.this, error, useMpvEngine() ? "mpv" : "media3",
+                        mPrefs.mediaUri.toString());
+                return;
+            }
             if (!pictureSeen && manifestExtractors != null
                     && error.getCause() instanceof androidx.media3.exoplayer.source.UnrecognizedInputFormatException) {
                 final String mime = manifestExtractors.manifestMime();
@@ -4357,7 +4364,7 @@ public class PlayerActivity extends Activity {
         final long now = android.os.SystemClock.elapsedRealtime();
         if (haveMedia && (alive || keptPlayingInBackground) && now - sourceRetryAtMs > SOURCE_RETRY_INTERVAL_MS) {
             sourceRetryAtMs = now;
-            Utils.log("Source error, rebuilding once: " + error.getMessage());
+            Utils.log("Source error, rebuilding once: " + error.getErrorCodeName());
             // posted, so it runs outside the failed player's listener dispatch
             coordinatorLayout.post(() -> {
                 if ((alive || keptPlayingInBackground) && player == null && haveMedia

@@ -1151,7 +1151,10 @@ public final class MpvPlayer extends BasePlayer
         final String all = complaints();
         final String said = all.toLowerCase();
         final int code;
-        if (said.contains("404") || said.contains("not found")) {
+        final int status = com.brouken.player.FlowHttpStatus.read(all);
+        if (status == 410) {
+            code = PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS;
+        } else if (status == 404 || said.contains("not found")) {
             code = PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND;
         } else if (said.contains("403") || said.contains("401")
                 || said.contains("http error")) {
@@ -1169,7 +1172,7 @@ public final class MpvPlayer extends BasePlayer
         }
 
         error = new PlaybackException(
-                all.isEmpty() ? "mpv could not open the file" : all.trim(),
+                com.brouken.player.FlowHttpStatus.reason(all),
                 null,
                 code);
         setPlaybackState(Player.STATE_IDLE);

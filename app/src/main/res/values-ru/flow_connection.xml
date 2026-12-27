@@ -1,0 +1,4 @@
+<resources>
+    <string name="flow_link_gone">Срок действия ссылки Flow истёк или доступ отозван (HTTP 410). Снова откройте фильм или серию в Flow и нажмите «Смотреть». Для длинных видео оставьте автопродление включённым.</string>
+    <string name="flow_connect">Подключиться к серверу Flow</string>
+</resources>

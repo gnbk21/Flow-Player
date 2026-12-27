@@ -1,0 +1,4 @@
+<resources>
+    <string name="flow_link_gone">This Flow link expired or was revoked (HTTP 410). Open the movie or episode in Flow and choose Play again to get a new link. Leave automatic extension enabled for long videos.</string>
+    <string name="flow_connect">Connect to Flow Server</string>
+</resources>
