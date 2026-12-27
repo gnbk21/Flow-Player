@@ -820,6 +820,10 @@
             app:title="@string/app_name" />
 
         <Preference
+            app:key="flowConnect"
+            app:title="@string/flow_connect" />
+
+        <Preference
             app:key="flowDiscovery"
             app:summary="@string/flow_discovery_summary"
             app:title="@string/flow_discovery" />

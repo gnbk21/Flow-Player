@@ -239,8 +239,13 @@ public class PlayerActivity extends Activity {
 
     private CoordinatorLayout coordinatorLayout;
     private FlowBufferGraph bufferGraph;
+    private FlowPlayback flowPlayback;
 
     private void detachBufferGraph() {
+        if (flowPlayback != null) {
+            flowPlayback.close();
+            flowPlayback = null;
+        }
         if (bufferGraph != null) {
             bufferGraph.close();
             bufferGraph = null;
@@ -3156,6 +3161,7 @@ public class PlayerActivity extends Activity {
 
         player.addListener(playerListener);
         detachBufferGraph();
+        flowPlayback = FlowPlayback.attach(this, player, mPrefs.mediaUri);
         if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
                 .getBoolean("flowBufferGraph", false)) {
             bufferGraph = new FlowBufferGraph(coordinatorLayout, player);

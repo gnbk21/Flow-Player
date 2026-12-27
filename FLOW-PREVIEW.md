@@ -4,7 +4,9 @@ Start from the [private prototype](FLOW-PRIVATE.md) at `e61186b`, derived from [
 
 ## Current boundary
 
-[FlowCapabilities](app/src/main/java/com/brouken/player/FlowCapabilities.java) interprets the proposed server contract `1.8.0-draft.1`. It has JVM tests. It is not wired into discovery, playback or a sign-in screen. The private app still has its original opt-in discovery behavior. Its package and version remain unchanged.
+[FlowCapabilities](app/src/main/java/com/brouken/player/FlowCapabilities.java) checks the server response after manual approval in the 0.2.2 private build. Settings → Connect to Flow Server accepts a root address and one-use code. Compare the displayed ID before granting access in Flow. The player keeps an in-memory credential, checks the server instance before authenticated calls and drops the credential on 401. Disconnect here clears the local association. Revoke in Flow to invalidate issued media links. The library offers search, file selection, Continue Watching, Queue and History. The shared Media3 listener also receives mpv adapter events. Pending reports are bounded in memory and conflicts stop reporting. Test both engines on hardware before publication.
+
+The separate 0.2.1 private build handles expired player links and limits error reports to status and exception types. Its server fix works independently. No automatic update or public APK has been published.
 
 | Server response | Intended behavior |
 | --- | --- |

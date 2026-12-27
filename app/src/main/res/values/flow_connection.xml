@@ -1,4 +1,14 @@
 <resources>
     <string name="flow_link_gone">This Flow link expired or was revoked (HTTP 410). Open the movie or episode in Flow and choose Play again to get a new link. Leave automatic extension enabled for long videos.</string>
     <string name="flow_connect">Connect to Flow Server</string>
+    <string name="flow_problem">Check Flow access, the server address and device approval.</string>
+    <string name="flow_code">Eight-character code</string>
+    <string name="flow_warning">Get a code from Connect phone → Flow Player devices. Use only trusted Wi-Fi. HTTP is unencrypted. Library, playback and progress access ends at server restart or after eight hours.</string>
+    <string name="flow_approve">Compare device ID %1$s with Flow and approve it on the dashboard before connecting.</string>
+    <string name="flow_disconnect">Disconnect here</string>
+    <string name="flow_items">%1$d items</string>
+    <string name="flow_more">Next page</string>
+    <string name="flow_previous">Previous page</string>
+    <string-array name="flow_sections"><item>Continue watching</item><item>Library</item><item>Queue</item><item>History</item></string-array>
+    <string name="flow_progress_error">Flow progress could not be saved. Check device access or reopen the video to use the latest position.</string>
 </resources>

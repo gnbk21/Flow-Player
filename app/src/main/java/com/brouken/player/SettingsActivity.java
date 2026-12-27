@@ -1221,6 +1221,11 @@ public class SettingsActivity extends AppCompatActivity {
                 });
             }
 
+            final Preference connect = findPreference("flowConnect");
+            if (connect != null) connect.setOnPreferenceClickListener(clicked -> {
+                FlowConnection.show(requireActivity());
+                return true;
+            });
             final Preference discovery = findPreference("flowDiscovery");
             if (discovery != null) {
                 discovery.setOnPreferenceClickListener(clicked -> {

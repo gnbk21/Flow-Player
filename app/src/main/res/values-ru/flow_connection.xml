@@ -1,4 +1,14 @@
 <resources>
     <string name="flow_link_gone">Срок действия ссылки Flow истёк или доступ отозван (HTTP 410). Снова откройте фильм или серию в Flow и нажмите «Смотреть». Для длинных видео оставьте автопродление включённым.</string>
     <string name="flow_connect">Подключиться к серверу Flow</string>
+    <string name="flow_problem">Проверьте адрес сервера и разрешение на подключение устройства.</string>
+    <string name="flow_code">Код из 8 символов</string>
+    <string name="flow_warning">Создайте код в разделе «Подключить телефон → Устройства Flow Player». Только в доверенной сети Wi-Fi. HTTP не шифруется. Доступ к библиотеке, воспроизведению и прогрессу действует 8 часов или до перезапуска сервера.</string>
+    <string name="flow_approve">Сверьте ID %1$s и разрешите подключение в веб-интерфейсе Flow.</string>
+    <string name="flow_disconnect">Отключиться</string>
+    <string name="flow_items">Записей: %1$d</string>
+    <string name="flow_more">Далее</string>
+    <string name="flow_previous">Назад</string>
+    <string-array name="flow_sections"><item>Продолжить просмотр</item><item>Библиотека</item><item>Очередь</item><item>История</item></string-array>
+    <string name="flow_progress_error">Не удалось сохранить позицию в Flow. Проверьте доступ устройства или снова откройте видео для загрузки актуальной позиции.</string>
 </resources>
