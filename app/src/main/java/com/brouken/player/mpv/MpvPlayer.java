@@ -166,7 +166,7 @@ public final class MpvPlayer extends BasePlayer
     private boolean nativeHls;
 
     // mpv resumes once cache-pause-wait seconds are in; a seek keeps the MpvOptions value
-    private final com.brouken.player.engine.StallPatience patience =
+    private com.brouken.player.engine.StallPatience patience =
             new com.brouken.player.engine.StallPatience();
     private double basePauseWait = -1;
 
@@ -174,6 +174,14 @@ public final class MpvPlayer extends BasePlayer
         if (mpv == null || released) return -1;
         Integer frames = mpv.getPropertyInt("frame-drop-count");
         return frames == null ? -1 : frames;
+    }
+
+    // Supplied before prepare, scoped to one movie in this activity.
+    private boolean retryingFlow;
+
+    public void setFlowRecovery(com.brouken.player.engine.StallPatience history, boolean retry) {
+        patience = history;
+        retryingFlow = retry;
     }
 
     private void holdLongerAfterStops() {
@@ -418,6 +426,11 @@ public final class MpvPlayer extends BasePlayer
         final long startMs = pendingStartPositionMs;
         pendingStartPositionMs = C.TIME_UNSET;
         final List<String> fileOptions = new ArrayList<>();
+        if (patient && retryingFlow && com.brouken.player.FlowStreamPolicy.isDirect(uri)) {
+            // Only a reconnect pays the initial fill cost. Keep the device's
+            // normal 2-4 s startup target and its configured cache ceiling.
+            fileOptions.add("cache-pause-initial=yes");
+        }
         // a website's separate audio stream, and YouTube's fast piece size
         if (item.localConfiguration.tag instanceof com.brouken.player.ytdlp.WebVideo.Choice) {
             fileOptions.addAll(((com.brouken.player.ytdlp.WebVideo.Choice) item.localConfiguration.tag)
@@ -454,6 +467,7 @@ public final class MpvPlayer extends BasePlayer
     }
 
     private static boolean needsHlsProbe(android.net.Uri address) {
+        if (com.brouken.player.FlowStreamPolicy.isDirect(address.toString())) return false;
         if (!"http".equalsIgnoreCase(address.getScheme()) && !"https".equalsIgnoreCase(address.getScheme())) {
             return false;
         }

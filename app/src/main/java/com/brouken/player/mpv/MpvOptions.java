@@ -155,7 +155,10 @@ public final class MpvOptions {
         mpv.setOptionString("ytdl", "no");
 
         // FFmpeg keeps the old position after a failed reconnect, so retry more errors
-        mpv.setOptionString("network-timeout", "20");
+        final boolean direct = !isLive() && uri != null
+                && com.brouken.player.FlowStreamPolicy.isDirect(uri.toString());
+        mpv.setOptionString("network-timeout", direct
+                ? Integer.toString(com.brouken.player.FlowStreamPolicy.READ_MS / 1000) : "20");
         mpv.setOptionString("stream-lavf-o", RECONNECT);
 
         applyBuffering(mpv, context);

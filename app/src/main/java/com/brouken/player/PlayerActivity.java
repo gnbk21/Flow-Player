@@ -2807,7 +2807,9 @@ public class PlayerActivity extends Activity {
             extractorsFactory = hdrTracks;
         }
         manifestExtractors = null;
-        if (web == null && mPrefs.mediaUri != null && !useMpvEngine()
+        final boolean directFlow = web == null && mPrefs.mediaUri != null
+                && FlowStreamPolicy.isDirect(mPrefs.mediaUri.toString());
+        if (!directFlow && web == null && mPrefs.mediaUri != null && !useMpvEngine()
                 && ("https".equalsIgnoreCase(mPrefs.mediaUri.getScheme())
                 || "http".equalsIgnoreCase(mPrefs.mediaUri.getScheme()))
                 && !mPrefs.mediaUri.equals(detectedManifestUri)) {
@@ -2826,6 +2828,7 @@ public class PlayerActivity extends Activity {
         // debrid links often redirect between http and https, which Media3 refuses by default
         final DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
                 .setAllowCrossProtocolRedirects(true);
+        if (directFlow) httpFactory.setReadTimeoutMs(FlowStreamPolicy.READ_MS);
         DefaultMediaSourceFactory mediaSourceFactory =
                 new DefaultMediaSourceFactory(
                         new androidx.media3.datasource.DefaultDataSource.Factory(this, httpFactory),
@@ -2853,6 +2856,7 @@ public class PlayerActivity extends Activity {
                 if (!headers.isEmpty()) {
                     DefaultHttpDataSource.Factory defaultHttpDataSourceFactory = new DefaultHttpDataSource.Factory()
                             .setAllowCrossProtocolRedirects(true);
+                    if (directFlow) defaultHttpDataSourceFactory.setReadTimeoutMs(FlowStreamPolicy.READ_MS);
                     // the data source writes its own User-Agent over these, so set it directly
                     for (final java.util.Map.Entry<String, String> header : headers.entrySet()) {
                         if ("User-Agent".equalsIgnoreCase(header.getKey())) {
@@ -2900,6 +2904,14 @@ public class PlayerActivity extends Activity {
                 Utils.log("Subtitle would not load");
                 Utils.showText(playerView, getString(R.string.subtitle_would_not_load), 3500);
             });
+            if (directFlow) {
+                final boolean retry = reconnectAttempt >= 0 && mPrefs.mediaUri.equals(flowRecoveryUri);
+                if (!retry) {
+                    flowRecoveryUri = mPrefs.mediaUri;
+                    flowPatience = new com.brouken.player.engine.StallPatience();
+                }
+                mpvPlayer.setFlowRecovery(flowPatience, retry);
+            }
             player = mpvPlayer;
             engineUi = new com.brouken.player.engine.MpvEngineUi(playerView, mPrefs, mpvPlayer);
             // overlays follow the picture as it moves inside mpv's surface
@@ -3430,7 +3442,8 @@ public class PlayerActivity extends Activity {
             if (isPlaying) {
                 reportWatching(com.brouken.player.tracking.Tracking.START);
             } else if (player != null && player.getPlaybackState() == Player.STATE_ENDED) {
-                reportWatching(com.brouken.player.tracking.Tracking.STOP);
+                reportWatching(flowInterrupted() ? com.brouken.player.tracking.Tracking.PAUSE
+                        : com.brouken.player.tracking.Tracking.STOP);
             } else if (player == null || !player.getPlayWhenReady()
                     || player.getPlaybackState() != Player.STATE_BUFFERING) {
                 reportWatching(com.brouken.player.tracking.Tracking.PAUSE);
@@ -3645,7 +3658,12 @@ public class PlayerActivity extends Activity {
                 if (player.getDuration() == C.TIME_UNSET || nearTheEnd()) {
                     onFilmEnded();
                 } else if ((pictureSeen || reconnectAttempt >= 0) && Utils.isSupportedNetworkUri(mPrefs.mediaUri)) {
-                    if (endsWhereItBrokeOff()
+                    if (flowInterrupted()) {
+                        if (!reconnectBrokenStream("partial Flow response")) {
+                            updateLoading(false);
+                            showStreamRetry(false);
+                        }
+                    } else if (endsWhereItBrokeOff()
                             || !reconnectBrokenStream("ended at " + player.getCurrentPosition() + "ms")) {
                         onFilmEnded();
                     }
@@ -4059,6 +4077,8 @@ public class PlayerActivity extends Activity {
 
     // the engine stops retrying a dropped host (mpv after about 20 s), so reopen it
     private static final long[] RECONNECT_WAITS_MS = {3_000, 10_000, 20_000, 40_000};
+    private Uri flowRecoveryUri;
+    private com.brouken.player.engine.StallPatience flowPatience;
     // which wait is next; -1 when not reconnecting
     private int reconnectAttempt = -1;
     // playing when it broke off; a film paused by hand stays paused
@@ -4067,7 +4087,13 @@ public class PlayerActivity extends Activity {
     private long brokeOffAtMs = C.TIME_UNSET;
     private static final long SAME_SPOT_MS = 3_000;
 
+    private boolean flowInterrupted() {
+        return player != null && FlowStreamPolicy.interrupted(String.valueOf(mPrefs.mediaUri),
+                seekUnconfirmed ? positionBeforeSeek : player.getCurrentPosition(), player.getDuration());
+    }
+
     private boolean endsWhereItBrokeOff() {
+        if (flowInterrupted()) return false;
         if (brokeOffAtMs == C.TIME_UNSET || player == null) {
             return false;
         }
@@ -4098,6 +4124,8 @@ public class PlayerActivity extends Activity {
     private long brokeOffDurationMs = C.TIME_UNSET;
 
     private boolean brokeOffNearTheEnd() {
+        if (FlowStreamPolicy.interrupted(String.valueOf(mPrefs.mediaUri),
+                brokeOffAtMs, brokeOffDurationMs)) return false;
         return brokeOffAtMs != C.TIME_UNSET && brokeOffDurationMs != C.TIME_UNSET
                 && brokeOffAtMs >= brokeOffDurationMs - GIVE_UP_AS_END_MS;
     }
@@ -4317,11 +4345,20 @@ public class PlayerActivity extends Activity {
         }
         if (stopReconnectWhileOffline(interrupted)) return true;
         seekUnconfirmed = false;
+        final Player interruptedPlayer = player;
+        final boolean stalled = player != null && player.getPlaybackState() == Player.STATE_BUFFERING;
         // posted, so it runs outside the engine's listener dispatch
         // also behind the lock screen, where the playback service keeps the network on
         coordinatorLayout.post(() -> {
             if ((!alive && !keptPlayingInBackground) || reconnectAttempt < 0
+                    || player != interruptedPlayer
                     || !java.util.Objects.equals(interrupted, mPrefs.mediaUri)) {
+                return;
+            }
+            // Data can arrive between a timeout and this UI callback.
+            if (stalled && player.getPlaybackState() == Player.STATE_READY) {
+                reconnectAttempt = -1;
+                dropsInARow = Math.max(0, dropsInARow - 1);
                 return;
             }
             releasePlayer(false);
@@ -5944,16 +5981,15 @@ public class PlayerActivity extends Activity {
 
     private static final long BUFFER_POLL_MS = 5_000L;
     private static final long BUFFER_NO_PROGRESS_MS = 30_000L;
-    private long bufferProgressAt;
-    private long watchedBufferPosition;
-    private long watchedPlaybackPosition;
+    private FlowStreamPolicy.Progress bufferProgress;
 
     private void watchNetworkBuffering() {
         if (!Utils.isSupportedNetworkUri(mPrefs.mediaUri)
                 && !com.brouken.player.network.NetworkProvider.isRemote(mPrefs.mediaUri)) return;
-        bufferProgressAt = SystemClock.elapsedRealtime();
-        watchedBufferPosition = player.getBufferedPosition();
-        watchedPlaybackPosition = player.getCurrentPosition();
+        long limit = FlowStreamPolicy.isDirect(String.valueOf(mPrefs.mediaUri))
+                ? FlowStreamPolicy.NO_PROGRESS_MS : BUFFER_NO_PROGRESS_MS;
+        bufferProgress = new FlowStreamPolicy.Progress(limit, SystemClock.elapsedRealtime(),
+                player.getBufferedPosition(), player.getCurrentPosition());
         coordinatorLayout.postDelayed(checkBuffering, BUFFER_POLL_MS);
     }
 
@@ -5965,12 +6001,7 @@ public class PlayerActivity extends Activity {
             final long now = SystemClock.elapsedRealtime();
             final long buffered = player.getBufferedPosition();
             final long position = player.getCurrentPosition();
-            if (buffered - watchedBufferPosition >= 250 || position - watchedPlaybackPosition >= 250) {
-                bufferProgressAt = now;
-                watchedBufferPosition = buffered;
-                watchedPlaybackPosition = position;
-            }
-            if (now - bufferProgressAt < BUFFER_NO_PROGRESS_MS) {
+            if (bufferProgress.waiting(now, buffered, position)) {
                 coordinatorLayout.postDelayed(this, BUFFER_POLL_MS);
                 return;
             }
