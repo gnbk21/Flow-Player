@@ -19,7 +19,6 @@ import android.widget.*;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -218,16 +217,16 @@ public final class FlowLibraryActivity extends AppCompatActivity {
         if (prefs.getBoolean("contrast",false)) {
             ink=dark?Color.WHITE:Color.BLACK;
             background=dark?Color.BLACK:Color.WHITE;
-        } else if(mode!=3) background=ColorUtils.blendARGB(background,accent,.04f);
+        } else if(mode!=3) background=FlowDesign.blendSurface(background,accent,.04f);
         radius = dp(skin == 2 ? 7 : 20);
-        surface = ColorUtils.blendARGB(background, ink, skin == 2 ? .08f : .11f);
+        surface = FlowDesign.blendSurface(background, ink, skin == 2 ? .08f : .11f);
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(background);
         if (skin == 1 && mode != 3 && !prefs.getBoolean("contrast",false)) {
             scroll.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{ColorUtils.blendARGB(background, accent, .26f), background,
-                    ColorUtils.blendARGB(background, 0xff7668ed, .17f)}));
+                new int[]{FlowDesign.blendSurface(background, accent, .26f), background,
+                    FlowDesign.blendSurface(background, 0xff7668ed, .17f)}));
         }
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -522,7 +521,7 @@ public final class FlowLibraryActivity extends AppCompatActivity {
             LinearLayout hero=new LinearLayout(this);
             hero.setOrientation(LinearLayout.VERTICAL);
             hero.setPadding(dp(20),dp(22),dp(20),dp(22));
-            hero.setBackground(FlowDesign.tile(ColorUtils.blendARGB(background,accent,.15f),dp(32)));
+            hero.setBackground(FlowDesign.tile(FlowDesign.blendSurface(background,accent,.15f),dp(32)));
             LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-1,-2);
             hp.setMargins(0,dp(20),0,dp(12));
             panel.addView(hero,hp);
@@ -717,7 +716,7 @@ public final class FlowLibraryActivity extends AppCompatActivity {
         box.setSingleLine();
         box.setHint(R.string.flow_search_hint);
         box.setTextColor(ink);
-        box.setHintTextColor(ColorUtils.blendARGB(background, ink, .72f));
+        box.setHintTextColor(FlowDesign.blendSurface(background, ink, .72f));
         box.setText(query);
         box.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         search.addView(box, new LinearLayout.LayoutParams(0, -2, 1));
@@ -774,9 +773,9 @@ public final class FlowLibraryActivity extends AppCompatActivity {
         final FlowConnection owner = server;
         final ImageView image = new ImageView(this);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        int tone=ColorUtils.blendARGB(surface,accent,.09f+.04f*Math.floorMod(folder.getText().hashCode(),4));
+        int tone=FlowDesign.blendSurface(surface,accent,.09f+.04f*Math.floorMod(folder.getText().hashCode(),4));
         GradientDrawable backdrop=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{tone,ColorUtils.blendARGB(tone,background,.65f)});
+                new int[]{tone,FlowDesign.blendSurface(tone,background,.65f)});
         backdrop.setCornerRadius(dp(17));
         image.setBackground(backdrop);
         image.setClipToOutline(true);

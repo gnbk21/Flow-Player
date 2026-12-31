@@ -17,8 +17,16 @@ final class FlowDesign {
     static int dp(Context c, int units) {
         return Math.round(c.getResources().getDisplayMetrics().density * units);
     }
+    // AndroidX truncates the interpolated alpha. Even two opaque inputs can yield
+    // 254 (e.g. at 0.04f). Only use this for solid theme colors, never overlays.
+    static int blendSurface(int from, int to, float ratio) {
+        return ColorUtils.setAlphaComponent(ColorUtils.blendARGB(from, to, ratio), 255);
+    }
+
     static int on(int color) {
-        return ColorUtils.calculateContrast(Color.BLACK, color) >= 4.5 ? Color.BLACK : Color.WHITE;
+        // Contrast requires an opaque background, including for imported swatches.
+        int opaque = ColorUtils.setAlphaComponent(color, 255);
+        return ColorUtils.calculateContrast(Color.BLACK, opaque) >= 4.5 ? Color.BLACK : Color.WHITE;
     }
     static boolean motion(Context c) {
         return Build.VERSION.SDK_INT >= 26 && ValueAnimator.areAnimatorsEnabled()
@@ -90,7 +98,7 @@ final class FlowDesign {
         @Override protected void onSizeChanged(int width,int height,int oldWidth,int oldHeight) {
             if (width<1 || height<1) return;
             gradient = new LinearGradient(0,0,width,height,seed,
-                ColorUtils.blendARGB(seed,0xff8872ff,.55f), Shader.TileMode.CLAMP);
+                FlowDesign.blendSurface(seed,0xff8872ff,.55f), Shader.TileMode.CLAMP);
             path.reset();
             for(int i=0;i<=240;i++) {
                 double a=Math.PI*i/120, r=height*(.414+.058*Math.sin(10*a));

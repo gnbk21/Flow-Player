@@ -2,7 +2,7 @@
 
 An Android video player for local files, direct streams and [Flow Server](https://github.com/gnbk21/TorrServer-Flow). The **flow** branch carries this fork. The **main** branch tracks the upstream baseline at fork creation.
 
-[Download the 0.3.0 Android preview](https://github.com/gnbk21/Flow-Player/releases/tag/v0.3.0) · [Preview notes](RELEASE_0_3_0.md) · [Build instructions](#build) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+[Download the 0.3.1 Android preview](https://github.com/gnbk21/Flow-Player/releases/tag/v0.3.1) · [Preview notes](RELEASE_0_3_1.md) · [Build instructions](#build) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 ## First run
 

@@ -35,16 +35,16 @@ public final class FlowSurface {
         ink=dark?(contrast?Color.WHITE:0xfff8f6fa):(contrast?Color.BLACK:0xff1b1921);
         int base=dark?0xff101016:0xfffbf9ff;
         bg=contrast?(dark?Color.BLACK:Color.WHITE):AppTheme.isAmoled(c)?Color.BLACK:
-                ColorUtils.blendARGB(base,accent,skin==1?.09f:.033f);
-        card=ColorUtils.blendARGB(bg,ink,skin==2?.055f:.084f);
-        raised=ColorUtils.blendARGB(card,accent,contrast?.03f:.105f);
-        muted=ColorUtils.blendARGB(bg,ink,contrast?.92f:.76f);
+                FlowDesign.blendSurface(base,accent,skin==1?.09f:.033f);
+        card=FlowDesign.blendSurface(bg,ink,skin==2?.055f:.084f);
+        raised=FlowDesign.blendSurface(card,accent,contrast?.03f:.105f);
+        muted=FlowDesign.blendSurface(bg,ink,contrast?.92f:.76f);
         radius=dp(c,skin==2?9:skin==1?26:21);
     }
     public Drawable backdrop() {
         return skin!=1||contrast||bg==Color.BLACK?new ColorDrawable(bg):
                 new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{
-                    ColorUtils.blendARGB(bg,accent,.22f),bg,ColorUtils.blendARGB(bg,0xff8980ff,.12f)});
+                    FlowDesign.blendSurface(bg,accent,.22f),bg,FlowDesign.blendSurface(bg,0xff8980ff,.12f)});
     }
     private Drawable cell(int color, int r, int stroke, int gutter) {
         GradientDrawable shape=FlowDesign.tile(color,r);
@@ -145,7 +145,7 @@ public final class FlowSurface {
         hub.setIconSize(dp(a,26));
         hub.setIconGravity(MaterialButton.ICON_GRAVITY_START);
         hub.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
-        int fill=ColorUtils.blendARGB(card,accent,.27f);
+        int fill=FlowDesign.blendSurface(card,accent,.27f);
         hub.setBackgroundTintList(ColorStateList.valueOf(fill));
         hub.setTextColor(FlowDesign.on(fill));
         hub.setIconTint(ColorStateList.valueOf(FlowDesign.on(fill)));
