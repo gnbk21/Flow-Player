@@ -389,6 +389,12 @@ public class OsdSettingsController {
             }
 
             @Override
+            public void onFlowDetails() {
+                playerSettingsWindow.dismiss();
+                playerActivity.showFlowDetails();
+            }
+
+            @Override
             public void onShowInfoCard() {
                 playerSettingsWindow.dismiss();
                 playerActivity.showOverlayCardNow();

@@ -499,7 +499,7 @@ Addon 1 comes set to the official OpenSubtitles addon, which works as-is. The ot
     <string name="pref_player_style">Player style</string>
     <string name="player_style_classic">Classic</string>
     <string name="player_style_glass">Glass</string>
-    <string name="player_style_material">Material You</string>
+    <string name="player_style_material">Material 3 Expressive</string>
     <string name="accent_red">Red</string>
     <string name="accent_orange">Orange</string>
     <string name="accent_yellow">Yellow</string>

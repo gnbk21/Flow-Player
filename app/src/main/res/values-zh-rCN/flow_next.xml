@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">同步离线播放进度</string>
+    <string name="flow_copy_scope">返回媒体库时发送此个人资料下新下载视频的播放位置。需要下载和编辑权限。</string>
+    <string name="flow_sync_now">立即同步</string>
+    <string name="flow_copy_conflict">其他设备正在播放或进度已更改。已保留服务器上的播放位置。</string>
+    <string name="flow_synced">进度已同步</string>
+    <string name="flow_no_pending">此个人资料没有待同步的进度</string>
+    <string name="flow_queue_first">移至队首</string>
+    <string name="flow_queue_up">上移</string>
+    <string name="flow_queue_down">下移</string>
+    <string name="flow_grid">海报</string>
+    <string name="flow_list">列表</string>
+    <string name="flow_start_page">媒体库起始页</string>
+    <string name="flow_compact">紧凑导航</string>
+    <string name="flow_home_queue">显示接下来播放</string>
+    <string name="flow_home_recent">显示最近添加</string>
+    <string name="flow_recent">最近添加</string>
+    <string name="flow_up_next">接下来播放</string>
+    <string name="flow_favs">收藏</string>
+    <string name="flow_all">全部</string>
+    <string name="flow_groups">合集</string>
+    <string name="flow_started">观看中</string>
+    <string name="flow_not_watched">未观看</string>
+    <string name="flow_completed">已观看</string>
+    <string name="flow_newest">最新优先</string>
+    <string name="flow_alpha">标题</string>
+    <string name="flow_copy_export">导出已验证的视频</string>
+    <string name="flow_export_done">导出完成</string>
+    <string name="flow_export_error">导出失败。请检查剩余空间并删除不完整的文件。</string>
+    <string name="flow_auto_switch">播放中断时切换到已验证的下载文件</string>
+    <string name="flow_local_recovery">正在从下载的副本继续播放</string>
+    <string name="flow_review_progress">检查播放进度</string>
+    <string name="flow_keep_server">保留服务器进度</string>
+    <string name="flow_use_phone">使用本机进度</string>
+    <string name="flow_navigation">导航</string>
+    <string name="flow_library_first">启动时打开 Flow 媒体库</string>
+</resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/home_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -19,12 +20,12 @@
         <!-- on-screen back, so a remote can see a folder can be left -->
         <ImageButton
             android:id="@+id/home_up"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="8dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/button_back"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_arrow_back_24dp"
             android:visibility="gone" />
 
@@ -58,60 +59,86 @@
 
         <ImageButton
             android:id="@+id/home_search_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_search"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_search_24dp" />
 
         <ImageButton
             android:id="@+id/home_sort_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_sort"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_sort_24dp" />
+
+        <ImageButton
+            android:id="@+id/home_more"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/flow_more_options"
+            app:tint="?android:attr/textColorPrimary"
+            android:src="@drawable/ic_flow_more"
+            android:visibility="gone" />
 
         <!-- inside a folder: List, Gallery or Cards -->
         <ImageButton
             android:id="@+id/home_view_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_view"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:visibility="gone"
             android:src="@drawable/ic_grid_view_24dp" />
 
         <ImageButton
             android:id="@+id/home_servers"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/network_browser"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_network_cloud" />
 
         <ImageButton
             android:id="@+id/home_network_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/open_source_url"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_link_24dp" />
 
         <ImageButton
             android:id="@+id/home_settings_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/pref_title"
-            android:tint="?android:attr/textColorPrimary"
+            app:tint="?android:attr/textColorPrimary"
             android:src="@drawable/ic_settings_24dp" />
     </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/flow_library"
+        style="@style/Widget.Material3Expressive.Button.TonalButton"
+        app:icon="@drawable/ic_flow_wave"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        android:paddingVertical="14dp"
+        android:textSize="17sp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:textAllCaps="false"
+        android:text="@string/flow_hub" />
 
     <FrameLayout
         android:layout_width="match_parent"

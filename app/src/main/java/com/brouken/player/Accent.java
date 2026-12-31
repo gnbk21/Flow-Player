@@ -59,6 +59,9 @@ public final class Accent {
 
     @ColorInt
     public static int color(@NonNull final Context context) {
+        if (android.os.Build.VERSION.SDK_INT >= 31 && context.getSharedPreferences("flow_hub",0).getBoolean("dynamic",false)) {
+            return context.getColor(AppTheme.isNight(context) ? android.R.color.system_accent1_200 : android.R.color.system_accent1_700);
+        }
         final TypedArray array = context.getTheme()
                 .obtainStyledAttributes(new int[]{R.attr.accentColor});
         try {

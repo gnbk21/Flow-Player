@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -25,11 +25,14 @@ public class RatingsOrderActivity extends AppCompatActivity {
 
     private LinearLayout rows;
 
+    private FlowSurface surface;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         Accent.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_control_order);
+        surface=FlowSurface.settingsPage(this,R.layout.activity_control_order);
+        surface.pressable(findViewById(R.id.control_bar_mode_row));
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -64,9 +67,13 @@ public class RatingsOrderActivity extends AppCompatActivity {
             final TextView name = row.findViewById(R.id.row_name);
             final ImageButton up = row.findViewById(R.id.row_up);
             final ImageButton down = row.findViewById(R.id.row_down);
-            final CheckBox shown = row.findViewById(R.id.row_shown);
+            final MaterialSwitch shown = row.findViewById(R.id.row_shown);
+            surface.orderRow(row);
 
             name.setText(Ratings.spokenName(this, site));
+            for (View button : new View[]{up,down,shown}) {
+                button.setContentDescription(name.getText()+" · "+button.getContentDescription());
+            }
             // the site's own colours, as on the info card
             final ImageView icon = row.findViewById(R.id.row_icon);
             icon.setImageTintList(null);

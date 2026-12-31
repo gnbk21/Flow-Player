@@ -11,7 +11,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -29,9 +28,62 @@ final class FlowConnection {
     static final Handler MAIN = new Handler(Looper.getMainLooper());
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
     private static volatile FlowConnection current;
+    private static boolean reconnecting;
+    static void restore(FlowLibraryActivity activity){
+        if(reconnecting || connected()!=null || !FlowTrust.file(activity).getBaseFile().isFile())return;
+        reconnecting=true;
+        int ticket=++generation;
+        IO.execute(()->{
+            FlowConnection result=null;
+            try{
+                JSONObject saved=new JSONObject(new String(FlowTrust.file(activity).readFully(),StandardCharsets.UTF_8));
+                String base=FlowEndpoint.root(saved.getString("base"));
+                String id=saved.getString("id"), server=saved.getString("server");
+                if(!base.startsWith("https://"))throw new IOException();
+                JSONObject identity=request(base,"identity",null,null);
+                if(!server.equals(identity.getString("server_id")))throw new IOException();
+                JSONObject req=new JSONObject().put("id",id);
+                JSONObject nonce=request(base,"reconnect",req,null);
+                String challenge=nonce.getString("challenge");
+                String prefix="Flow reconnect v1/"+server+"/"+identity.getString("instance")+"/"+id+"/";
+                if(!challenge.startsWith(prefix)||!challenge.substring(prefix.length()).matches("[A-Z2-7]{16,64}"))throw new IOException();
+                JSONObject reply=request(base,"reconnect",req.put("signature",FlowTrust.sign(challenge)),null);
+                if(!id.equals(reply.getString("id"))||!server.equals(reply.getString("server_id"))
+                    || !identity.getString("instance").equals(reply.getString("instance")))throw new IOException();
+                FlowConnection next=new FlowConnection(base,reply);
+                next.features=FlowCapabilities.read(request(base,"capabilities",null,next));
+                if(!next.features.continuity||!next.features.trusted)throw new IOException();
+                result=next;
+            }catch(Exception ignored){}
+            FlowConnection restored=result;
+            MAIN.post(()->{
+                reconnecting=false;
+                if(ticket!=generation || current!=null&&current.active())return;
+                if(restored!=null)current=restored;
+                if(activity.isFinishing()||activity.isDestroyed())return;
+                if(restored!=null){activity.refresh();activity.syncCopies(false);}
+                else Toast.makeText(activity,R.string.flow_reconnect_failed,Toast.LENGTH_LONG).show();
+            });
+        });
+    }
     private static int generation;
+    volatile FlowCapabilities features = FlowCapabilities.read(null);
     final String base;
     private final String instance, token, id;
+    private final java.util.LinkedHashMap<String,String> files = new java.util.LinkedHashMap<>();
+    private synchronized void remember(Uri uri, String hash, int index) {
+        files.put(uri.getPathSegments().get(2), "flow:" + hash + ":" + index);
+        while (files.size() > 32) files.remove(files.keySet().iterator().next());
+    }
+    static String fileKey(Uri uri) {
+        FlowConnection owner = forUri(uri);
+        if (owner == null) return null;
+        synchronized (owner) { return owner.files.get(uri.getPathSegments().get(2)); }
+    }
+    String label() {
+        long minutes = Math.max(0, (until - SystemClock.elapsedRealtime()) / 60_000);
+        return base + " · " + id.substring(0, 8) + " · ≤" + minutes + " min";
+    }
     private final long until = SystemClock.elapsedRealtime() + 8*60*60*1000L;
 
     private FlowConnection(String base, JSONObject response) throws Exception {
@@ -94,6 +146,52 @@ final class FlowConnection {
         }
     }
 
+    android.graphics.Bitmap poster(String hash)throws Exception{
+        if(!features.art || !active() || !hash.matches("[a-f0-9]{40}|[a-f0-9]{64}"))return null;
+        if(!instance.equals(request(base,"identity",null,null).getString("instance"))||!active())return null;
+        HttpURLConnection h=(HttpURLConnection)new URL(base+"/flow/v1/device/art?hash="+hash).openConnection();
+        h.setConnectTimeout(3500);
+        h.setReadTimeout(5600);
+        h.setInstanceFollowRedirects(false);
+        h.setUseCaches(false);
+        h.setRequestProperty("Authorization","Bearer "+token);
+        h.setRequestProperty("X-Flow-Device",id);
+        try{
+            if(h.getResponseCode()!=200)return null;
+            try(InputStream in=h.getInputStream();ByteArrayOutputStream b=new ByteArrayOutputStream()){
+                byte[] buf=new byte[4096];
+                for(int n;(n=in.read(buf))!=-1;){
+                    if(b.size()+n>196608)return null;
+                    b.write(buf,0,n);
+                }
+                byte[] raw=b.toByteArray();
+                android.graphics.BitmapFactory.Options opts=new android.graphics.BitmapFactory.Options();
+                opts.inJustDecodeBounds=true;
+                android.graphics.BitmapFactory.decodeByteArray(raw,0,raw.length,opts);
+                if(opts.outWidth<1||opts.outWidth>192||opts.outHeight<1||opts.outHeight>288)return null;
+                return android.graphics.BitmapFactory.decodeByteArray(raw,0,raw.length);
+            }
+        }finally{h.disconnect();}
+    }
+
+    HttpURLConnection offlineChunk(String hash, int index, long size, long offset) throws Exception {
+        if (!active() || !features.offline || !FlowOffline.valid(hash, index, size)
+                || offset < -1 || offset >= size || (offset >= 0 && offset % FlowOffline.CHUNK != 0)) throw new IOException();
+        if (!instance.equals(request(base, "identity", null, null).getString("instance")) || !active())
+            throw new Status(401);
+        String query = FlowOffline.query(hash, index) + (offset == -1
+                ? "&caption=1" : "&length=" + size + "&offset=" + offset);
+        HttpURLConnection http = (HttpURLConnection)new URL(base + "/flow/v1/" + query).openConnection();
+        http.setConnectTimeout(5000);
+        http.setReadTimeout(65000);
+        http.setUseCaches(false);
+        http.setInstanceFollowRedirects(false);
+        http.setRequestProperty("Accept-Encoding", "identity");
+        http.setRequestProperty("Authorization", "Bearer " + token);
+        http.setRequestProperty("X-Flow-Device", id);
+        return http;
+    }
+
     static FlowConnection forUri(Uri uri) {
         FlowConnection c=current;
         if (c==null || !c.active() || uri==null || !c.base.equals(uri.getScheme()+"://"+uri.getEncodedAuthority())) return null;
@@ -118,7 +216,8 @@ final class FlowConnection {
         });
     }
 
-    static void show(Activity a){
+    static void show(Activity a){ show(a, ""); }
+    static void show(Activity a, String endpoint){
         FlowConnection c=current;
         if(c!=null && c.active()){c.home(a);return;}
         current=null;
@@ -126,30 +225,52 @@ final class FlowConnection {
         fields.setOrientation(LinearLayout.VERTICAL);
         EditText address=new EditText(a), code=new EditText(a);
         address.setHint("http://192.168.1.10:8091");
+        address.setText(endpoint.isEmpty() ? a.getSharedPreferences("flow_hub", Activity.MODE_PRIVATE)
+                .getString("last_address", "") : endpoint);
         address.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);
         code.setHint(R.string.flow_code);
         code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         fields.addView(address);fields.addView(code);
-        new AlertDialog.Builder(a).setTitle(R.string.flow_connect).setMessage(R.string.flow_warning)
+        android.widget.CompoundButton trust = new com.google.android.material.materialswitch.MaterialSwitch(a);
+        trust.setPaddingRelative(FlowDesign.dp(a,24), FlowDesign.dp(a,12), FlowDesign.dp(a,24), FlowDesign.dp(a,12));
+        trust.setText(R.string.flow_trust);
+        fields.addView(trust);
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(a).setTitle(R.string.flow_connect).setMessage(R.string.flow_warning)
             .setView(fields).setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.flow_connect,(d,w)->{
                 String target=address.getText().toString(), pin=code.getText().toString().trim();
+                boolean remember=trust.isChecked();
                 run(a,()->{
                     String base=FlowEndpoint.root(target);
                     if(!pin.matches("[A-Za-z2-7]{8}")) throw new IOException();
-                    JSONObject reply=request(base,"claim",new JSONObject().put("code",pin).put("name",android.os.Build.MODEL),null);
+                    JSONObject claim=new JSONObject().put("code",pin).put("name",android.os.Build.MODEL);
+                    if(remember) {
+                        if(!base.startsWith("https://"))throw new IOException();
+                        if(request(base,"identity",null,null).has("server_id"))claim.put("public",FlowTrust.publicKey());
+                    }
+                    JSONObject reply=request(base,"claim",claim,null);
                     FlowConnection next=new FlowConnection(base,reply);
                     return ()->next.confirm(a);
                 });
             }).show();
     }
     private void confirm(Activity a) {
-        new AlertDialog.Builder(a).setTitle(base).setMessage(a.getString(R.string.flow_approve,id.substring(0,8)))
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(a).setTitle(base).setMessage(a.getString(R.string.flow_approve,id.substring(0,8)))
             .setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.flow_connect,(d,w)->{
                 current=this;
                 run(a,()->{
                     try {
-                        if(!FlowCapabilities.read(call("capabilities",null)).continuity)throw new IOException();
-                        return ()->home(a);
+                        features = FlowCapabilities.read(call("capabilities",null));
+                        if(!features.continuity)throw new IOException();
+                        if(features.trusted && current==this){
+                            JSONObject identity=request(base,"identity",null,null);
+                            if(!instance.equals(identity.getString("instance")))throw new IOException();
+                            FlowTrust.save(a,base,identity.getString("server_id"),id);
+                        } else FlowTrust.file(a).delete();
+                        return () -> {
+                            a.getSharedPreferences("flow_hub", Activity.MODE_PRIVATE).edit()
+                                    .putString("last_address", base).apply();
+                            home(a);
+                        };
                     } catch(Exception e) {
                         if(current==this)current=null;
                         if(e instanceof Status && ((Status)e).code==403)return ()->confirm(a);
@@ -158,55 +279,37 @@ final class FlowConnection {
                 });
             }).show();
     }
-    private void home(Activity a) {
-        String[] routes={"continue","library","queue","history"};
-        new AlertDialog.Builder(a).setTitle(base+" · "+id.substring(0,8))
-            .setItems(R.array.flow_sections,(d,i)->page(a,routes[i],"","",0))
-            .setNegativeButton(R.string.flow_disconnect,(d,w)->{generation++;current=null;})
-            .setPositiveButton(android.R.string.cancel,null).show();
+    static FlowConnection connected() {
+        FlowConnection c = current;
+        return c != null && c.active() ? c : null;
     }
 
-    private void page(Activity a,String route,String hash,String query,int offset){
-        run(a,()->{
-            String url=route+"?limit=30&offset="+offset+"&hash="+Uri.encode(hash)+"&q="+Uri.encode(query);
-            JSONObject result=call(url,null);
-            JSONArray rows=result.getJSONArray("items");
-            int total=result.getInt("total");
-            String[] labels=new String[rows.length()];
-            for(int i=0;i<rows.length();i++){
-                JSONObject item=rows.getJSONObject(i);
-                labels[i]=item.optString("path",item.optString("title",""));
-                if(labels[i].isEmpty()) labels[i]="#"+item.optInt("index");
-                long seconds=item.optLong("position_ms")/1000;
-                if(seconds>0)labels[i]+=" · "+seconds/60+":"+(seconds%60<10?"0":"")+seconds%60;
-            }
-            return ()->{
-                AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(a.getString(R.string.flow_items,total))
-                  .setItems(labels,(d,i)->{
-                    JSONObject item=rows.optJSONObject(i);
-                    if(!item.has("index"))page(a,"library",item.optString("hash"),"",0);
-                    else play(a,item.optString("hash",hash),item.optInt("index"),labels[i]);
-                  })
-                  .setNegativeButton(android.R.string.cancel,(d,w)->home(a));
-                if(offset+rows.length()<total)b.setPositiveButton(R.string.flow_more,(d,w)->page(a,route,hash,query,offset+30));
-                if(offset>0)b.setNeutralButton(R.string.flow_previous,(d,w)->page(a,route,hash,query,offset-30));
-                else if(route.equals("library"))b.setNeutralButton(android.R.string.search_go,(d,w)->{
-                    EditText q=new EditText(a);q.setText(query);
-                    new AlertDialog.Builder(a).setView(q).setPositiveButton(android.R.string.search_go,
-                        (dd,ww)->page(a,route,hash,q.getText().toString(),0)).show();
-                });
-                b.show();
-            };
-        });
+    static void disconnect() {
+        generation++;
+        current = null;
     }
 
-    private void play(Activity a,String hash,int index,String title) {
+    private void home(Activity activity) {
+        if (activity instanceof FlowLibraryActivity) {
+            ((FlowLibraryActivity) activity).refresh();
+            ((FlowLibraryActivity) activity).syncCopies(false);
+        }
+        else FlowLibraryActivity.open(activity);
+    }
+
+    private final java.util.Map<String,JSONObject> invitations=new java.util.HashMap<>();
+    synchronized JSONObject takeOffer(Uri uri){return invitations.remove(uri.getPathSegments().get(2));}
+    void play(Activity a,String hash,int index,String title) {
+        play(a,hash,index,title,null);
+    }
+    void play(Activity a,String hash,int index,String title,JSONObject offer) {
         run(a,()->{
             if(!hash.matches("[0-9a-f]{40}|[0-9a-f]{64}")||index<1) throw new IOException();
             JSONObject data=call("device/play",new JSONObject().put("hash",hash).put("index",index)
                     .put("kind","player").put("renewable",true));
             Uri uri=Uri.parse(base+data.getString("path"));
             if(forUri(uri)!=this) throw new IOException();
+            remember(uri,hash,index);
             Intent intent=new Intent(a,PlayerActivity.class).setAction(Intent.ACTION_VIEW)
                 .setDataAndType(uri,"video/*").putExtra(PlayerActivity.API_TITLE,title);
             String sub=data.optString("subtitle_path","");
@@ -224,7 +327,17 @@ final class FlowConnection {
             } catch (IOException ignored) {
                 // Tracking is optional. A valid media grant is enough to watch.
             }
-            return ()->{if(active()) a.startActivity(intent);};
+            return ()->{
+                if(!active() || a.isFinishing() || a.isDestroyed())return;
+                if(offer!=null){
+                    intent.putExtra(PlayerActivity.API_POSITION,offer.optInt("position_ms",0));
+                    synchronized(this){
+                        invitations.clear();
+                        invitations.put(uri.getPathSegments().get(2),offer);
+                    }
+                }
+                a.startActivity(intent);
+            };
         });
     }
 }

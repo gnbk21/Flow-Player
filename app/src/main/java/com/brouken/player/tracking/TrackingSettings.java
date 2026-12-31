@@ -1,6 +1,6 @@
 package com.brouken.player.tracking;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 
 import androidx.preference.Preference;
@@ -36,7 +36,7 @@ public final class TrackingSettings {
                 return true;
             }
             if (TrackingLogin.connected(context, service)) {
-                new AlertDialog.Builder(fragment.requireActivity())
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(fragment.requireActivity())
                         .setMessage(context.getString(R.string.tracking_disconnect_question, service))
                         .setPositiveButton(R.string.tracking_disconnect, (d, w) -> {
                             TrackingLogin.signOut(context, service);

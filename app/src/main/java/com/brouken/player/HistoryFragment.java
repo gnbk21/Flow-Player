@@ -119,7 +119,7 @@ public class HistoryFragment extends PreferenceFragmentCompat {
     }
 
     private void confirmClear(final PreferenceScreen screen) {
-        new AlertDialog.Builder(requireContext())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setMessage(R.string.pref_history_clear_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.pref_history_clear, (dialog, which) -> {

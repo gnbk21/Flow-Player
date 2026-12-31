@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">Sincronizează redarea offline</string>
+    <string name="flow_copy_scope">Pentru descărcările noi ale acestui profil, trimite poziția când revii la bibliotecă. Necesită drepturi de descărcare și editare.</string>
+    <string name="flow_sync_now">Sincronizează acum</string>
+    <string name="flow_copy_conflict">Un alt ecran este activ sau poziția s-a schimbat. S-a păstrat poziția de pe server.</string>
+    <string name="flow_synced">Poziție sincronizată</string>
+    <string name="flow_no_pending">Nu există modificări în așteptare pentru acest profil</string>
+    <string name="flow_queue_first">Redă primul în coadă</string>
+    <string name="flow_queue_up">Mută în sus</string>
+    <string name="flow_queue_down">Mută în jos</string>
+    <string name="flow_grid">Afișe</string>
+    <string name="flow_list">Listă</string>
+    <string name="flow_start_page">Pagina de pornire a bibliotecii</string>
+    <string name="flow_compact">Navigare compactă</string>
+    <string name="flow_home_queue">Arată ce urmează</string>
+    <string name="flow_home_recent">Arată adăugările recente</string>
+    <string name="flow_recent">Adăugate recent</string>
+    <string name="flow_up_next">Urmează</string>
+    <string name="flow_favs">Favorite</string>
+    <string name="flow_all">Toate</string>
+    <string name="flow_groups">Colecții</string>
+    <string name="flow_started">În curs</string>
+    <string name="flow_not_watched">Nevizionate</string>
+    <string name="flow_completed">Vizionate</string>
+    <string name="flow_newest">Cele mai noi</string>
+    <string name="flow_alpha">Titlu</string>
+    <string name="flow_copy_export">Exportă videoclipul verificat</string>
+    <string name="flow_export_done">Export finalizat</string>
+    <string name="flow_export_error">Exportul nu a reușit. Verifică spațiul liber și șterge fișierul incomplet.</string>
+    <string name="flow_auto_switch">Treci la copia verificată dacă se oprește fluxul</string>
+    <string name="flow_local_recovery">Redarea continuă din copia descărcată</string>
+    <string name="flow_review_progress">Verifică progresul</string>
+    <string name="flow_keep_server">Păstrează poziția de pe server</string>
+    <string name="flow_use_phone">Folosește poziția locală</string>
+    <string name="flow_navigation">Navigare</string>
+    <string name="flow_library_first">Deschide biblioteca Flow la pornire</string>
+</resources>

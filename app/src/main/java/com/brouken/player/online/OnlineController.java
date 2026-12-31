@@ -1,7 +1,7 @@
 package com.brouken.player.online;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -580,7 +580,7 @@ public final class OnlineController {
             input.setSelection(input.getText().length());
         }
 
-        final AlertDialog dialog = new AlertDialog.Builder(activity)
+        final AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.online_identify_title)
                 .setView(inset(activity, input))
                 .setNegativeButton(android.R.string.cancel, null)
@@ -897,7 +897,7 @@ public final class OnlineController {
         layout.addView(season);
         layout.addView(episode);
 
-        com.brouken.player.PlayerStyle.dress(new AlertDialog.Builder(activity)
+        com.brouken.player.PlayerStyle.dress(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(candidate.title)
                 .setView(layout)
                 .setNegativeButton(android.R.string.cancel, null)

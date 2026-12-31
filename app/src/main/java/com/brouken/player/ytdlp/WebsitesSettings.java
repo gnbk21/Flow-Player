@@ -51,7 +51,7 @@ public final class WebsitesSettings {
                 return true;
             }
             if (YtDlp.installed(context)) {
-                new AlertDialog.Builder(fragment.requireContext())
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(fragment.requireContext())
                         .setTitle(R.string.ytdlp_remove_title)
                         .setMessage(R.string.ytdlp_remove_message)
                         .setPositiveButton(R.string.ytdlp_remove, (d, w) -> {

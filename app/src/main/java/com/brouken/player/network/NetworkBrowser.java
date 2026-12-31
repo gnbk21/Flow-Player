@@ -2,7 +2,7 @@ package com.brouken.player.network;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.net.Uri;
 import android.text.InputType;
 import android.text.Editable;
@@ -33,7 +33,10 @@ public final class NetworkBrowser {
     private final Activity activity;
     private final Play play;
 
+    private final com.brouken.player.FlowSurface surface;
+
     public NetworkBrowser(Activity activity, Play play) {
+        surface=new com.brouken.player.FlowSurface(activity);
         this.activity = activity;
         this.play = play;
     }
@@ -134,7 +137,7 @@ public final class NetworkBrowser {
             choices.add(activity.getText(R.string.network_move_top));
             positions.add(0);
         }
-        new AlertDialog.Builder(activity).setTitle(server.label())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(server.label())
                 .setItems(choices.toArray(new CharSequence[0]), (dialog, which) -> {
                     Server.move(activity, server.id, positions.get(which));
                     browser.dismiss();
@@ -143,7 +146,7 @@ public final class NetworkBrowser {
     }
 
     private void discoverDlna(Dialog browser) {
-        AlertDialog wait = new AlertDialog.Builder(activity).setTitle(R.string.network_dlna_discover)
+        AlertDialog wait = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(R.string.network_dlna_discover)
                 .setMessage(R.string.network_loading).setNegativeButton(android.R.string.cancel, null).show();
         Thread discovery = new Thread(() -> {
             try {
@@ -152,7 +155,7 @@ public final class NetworkBrowser {
                     if (!visible(wait)) return;
                     wait.dismiss();
                     if (servers.isEmpty()) {
-                        new AlertDialog.Builder(activity).setMessage(R.string.network_dlna_empty)
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setMessage(R.string.network_dlna_empty)
                                 .setPositiveButton(android.R.string.ok, null).show();
                         return;
                     }
@@ -181,7 +184,7 @@ public final class NetworkBrowser {
     }
 
     private void browseDlna(Dialog parent, Dlna.Server server, String id, String title, Runnable back) {
-        AlertDialog wait = new AlertDialog.Builder(activity).setTitle(title)
+        AlertDialog wait = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(title)
                 .setMessage(R.string.network_loading).setNegativeButton(android.R.string.cancel, null).show();
         Thread browser = new Thread(() -> {
             try {
@@ -235,7 +238,7 @@ public final class NetworkBrowser {
     private void dlnaFailed(AlertDialog wait) {
         if (!visible(wait)) return;
         wait.dismiss();
-        new AlertDialog.Builder(activity).setMessage(R.string.network_dlna_failed)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setMessage(R.string.network_dlna_failed)
                 .setPositiveButton(android.R.string.ok, null).show();
     }
 
@@ -244,10 +247,7 @@ public final class NetworkBrowser {
     }
 
     private void selectable(View view) {
-        android.util.TypedValue attr = new android.util.TypedValue();
-        activity.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, attr, true);
-        view.setBackgroundResource(attr.resourceId);
-        view.setFocusable(true);
+        surface.pressable(view);
     }
 
     private void icon(LinearLayout row, int drawable, int description, Runnable click) {
@@ -273,7 +273,7 @@ public final class NetworkBrowser {
         TextView text = new TextView(activity);
         text.setText(title);
         text.setTextSize(16);
-        text.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        text.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         text.setMaxLines(2);
         text.setEllipsize(android.text.TextUtils.TruncateAt.END);
         text.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, 0, 0, 0);
@@ -300,9 +300,8 @@ public final class NetworkBrowser {
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         LinearLayout screen = new LinearLayout(activity);
         screen.setOrientation(LinearLayout.VERTICAL);
-        android.util.TypedValue color = new android.util.TypedValue();
-        activity.getTheme().resolveAttribute(android.R.attr.colorBackground, color, true);
-        screen.setBackgroundColor(color.data);
+        screen.setFitsSystemWindows(true);
+        screen.setBackground(surface.backdrop());
         screen.addView(toolbar(title, back));
         dialog.setContentView(screen);
         return screen;
@@ -327,7 +326,7 @@ public final class NetworkBrowser {
         icon(bar, R.drawable.ic_arrow_back_24dp, R.string.button_back, back);
         TextView heading = new TextView(activity);
         heading.setText(title);
-        heading.setTextSize(20);
+        surface.entrance(bar,heading);
         heading.setMaxLines(2);
         heading.setPadding(dp(8), 0, 0, 0);
         bar.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
@@ -339,6 +338,7 @@ public final class NetworkBrowser {
     private BaseAdapter list(LinearLayout screen, java.util.function.IntSupplier count, Row bind) {
         ListView list = new ListView(activity);
         list.setItemsCanFocus(true);
+        list.setDivider(null);
         list.setPadding(dp(12), 0, dp(12), dp(12));
         list.setClipToPadding(false);
         list.setDividerHeight(dp(1));
@@ -404,7 +404,7 @@ public final class NetworkBrowser {
                 key.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
             }
         });
-        AlertDialog dialog = new AlertDialog.Builder(activity).setView(scroll)
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setView(scroll)
                 .setNegativeButton(android.R.string.cancel, (d, w) -> show())
                 .setPositiveButton(R.string.network_connect, null).create();
         header(dialog, activity.getString(existing == null ? R.string.network_add : R.string.network_edit),
@@ -434,7 +434,7 @@ public final class NetworkBrowser {
     }
 
     private void browse(Server server, List<String> path, boolean save) {
-        AlertDialog wait = new AlertDialog.Builder(activity).setTitle(server.label())
+        AlertDialog wait = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(server.label())
                 .setMessage(R.string.network_loading).setNegativeButton(android.R.string.cancel, (d, w) -> show()).show();
         wait.setOnCancelListener(d -> show());
         new Thread(() -> {
@@ -473,14 +473,14 @@ public final class NetworkBrowser {
         } else if (e instanceof com.jcraft.jsch.JSchException && String.valueOf(reason).toLowerCase(java.util.Locale.ROOT).contains("hostkey")) {
             reason = "SSH host key verification failed. Check the SHA256 fingerprint with the server administrator.";
         }
-        new AlertDialog.Builder(activity).setTitle(R.string.network_failed)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(R.string.network_failed)
                 .setMessage(reason).setPositiveButton(R.string.network_retry, (d, w) -> browse(server, path, save))
                 .setNegativeButton(android.R.string.cancel, (d, w) -> show())
                 .setNeutralButton(R.string.network_edit, (d, w) -> connect(server)).show();
     }
 
     private void remove(Server server) {
-        new AlertDialog.Builder(activity).setTitle(R.string.network_remove).setMessage(server.label())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(R.string.network_remove).setMessage(server.label())
                 .setPositiveButton(R.string.delete_confirmation, (d, w) -> {
                     server.remove(activity);
                     Favourites.removeServer(activity, server.id);
@@ -563,7 +563,7 @@ public final class NetworkBrowser {
                     android.widget.Toast.LENGTH_SHORT).show();
             return;
         }
-        AlertDialog wait = new AlertDialog.Builder(activity).setTitle(R.string.network_search_subfolders)
+        AlertDialog wait = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(R.string.network_search_subfolders)
                 .setMessage(query).setNegativeButton(android.R.string.cancel, null).show();
         Thread search = new Thread(() -> {
             java.util.ArrayDeque<SearchFolder> pending = new java.util.ArrayDeque<>();
@@ -658,7 +658,7 @@ public final class NetworkBrowser {
 
     private void favouriteMenu(Dialog browser, Favourites item, Runnable refresh) {
         boolean added = item.contains(activity);
-        new AlertDialog.Builder(activity).setTitle(item.entry.name)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(item.entry.name)
                 .setItems(new CharSequence[]{activity.getText(added
                         ? R.string.network_unfavourite : R.string.network_favourite)}, (d, which) -> {
                     item.set(activity, !added);
@@ -686,7 +686,7 @@ public final class NetworkBrowser {
             play.open(NetworkProvider.file(activity, server, path, entry));
             return;
         }
-        AlertDialog wait = new AlertDialog.Builder(activity).setTitle(entry.name)
+        AlertDialog wait = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity).setTitle(entry.name)
                 .setMessage(R.string.network_opening_file).setNegativeButton(android.R.string.cancel,
                         (d, w) -> browse(server, path, false)).show();
         wait.setOnCancelListener(d -> browse(server, path, false));

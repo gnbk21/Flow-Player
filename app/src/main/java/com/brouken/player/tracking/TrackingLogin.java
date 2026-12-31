@@ -1,7 +1,7 @@
 package com.brouken.player.tracking;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -117,7 +117,7 @@ public class TrackingLogin extends Activity {
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(input);
         final boolean tv = Utils.isTvBox(activity);
-        final AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(Tracking.ANILIST)
                 .setMessage(tv ? R.string.anilist_tv_steps : R.string.anilist_phone_steps)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -249,7 +249,7 @@ public class TrackingLogin extends Activity {
                         cancelled.set(true);
                         return;
                     }
-                    final AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+                    final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                             .setTitle(activity.getString(R.string.tracking_connect_title, service))
                             .setMessage(activity.getString(R.string.tracking_code_message,
                                     where.replaceFirst("^https?://", ""), userCode))
@@ -341,7 +341,7 @@ public class TrackingLogin extends Activity {
             return;
         }
         Tracking.prefs(activity).edit().putBoolean(asked, true).apply();
-        new AlertDialog.Builder(activity)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setMessage(activity.getString(R.string.tracking_send_question, marked.length(), service))
                 .setPositiveButton(R.string.tracking_send, (d, w) -> {
                     final List<String> keys = new ArrayList<>();

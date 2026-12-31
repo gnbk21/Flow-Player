@@ -1,7 +1,7 @@
 package com.brouken.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -128,7 +128,7 @@ final class Intro {
         }
 
         void show() {
-            dialog = new AlertDialog.Builder(activity)
+            dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                     .setView(card)
                     .setPositiveButton(R.string.intro_next, null)
                     .setNegativeButton(R.string.intro_back, null)

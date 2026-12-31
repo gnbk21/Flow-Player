@@ -117,6 +117,11 @@ public class SettingsActivity extends AppCompatActivity {
         Accent.apply(this);
 
         setContentView(R.layout.settings_activity);
+        FlowSurface surface = new FlowSurface(this);
+        findViewById(R.id.settings_layout).setBackground(surface.backdrop());
+        androidx.appcompat.widget.Toolbar topBar = findViewById(R.id.settings_toolbar);
+        topBar.setBackgroundColor(surface.bg);
+        topBar.setTitleTextColor(surface.ink);
         if (savedInstanceState == null) {
             final String page = page();
             final androidx.fragment.app.Fragment first;
@@ -287,6 +292,11 @@ public class SettingsActivity extends AppCompatActivity {
         public void onCreatePreferences(@Nullable final Bundle savedInstanceState, @Nullable final String rootKey) {
             setPreferencesFromResource(R.xml.settings_headers, rootKey);
         }
+        @Override public void onViewCreated(@NonNull View view,@Nullable Bundle state) {
+            super.onViewCreated(view,state);
+            new FlowSurface(requireContext()).preferences(getListView());
+            setDivider(null);
+        }
 
         @Override
         public void onResume() {
@@ -297,9 +307,14 @@ public class SettingsActivity extends AppCompatActivity {
         private void summarize() {
             final android.content.SharedPreferences prefs =
                     PreferenceManager.getDefaultSharedPreferences(requireContext());
+            final Preference hub = findPreference("header_flow");
+            if (hub != null) hub.setOnPreferenceClickListener(p -> {
+                FlowLibraryActivity.open(requireActivity());
+                return true;
+            });
             set("header_appearance", getString(R.string.set_hub_appearance,
                     entry(R.array.accent_entries, R.array.accent_values, prefs.getString("accentColor", "orange")),
-                    entry(R.array.player_style_entries, R.array.player_style_values, prefs.getString("playerStyle", "classic"))));
+                    entry(R.array.player_style_entries, R.array.player_style_values, prefs.getString("playerStyle", "material"))));
             set("header_home", getString(R.string.set_hub_home,
                     entry(R.array.home_layout_entries, R.array.home_layout_values, prefs.getString("homeLayout", "cards")),
                     prefs.getInt("recentCount", 10)));
@@ -423,7 +438,7 @@ public class SettingsActivity extends AppCompatActivity {
             final android.widget.CheckBox network = body.findViewById(R.id.backup_network);
             final android.widget.CheckBox tracking = body.findViewById(R.id.backup_tracking);
 
-            new android.app.AlertDialog.Builder(requireContext())
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.pref_backup_choose)
                     .setView(body)
                     .setNegativeButton(android.R.string.cancel, null)
@@ -473,7 +488,7 @@ public class SettingsActivity extends AppCompatActivity {
                                  @Nullable final char[] password) {
             final android.app.Activity activity = requireActivity();
             final Context context = activity.getApplicationContext();
-            final android.app.AlertDialog busy = backupBusy(R.string.pref_backup_export_go);
+            final androidx.appcompat.app.AlertDialog busy = backupBusy(R.string.pref_backup_export_go);
             BACKUPS.execute(() -> {
                 try {
                     final Backup.Exported backup = Backup.portable(context, parts, password);
@@ -539,13 +554,13 @@ public class SettingsActivity extends AppCompatActivity {
             field.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                     | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
             body.addView(field);
-            final android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(requireContext())
+            final androidx.appcompat.app.AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.pref_backup_passphrase)
                     .setMessage(creating ? getString(R.string.pref_backup_sensitive) : null)
                     .setView(body).setPositiveButton(android.R.string.ok, null)
                     .setNegativeButton(android.R.string.cancel, null).show();
             dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
                 final android.text.Editable text = field.getText();
                 if (text.length() < (creating ? 8 : 1)) {
                     field.setError(getString(creating ? R.string.pref_backup_passphrase_length
@@ -563,7 +578,7 @@ public class SettingsActivity extends AppCompatActivity {
         private void previewBackup(final org.json.JSONObject envelope, @Nullable final char[] password) {
             final android.app.Activity activity = requireActivity();
             final Context context = activity.getApplicationContext();
-            final android.app.AlertDialog busy = backupBusy(R.string.pref_backup_import);
+            final androidx.appcompat.app.AlertDialog busy = backupBusy(R.string.pref_backup_import);
             BACKUPS.execute(() -> {
                 try {
                     final org.json.JSONObject document = password == null
@@ -595,7 +610,7 @@ public class SettingsActivity extends AppCompatActivity {
             if (preview.network != null) details.append('\n').append(getText(R.string.pref_backup_network));
             if (preview.tracking != null) details.append('\n').append(getText(R.string.pref_backup_tracking));
             details.append("\n\n").append(getText(R.string.pref_backup_note));
-            new android.app.AlertDialog.Builder(requireContext()).setTitle(R.string.pref_backup_import)
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.pref_backup_import)
                     .setMessage(details)
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(android.R.string.ok, (dialog, which) -> restoreBackup(preview))
@@ -626,7 +641,7 @@ public class SettingsActivity extends AppCompatActivity {
             }
         }
 
-        private android.app.AlertDialog backupBusy(final int title) {
+        private androidx.appcompat.app.AlertDialog backupBusy(final int title) {
             final android.widget.FrameLayout body = new android.widget.FrameLayout(requireContext());
             final android.widget.ProgressBar spinner = new android.widget.ProgressBar(requireContext());
             final int size = Utils.dpToPx(42);
@@ -634,7 +649,7 @@ public class SettingsActivity extends AppCompatActivity {
                     size, size, android.view.Gravity.CENTER);
             layout.setMargins(0, Utils.dpToPx(14), 0, Utils.dpToPx(20));
             body.addView(spinner, layout);
-            return new android.app.AlertDialog.Builder(requireContext()).setTitle(title)
+            return new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext()).setTitle(title)
                     .setView(body).setCancelable(false).show();
         }
 
@@ -719,7 +734,7 @@ public class SettingsActivity extends AppCompatActivity {
             }
             final android.widget.ScrollView scroll = new android.widget.ScrollView(context);
             scroll.addView(cards);
-            dialog[0] = new androidx.appcompat.app.AlertDialog.Builder(context)
+            dialog[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
                     .setTitle(preference.getTitle())
                     .setView(scroll)
                     .setNegativeButton(android.R.string.cancel, null)
@@ -823,7 +838,7 @@ public class SettingsActivity extends AppCompatActivity {
                             }
                         };
 
-                new android.app.AlertDialog.Builder(requireContext())
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                         .setTitle(title)
                         .setSingleChoiceItems(adapter, current, (dialog, which) -> {
                             preference.setValue(values[which]);
@@ -887,11 +902,11 @@ public class SettingsActivity extends AppCompatActivity {
                         if (!isAdded()) {
                             return;
                         }
-                        Utils.showFocused(new android.app.AlertDialog.Builder(requireContext())
+                        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                                 .setTitle(R.string.pref_check_all_title)
                                 .setMessage(text)
                                 .setPositiveButton(android.R.string.ok, null)
-                                .create(), android.app.AlertDialog.BUTTON_POSITIVE);
+                                .create(), androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE);
                     });
                 }).start();
                 return true;
@@ -934,14 +949,14 @@ public class SettingsActivity extends AppCompatActivity {
                 final String address = setupServer.start();
                 if (address == null) {
                     setupServer = null;
-                    new android.app.AlertDialog.Builder(requireContext())
+                    new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                             .setMessage(R.string.pref_setup_phone_failed)
                             .setPositiveButton(android.R.string.ok, null)
                             .show();
                     return true;
                 }
-                final android.app.AlertDialog dialog =
-                        new android.app.AlertDialog.Builder(requireContext())
+                final androidx.appcompat.app.AlertDialog dialog =
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                                 .setTitle(R.string.pref_setup_phone_title)
                                 .setMessage(getString(R.string.pref_setup_phone_body,
                                         address, setupServer.pin()))
@@ -955,7 +970,7 @@ public class SettingsActivity extends AppCompatActivity {
                                 .create();
                 dialog.show();
                 final android.widget.Button stop =
-                        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+                        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE);
                 if (stop != null) {
                     stop.setTextColor(0xFFFF5252);
                     stop.requestFocus();
@@ -1206,7 +1221,7 @@ public class SettingsActivity extends AppCompatActivity {
                 images.setOnPreferenceClickListener(clicked -> {
                     final long bytes = ImageCache.size();
                     if (bytes > 0) {
-                        new android.app.AlertDialog.Builder(requireContext())
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                                 .setTitle(R.string.image_cache_clear_title)
                                 .setMessage(getString(R.string.image_cache_clear_message,
                                         android.text.format.Formatter.formatShortFileSize(requireContext(), bytes)))
@@ -1269,7 +1284,7 @@ public class SettingsActivity extends AppCompatActivity {
                 updateSubtitleFolderSummary();
                 subtitleFolderChoose.setOnPreferenceClickListener(preference -> {
                     if (SubtitleStorage.getFolder(requireContext()) != null) {
-                        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                                 .setTitle(R.string.pref_subtitle_folder)
                                 .setItems(new CharSequence[]{
                                         getString(R.string.pref_subtitle_folder_choose),
@@ -1506,6 +1521,8 @@ public class SettingsActivity extends AppCompatActivity {
         @Override
         public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
             super.onViewCreated(view, savedInstanceState);
+            new FlowSurface(requireContext()).preferences(getListView());
+            setDivider(null);
             final String highlight = getArguments() == null ? null : getArguments().getString(EXTRA_HIGHLIGHT);
             if (highlight != null && savedInstanceState == null) {
                 pickOut(highlight);

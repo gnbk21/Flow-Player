@@ -7,7 +7,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.app.AppOpsManager;
 import android.app.PendingIntent;
 import android.app.PictureInPictureParams;
@@ -240,8 +240,111 @@ public class PlayerActivity extends Activity {
     private CoordinatorLayout coordinatorLayout;
     private FlowBufferGraph bufferGraph;
     private FlowPlayback flowPlayback;
+    private FlowTiming flowTiming;
+    private FlowCopySync copySync;
+
+    private void applyFlowGraph() {
+        boolean enabled = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean("flowBufferGraph", false);
+        if (enabled && bufferGraph == null && player != null && coordinatorLayout != null) {
+            bufferGraph = new FlowBufferGraph(coordinatorLayout, player);
+        } else if (!enabled && bufferGraph != null) {
+            bufferGraph.close();
+            bufferGraph = null;
+        }
+    }
+
+    private androidx.appcompat.app.AlertDialog flowDetails;
+
+    public void showFlowDetails() {
+        if (player == null || isFinishing() || isDestroyed()) return;
+        if (flowDetails != null) flowDetails.dismiss();
+        Player source = player;
+        FlowPlayback session = flowPlayback;
+        SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        int unit = Math.round(16 * getResources().getDisplayMetrics().density);
+        content.setPadding(unit, unit, unit, unit);
+        TextView measurements = new TextView(this), health = new TextView(this);
+        measurements.setTextSize(17);
+        health.setTextSize(16);
+        health.setPadding(0, unit, 0, unit);
+        content.addView(measurements);
+        content.addView(health);
+        com.google.android.material.materialswitch.MaterialSwitch graph = new com.google.android.material.materialswitch.MaterialSwitch(this);
+        graph.setText(R.string.flow_graph);
+        graph.setMinHeight(unit * 3);
+        graph.setChecked(prefs.getBoolean("flowBufferGraph", false));
+        graph.setOnCheckedChangeListener((button, checked) -> {
+            prefs.edit().putBoolean("flowBufferGraph", checked).apply();
+            applyFlowGraph();
+        });
+        content.addView(graph);
+        if(flowTiming!=null)flowTiming.bind(this,content);
+        android.widget.ScrollView wrapper = new android.widget.ScrollView(this);
+        wrapper.addView(content);
+        androidx.appcompat.app.AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this).setTitle(R.string.flow_stream_details)
+                .setView(wrapper).setPositiveButton(android.R.string.ok, null).create();
+        if(session!=null && session.available()){
+            android.widget.Button send=FlowDesign.action(this,Accent.color(this)|0xff000000,FlowDesign.dp(this,24),false);
+            send.setText(R.string.flow_send_to);
+            send.setOnClickListener(v->{dialog.dismiss();session.choose(this);});
+            content.addView(send,-1,-2);
+        }
+        flowDetails = dialog;
+        java.util.concurrent.ExecutorService io = java.util.concurrent.Executors.newSingleThreadExecutor();
+        Runnable update = new Runnable() {
+            private boolean pending;
+            private long next;
+            @Override public void run() {
+                if (flowDetails != dialog || !dialog.isShowing() || player != source || !ownsPlayer()) return;
+                long buffered = Math.max(0, source.getTotalBufferedDuration());
+                String stats = getString(R.string.flow_stream_stats, useMpvEngine() ? "mpv" : "Media3",
+                        android.text.format.DateUtils.formatElapsedTime(buffered / 1000),
+                        android.text.format.DateUtils.formatElapsedTime(Math.max(0, source.getCurrentPosition()) / 1000));
+                if (session != null && source.getPlaybackState() == Player.STATE_BUFFERING)
+                    stats += "\n" + getString(R.string.flow_stream_wait);
+                measurements.setText(stats);
+                long now = SystemClock.elapsedRealtime();
+                if (session != null && !pending && now >= next) {
+                    pending = true;
+                    next = now + 5000;
+                    io.execute(() -> {
+                        String message = "";
+                        try {
+                            org.json.JSONObject v = session.health();
+                            if (v != null) message = getString(R.string.flow_health, v.optString("state"),
+                                    size(v.optLong("bytes_per_second")), v.optInt("peers"), v.optInt("seeders"),
+                                    size(v.optLong("preloaded_bytes")), size(v.optLong("preload_bytes")));
+                        } catch (Exception ignored) { message = getString(R.string.flow_problem); }
+                        final String result = message;
+                        runOnUiThread(() -> {
+                            pending = false;
+                            if (flowDetails == dialog && player == source) health.setText(result);
+                        });
+                    });
+                }
+                content.postDelayed(this, 1000);
+            }
+            private String size(long n) {
+                return android.text.format.Formatter.formatShortFileSize(PlayerActivity.this, n);
+            }
+        };
+        dialog.setOnDismissListener(d -> {
+            if(flowTiming!=null)flowTiming.unbind();
+            content.removeCallbacks(update);
+            io.shutdownNow();
+            if (flowDetails == dialog) flowDetails = null;
+        });
+        dialog.show();
+        content.post(update);
+    }
 
     private void detachBufferGraph() {
+        if(copySync!=null){copySync.close();copySync=null;}
+        if(flowTiming!=null){flowTiming.close();flowTiming=null;}
+        if (flowDetails != null) flowDetails.dismiss();
         if (flowPlayback != null) {
             flowPlayback.close();
             flowPlayback = null;
@@ -1367,7 +1470,7 @@ public class PlayerActivity extends Activity {
             return;
         }
         final String name = apiTitle != null ? apiTitle : rememberedName(mPrefs.mediaUri);
-        startPositionDialog = new AlertDialog.Builder(this)
+        startPositionDialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(name)
                 .setNegativeButton(R.string.film_play_start, (dialog, which) -> {
                     if (player == asked && player != null && canOpenPlayback(uri)) {
@@ -1401,7 +1504,7 @@ public class PlayerActivity extends Activity {
         deferredResumeType = null;
 
         if (!canOpenPlayback(uri)) return;
-        final AlertDialog resume = new AlertDialog.Builder(this)
+        final AlertDialog resume = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.resume_title)
                 .setMessage(rememberedName(uri))
                 .setNegativeButton(R.string.resume_decline, null)
@@ -1450,6 +1553,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     public void onStop() {
+        cancelCopyCheck();
         super.onStop();
         if (playerView == null) return;
         alive = false;
@@ -2243,6 +2347,7 @@ public class PlayerActivity extends Activity {
             applyImmediatePreferences();
             applyLookSetting("titleLogo");
             settingsWantARebuild = keptPlayerForSettings && settingsNeedTheFileReopened();
+            if (keptPlayerForSettings && !settingsWantARebuild) applyFlowGraph();
             Utils.log("Back from settings: kept=" + keptPlayerForSettings
                     + " rebuild=" + settingsWantARebuild);
 
@@ -3174,10 +3279,19 @@ public class PlayerActivity extends Activity {
         player.addListener(playerListener);
         detachBufferGraph();
         flowPlayback = FlowPlayback.attach(this, player, mPrefs.mediaUri);
-        if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean("flowBufferGraph", false)) {
-            bufferGraph = new FlowBufferGraph(coordinatorLayout, player);
+        copySync = FlowCopySync.attach(this, player, mPrefs.mediaUri);
+        flowTiming=new FlowTiming(player,subtitleDelayMs,mPrefs.getSubtitleDelayForUri(mPrefs.mediaUri),flowPlayback);
+        Intent openedCopy = getIntent();
+        if (flowPlayback == null && openedCopy != null && mPrefs.mediaUri != null
+                && mPrefs.mediaUri.equals(openedCopy.getData()) && "file".equals(mPrefs.mediaUri.getScheme())
+                && mPrefs.mediaUri.getPath() != null
+                && new java.io.File(getNoBackupFilesDir(), "flow-offline").equals(
+                    new java.io.File(mPrefs.mediaUri.getPath()).getParentFile())) {
+            flowTiming.offline(openedCopy.getLongExtra("flow_copy_from_ms", 0),
+                    openedCopy.getIntExtra("flow_copy_delay_ms", 0));
         }
+        if(flowPlayback!=null && flowPlayback.receiving()){play=false; restorePlayState=false;player.pause();}
+        applyFlowGraph();
         player.prepare();
         if (askWhereToStart && !isNetworkUri) {
             askWhereToStart = false;
@@ -3655,6 +3769,14 @@ public class PlayerActivity extends Activity {
                     return;
                 }
                 // mpv also ends a stream that broke off; only near the end is it the film's
+                if (FlowStreamPolicy.isDirect(String.valueOf(mPrefs.mediaUri))
+                        && !FlowStreamPolicy.confirmedEnd(player.getCurrentPosition(), player.getDuration())) {
+                    if (!reconnectBrokenStream("incomplete Flow response")) {
+                        updateLoading(false);
+                        showStreamRetry(false);
+                    }
+                    return;
+                }
                 if (player.getDuration() == C.TIME_UNSET || nearTheEnd()) {
                     onFilmEnded();
                 } else if ((pictureSeen || reconnectAttempt >= 0) && Utils.isSupportedNetworkUri(mPrefs.mediaUri)) {
@@ -3813,7 +3935,9 @@ public class PlayerActivity extends Activity {
         }
         @Override
         public void onPlayerError(PlaybackException error) {
-            if (mPrefs.mediaUri != null && PlaybackError.gone(error, mPrefs.mediaUri.toString())) {
+            if (mPrefs.mediaUri != null && (PlaybackError.gone(error, mPrefs.mediaUri.toString())
+                    || (FlowStreamPolicy.isDirect(mPrefs.mediaUri.toString())
+                        && FlowStreamPolicy.stopHttpRecovery(PlaybackError.status(error))))) {
                 reconnectAttempt = -1;
                 updateLoading(false);
                 if (alive) PlaybackError.show(PlayerActivity.this, error, useMpvEngine() ? "mpv" : "media3",
@@ -3849,6 +3973,7 @@ public class PlayerActivity extends Activity {
             }
             final boolean waitingToResume = askWhereToStart
                     || (startPositionDialog != null && startPositionDialog.isShowing());
+            if (offline && !waitingToResume && isConnectionError(error) && tryDownloadedCopy(true)) return;
             if (isConnectionError(error) && (offline || waitingToResume)) {
                 askWhereToStart = false;
                 if (startPositionDialog != null) startPositionDialog.dismiss();
@@ -3887,7 +4012,7 @@ public class PlayerActivity extends Activity {
             if (!pictureSeen) {
                 android.util.Log.w(Utils.TAG, "Media3 error before the first frame", error);
             }
-            if (pictureSeen && nearTheEnd()) {
+            if (pictureSeen && nearTheEnd() && !flowInterrupted()) {
                 endInPlace(error);
                 return;
             }
@@ -3974,6 +4099,8 @@ public class PlayerActivity extends Activity {
             return false;
         }
         final long duration = player.getDuration();
+        if (FlowStreamPolicy.isDirect(String.valueOf(mPrefs.mediaUri)))
+            return FlowStreamPolicy.confirmedEnd(player.getCurrentPosition(), duration);
         // a short clip gets a quarter of itself, or its real end reads as a dropped stream
         // and it opens again from the start (a 10 s Short played twice)
         return duration != C.TIME_UNSET && duration > 0
@@ -4018,7 +4145,7 @@ public class PlayerActivity extends Activity {
 
     private void askStillWatching(final Uri next) {
         player.setPlayWhenReady(false);
-        Utils.showFocused(new AlertDialog.Builder(this)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.still_watching_title)
                 .setMessage(rememberedName(next))
                 .setNegativeButton(R.string.still_watching_stop, null)
@@ -4148,7 +4275,7 @@ public class PlayerActivity extends Activity {
             if (!com.brouken.player.ytdlp.WebVideo.isYouTube(uri)) {
                 return false;
             }
-            new AlertDialog.Builder(this)
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.web_needs_download_title)
                     .setMessage(R.string.web_needs_download)
                     .setPositiveButton(R.string.web_open_settings, (d, w) -> openWebsitesSettings())
@@ -4229,7 +4356,7 @@ public class PlayerActivity extends Activity {
         }
         final boolean never = failure.kind == com.brouken.player.ytdlp.WebVideo.Failure.DRM
                 || failure.kind == com.brouken.player.ytdlp.WebVideo.Failure.UNSUPPORTED;
-        final AlertDialog.Builder builder = new AlertDialog.Builder(this)
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(never ? R.string.web_failed_never : R.string.web_failed_title)
                 .setNegativeButton(R.string.web_close, null);
         if (!never) {
@@ -4305,6 +4432,89 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    private java.util.concurrent.atomic.AtomicBoolean copyCheck;
+    private androidx.appcompat.app.AlertDialog copyDialog;
+
+    private void cancelCopyCheck() {
+        if (copyCheck != null) copyCheck.set(true);
+        copyCheck = null;
+        if (copyDialog != null) copyDialog.dismiss();
+        copyDialog = null;
+    }
+
+    private boolean tryDownloadedCopy(boolean offline) {
+        if (copyCheck != null) return true;
+        if (!alive || isFinishing() || isDestroyed() || !ownsPlayer() || player == null
+                || flowPlayback == null || !flowPlayback.localRecoveryAllowed() || playingLive()
+                || !getSharedPreferences("flow_hub", MODE_PRIVATE).getBoolean("auto_switch",false)) return false;
+        final Player failed = player;
+        final Uri original = mPrefs.mediaUri;
+        final long anchor = failed.getCurrentPosition();
+        final long position = pictureSeen ? (seekUnconfirmed ? positionBeforeSeek : anchor) : brokeOffAtMs;
+        final long duration = failed.getDuration()>0 ? failed.getDuration() : brokeOffDurationMs;
+        final PlaybackException error = failed.getPlayerError();
+        String name = FlowStreamPolicy.recoveryJournal(FlowConnection.fileKey(original),String.valueOf(original),
+                position,duration,error==null ? 0 : PlaybackError.status(error));
+        if (name == null) return false;
+        final java.io.File journal = new java.io.File(new java.io.File(getNoBackupFilesDir(),"flow-offline"),name);
+        if (!journal.isFile() || !FlowOffline.BUSY.compareAndSet(false,true)) return false;
+        final java.util.concurrent.atomic.AtomicBoolean stop = new java.util.concurrent.atomic.AtomicBoolean();
+        copyCheck = stop;
+        final boolean play = failed.getPlayWhenReady() || failed.getPlaybackState()==Player.STATE_ENDED;
+        copyDialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.flow_checking)
+                .setNegativeButton(android.R.string.cancel,(d,i)->stop.set(true))
+                .setOnCancelListener(d->stop.set(true)).show();
+        new Thread(()-> {
+            Intent local = null;
+            boolean missing = false;
+            try {
+                FlowOffline job = FlowOffline.read(journal);
+                if (!job.journal.equals(journal) || !job.finished()) throw new java.io.IOException();
+                job.verify(job.media,new FlowOffline.Watch() {
+                    public void check() throws java.io.IOException {
+                        if (stop.get()) throw new java.io.IOException();
+                    }
+                    public void progress(long bytes) {}
+                });
+                local = new Intent(this,PlayerActivity.class).setAction(Intent.ACTION_VIEW)
+                        .setDataAndType(Uri.fromFile(job.media),"video/*")
+                        .putExtra(API_TITLE, job.name);
+                if (job.includeCaption && job.captionValid()) {
+                    local.putExtra("subs",new Uri[]{Uri.fromFile(job.caption)})
+                            .putExtra("flow_copy_from_ms",job.captionFrom)
+                            .putExtra("flow_copy_delay_ms",job.captionDelay);
+                } else missing = job.includeCaption;
+            } catch (Exception ignored) { local = null; }
+            final Intent launch = local;
+            final boolean noCaption = missing;
+            runOnUiThread(()->{
+                FlowOffline.BUSY.set(false);
+                if (copyCheck != stop) return;
+                boolean canceled = stop.get();
+                cancelCopyCheck();
+                if (!alive || isDestroyed() || isFinishing() || player != failed || !ownsPlayer()
+                        || !original.equals(mPrefs.mediaUri) || failed.isPlaying()
+                        || failed.getPlaybackState()==Player.STATE_READY
+                        || failed.getCurrentPosition()!=anchor || failed.getPlayerError()!=error) return;
+                if (launch==null || canceled || flowPlayback==null || !flowPlayback.localRecoveryAllowed()) {
+                    showStreamRetry(offline);
+                    return;
+                }
+                boolean resume = play && (failed.getPlayWhenReady() || failed.getPlaybackState()==Player.STATE_ENDED);
+                releasePlayer(false);
+                setIntent(launch);
+                openFromLaunch(launch);
+                mPrefs.updatePosition(position);
+                playOnLoad = resume;
+                initializePlayer();
+                android.widget.Toast.makeText(this,noCaption ? R.string.flow_caption_failed
+                        : R.string.flow_local_recovery,android.widget.Toast.LENGTH_LONG).show();
+            });
+        },"Flow verify backup").start();
+        return true;
+    }
+
     private boolean reconnectBrokenStream(final String why) {
         final Uri interrupted = mPrefs.mediaUri;
         final boolean live = playingLive();
@@ -4321,12 +4531,13 @@ public class PlayerActivity extends Activity {
         if (player != null && player.getDuration() != C.TIME_UNSET) {
             brokeOffDurationMs = player.getDuration();
         }
-        if (dropsInARow >= RECONNECT_WAITS_MS.length) {
+        int budget = FlowStreamPolicy.isDirect(String.valueOf(interrupted)) ? 1 : RECONNECT_WAITS_MS.length;
+        if (dropsInARow >= budget) {
             android.util.Log.i(Utils.TAG, "Stream broke off (" + why + ") " + dropsInARow
                     + " times without playing on: not opened again");
             reconnectAttempt = -1;
             dropsInARow = 0;
-            return false;
+            return tryDownloadedCopy(false);
         }
         if (reconnectAttempt < 0) {
             // mpv pauses itself at the end of what it had
@@ -4444,7 +4655,7 @@ public class PlayerActivity extends Activity {
         final boolean onMpv = "mpv".equals(mPrefs.playbackEngine);
         final String other = onMpv ? "media3" : "mpv";
 
-        Utils.showFocused(new AlertDialog.Builder(this)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(title)
                 .setMessage(getString(message,
                         getString(onMpv ? R.string.pref_engine_mpv : R.string.pref_engine_media3),
@@ -4597,7 +4808,7 @@ public class PlayerActivity extends Activity {
     private static final long CARD_RETURN_MS = 3_000L;
 
     @Nullable
-    private android.app.AlertDialog filmPanel;
+    private androidx.appcompat.app.AlertDialog filmPanel;
 
     private final Runnable overlayShower = () -> {
         if (onlineController == null || mPrefs.mediaUri == null) {
@@ -4731,8 +4942,8 @@ public class PlayerActivity extends Activity {
     }
 
     @Nullable
-    private android.app.AlertDialog cardReturnsWhenClosed(
-            @Nullable final android.app.AlertDialog dialog) {
+    private androidx.appcompat.app.AlertDialog cardReturnsWhenClosed(
+            @Nullable final androidx.appcompat.app.AlertDialog dialog) {
         if (dialog != null) {
             dialog.setOnDismissListener(d -> hideOverlayCardForNow());
         }
@@ -4866,6 +5077,7 @@ public class PlayerActivity extends Activity {
 
     // also used by onNewIntent, so it must forget everything about the previous film
     private void openFromLaunch(final Intent intent) {
+        cancelCopyCheck();
         playOnLoad = true;
 
         forgetPreviousFilm();
@@ -5458,7 +5670,7 @@ public class PlayerActivity extends Activity {
         snackbar = Snackbar.make(coordinatorLayout, textPrimary, duration);
         if (textSecondary != null) {
             snackbar.setAction(R.string.error_details, v -> {
-                final AlertDialog.Builder builder = new AlertDialog.Builder(PlayerActivity.this);
+                final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(PlayerActivity.this);
                 builder.setMessage(textSecondary);
                 builder.setPositiveButton(android.R.string.ok, (dialogInterface, i) -> dialogInterface.dismiss());
                 final AlertDialog dialog = builder.create();
@@ -5760,6 +5972,7 @@ public class PlayerActivity extends Activity {
     private void applySubtitleDelay() {
         int newDelayMs = mPrefs.getSubtitleDelayForUri(mPrefs.mediaUri);
         subtitleDelayMs.set(newDelayMs);
+        if(flowTiming!=null){flowTiming.base(newDelayMs); newDelayMs=subtitleDelayMs.get();}
 
         if (player instanceof com.brouken.player.mpv.MpvPlayer) {
             ((com.brouken.player.mpv.MpvPlayer) player).setSubtitleDelayMs(newDelayMs);
@@ -5812,6 +6025,7 @@ public class PlayerActivity extends Activity {
             mpvPlayer.setSubtitleDelayMs(subtitleDelay);
             mpvPlayer.setAudioDelayMs(audioDelay);
         }
+        if(flowTiming!=null)flowTiming.base(subtitleDelay);
     }
 
     private void restartPlayback() {
@@ -5950,7 +6164,7 @@ public class PlayerActivity extends Activity {
     }
 
     void askForScope(boolean loadSubtitlesOnCancel, boolean skipToNextOnCancel) {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(PlayerActivity.this);
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(PlayerActivity.this);
         builder.setMessage(String.format(getString(R.string.request_scope), getString(R.string.app_name)));
         builder.setPositiveButton(android.R.string.ok, (dialogInterface, i) -> requestDirectoryAccess()
         );
@@ -6011,6 +6225,7 @@ public class PlayerActivity extends Activity {
 
     private void stopStalledStream() {
         final boolean offline = Utils.playbackIsOffline(this, mPrefs.mediaUri);
+        if (offline && tryDownloadedCopy(true)) return;
         if (!offline && (readyOnce || reconnectAttempt >= 0)
                 && reconnectBrokenStream("buffering timed out")) return;
         if (!offline && !readyOnce && !mpvFallbackActive && "auto".equals(mPrefs.playbackEngine)
@@ -6030,7 +6245,7 @@ public class PlayerActivity extends Activity {
     private void showStreamRetry(boolean offline) {
         if (!alive) return;
         playerView.showController();
-        Utils.showFocused(new AlertDialog.Builder(this)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(offline ? R.string.playback_offline : R.string.playback_connection_failed)
                 .setMessage(R.string.playback_connection_help)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -6139,7 +6354,7 @@ public class PlayerActivity extends Activity {
     }
 
     void askDeleteMedia() {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(PlayerActivity.this);
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(PlayerActivity.this);
         builder.setMessage(getString(R.string.delete_query));
         builder.setPositiveButton(R.string.delete_confirmation, (dialogInterface, i) -> {
             releasePlayer();
@@ -6802,7 +7017,7 @@ public class PlayerActivity extends Activity {
             }
         };
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(this)
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.capability_title)
                 .setView(body)
                 .setCancelable(false)
@@ -8435,7 +8650,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void askRemoveOwnAspect(final int step) {
-        Utils.showFocused(new AlertDialog.Builder(this)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(aspectName(step))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.video_resize_remove_own, (dialog, which) -> removeOwnAspect(step))
@@ -8532,7 +8747,7 @@ public class PlayerActivity extends Activity {
         final android.widget.FrameLayout box = new android.widget.FrameLayout(this);
         box.setPadding(pad, pad / 2, pad, 0);
         box.addView(input);
-        Utils.showFocused(new AlertDialog.Builder(this)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.video_resize_set_own)
                 .setView(box)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -9058,7 +9273,7 @@ public class PlayerActivity extends Activity {
 
     // the player is kept across settings; only these need the file reopened
     private static final String[] REBUILD_ON_RETURN = {
-            "playbackEngine", "adaptiveBuffering", "flowBufferGraph", "tunneling",
+            "playbackEngine", "adaptiveBuffering", "tunneling",
             "decoderPriority", "mapDV7ToHevc", "convertDvToHdr10Plus",
     };
 

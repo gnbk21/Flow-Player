@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="BaseTheme.Player" parent="Theme.AppCompat.NoActionBar">
+    <style name="BaseTheme.Player" parent="Theme.Material3Expressive.Dark.NoActionBar">
         <item name="android:statusBarColor">@color/ui_controls_background</item>
         <item name="android:navigationBarColor">@color/ui_controls_background</item>
         <item name="android:windowBackground">@color/black</item>
@@ -20,7 +20,7 @@
         <item name="colorControlHighlight">@color/white</item>
     </style>
 
-    <style name="Theme.Player.Home" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Player.Home" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="accentColor">@color/accent_orange</item>
         <item name="colorAccent">?attr/accentColor</item>
         <item name="android:colorAccent">?attr/accentColor</item>
@@ -29,7 +29,7 @@
     </style>
 
     <!-- the preference widgets need an AppCompat DayNight theme -->
-    <style name="Theme.Player.Settings" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Player.Settings" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="accentColor">@color/accent_orange</item>
         <item name="colorAccent">?attr/accentColor</item>
         <item name="android:colorAccent">?attr/accentColor</item>
@@ -44,7 +44,7 @@
     </style>
 
     <!-- Material's bottom sheet needs its own theme here -->
-    <style name="Theme.Player.RecentSheet" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
+    <style name="Theme.Player.RecentSheet" parent="Theme.Material3.DayNight.BottomSheetDialog">
         <item name="accentColor">@color/accent_orange</item>
         <item name="colorAccent">?attr/accentColor</item>
     </style>
@@ -111,4 +111,8 @@
     <style name="Accent.Fuchsia" parent=""><item name="accentColor">@color/accent_fuchsia</item><item name="colorAccent">@color/accent_fuchsia</item><item name="android:colorAccent">@color/accent_fuchsia</item></style>
     <style name="Accent.Pink" parent=""><item name="accentColor">@color/accent_pink</item><item name="colorAccent">@color/accent_pink</item><item name="android:colorAccent">@color/accent_pink</item></style>
     <style name="Accent.Slate" parent=""><item name="accentColor">@color/accent_slate</item><item name="colorAccent">@color/accent_slate</item><item name="android:colorAccent">@color/accent_slate</item></style>
+    <style name="FlowSection" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.028</item>
+    </style>
 </resources>

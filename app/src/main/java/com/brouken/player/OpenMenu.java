@@ -54,7 +54,7 @@ final class OpenMenu {
             actions.add(reIdentify);
         }
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.subtitle_source_title);
         PlayerStyle.dress(builder.setAdapter(withIcons(builder.getContext(), labels, icons),
                         (dialog, which) -> actions.get(which).run())
@@ -108,7 +108,7 @@ final class OpenMenu {
             actions.add(() -> showRecent(activity, recent));
         }
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.open_source_title);
         PlayerStyle.dress(builder.setAdapter(withIcons(builder.getContext(), labels, icons),
                         (dialog, which) -> actions.get(which).run())
@@ -137,7 +137,7 @@ final class OpenMenu {
         container.addView(input, params);
 
         // Paste must not dismiss, so its listener is set after show()
-        final AlertDialog dialog = new AlertDialog.Builder(activity)
+        final AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.open_url_title)
                 .setView(container)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -194,7 +194,7 @@ final class OpenMenu {
             labels[i] = recent.get(i).name;
         }
 
-        PlayerStyle.dress(new AlertDialog.Builder(activity)
+        PlayerStyle.dress(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.open_source_recent)
                 .setItems(labels, (dialog, which) -> {
                     final History.Entry entry = recent.get(which);

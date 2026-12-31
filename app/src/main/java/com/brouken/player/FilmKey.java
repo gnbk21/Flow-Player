@@ -24,6 +24,12 @@ public final class FilmKey {
         if (uri == null) {
             return null;
         }
+        final String flow = FlowConnection.fileKey(uri);
+        if (flow != null) return flow;
+        if (FlowStreamPolicy.isDirect(uri.toString())) {
+            // A guest launch does not own the paired file's timing preferences.
+            return "guest:" + java.util.UUID.nameUUIDFromBytes(uri.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
         final String name = Utils.getFileName(context, uri, true);
         if (name != null && identifies(name)) {
             return "f:" + name.trim().toLowerCase(Locale.ROOT);

@@ -140,7 +140,7 @@ public class WebmVttMatroskaExtractor implements Extractor {
             new WebmVttMatroskaExtractor(SubtitleParser.Factory.UNSUPPORTED, FLAG_EMIT_RAW_SUBTITLE_DATA)
           };
 
-  private static final String TAG = "WebmVttMatroskaExtractor";
+  private static final String TAG = "WebmVttMkvExtractor";
 
   private static final int UNSET_ENTRY_ID = -1;
 

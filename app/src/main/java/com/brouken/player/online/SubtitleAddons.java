@@ -513,7 +513,7 @@ public final class SubtitleAddons {
         if (head.contains("-->")) {
             return true; // SRT, VTT
         }
-        if (head.trim().startsWith("WEBVTT") || head.startsWith("﻿WEBVTT")) {
+        if (head.trim().startsWith("WEBVTT") || head.startsWith("\uFEFFWEBVTT")) {
             return true;
         }
         return head.contains("[Script Info]") || head.matches("(?s).*Dialogue:\\s*\\d.*");

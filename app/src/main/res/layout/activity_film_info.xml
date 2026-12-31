@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
@@ -377,6 +378,6 @@
         android:background="@drawable/film_back_circle"
         android:contentDescription="@string/film_back"
         android:src="@drawable/ic_arrow_back_24dp"
-        android:tint="@android:color/white" />
+        app:tint="@android:color/white" />
 
 </FrameLayout>

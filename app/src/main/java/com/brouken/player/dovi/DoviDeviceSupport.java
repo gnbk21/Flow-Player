@@ -85,7 +85,7 @@ public final class DoviDeviceSupport {
         }
         final DisplayManager displayManager = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
         final Display display = displayManager != null ? displayManager.getDisplay(Display.DEFAULT_DISPLAY) : null;
-        if (display == null || !display.isHdr() || display.getHdrCapabilities() == null) {
+        if (display == null || (Build.VERSION.SDK_INT >= 26 && !display.isHdr()) || display.getHdrCapabilities() == null) {
             return false;
         }
         for (int type : display.getHdrCapabilities().getSupportedHdrTypes()) {

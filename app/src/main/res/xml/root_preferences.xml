@@ -34,7 +34,7 @@
             app:key="playerStyle"
             app:choiceDescriptions="@array/player_style_descriptions"
             app:choicePictures="@array/player_style_pictures"
-            app:defaultValue="classic"
+            app:defaultValue="material"
             app:entries="@array/player_style_entries"
             app:entryValues="@array/player_style_values"
             app:title="@string/pref_player_style"
@@ -44,7 +44,7 @@
             app:key="controlsOrder"
             app:title="@string/pref_controls_order" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="hideStatusBar"
             app:defaultValue="false"
             app:summary="@string/pref_hide_status_bar_summary"
@@ -78,7 +78,7 @@
             app:title="@string/set_battery"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="titleLogo"
             app:defaultValue="true"
             app:summary="@string/pref_title_logo_summary"
@@ -110,13 +110,13 @@
             app:title="@string/pref_home_layout"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="homeShelves"
             app:defaultValue="false"
             app:summary="@string/pref_home_shelves_summary"
             app:title="@string/pref_home_shelves" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="homeSwitches"
             app:defaultValue="true"
             app:summary="@string/pref_home_switches_summary"
@@ -132,7 +132,7 @@
             app:title="@string/pref_folder_look"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="homeBetterFrames"
             app:defaultValue="false"
             app:summary="@string/pref_better_frames_summary"
@@ -147,7 +147,7 @@
             app:showSeekBarValue="true"
             app:title="@string/set_recent_count" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="recentHere"
             app:defaultValue="true"
             app:summary="@string/pref_recent_here_summary"
@@ -177,12 +177,12 @@
             app:summary="@string/pref_intro_again_summary"
             app:title="@string/pref_intro_again" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="showSubtitleBadge"
             app:title="@string/pref_subtitle_badge"
             app:defaultValue="false" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="showPosterProgress"
             app:title="@string/pref_poster_progress"
             app:defaultValue="false" />
@@ -237,13 +237,13 @@
                 app:title="@string/pref_start_place"
                 app:useSimpleSummaryProvider="true" />
 
-            <SwitchPreferenceCompat
-                app:key="autoPlayNext"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="autoPlayNext"
                 app:defaultValue="false"
                 app:title="@string/pref_auto_next" />
 
-            <SwitchPreferenceCompat
-                app:key="askStillWatching"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="askStillWatching"
                 app:defaultValue="false"
                 app:dependency="autoPlayNext"
                 app:summary="@string/pref_still_watching_summary"
@@ -267,25 +267,25 @@
                 app:switchSketch="@drawable/sketch_pip"
                 app:title="@string/pref_auto_pip" />
 
-            <SwitchPreferenceCompat
-                app:key="backgroundAudio"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="backgroundAudio"
                 app:defaultValue="false"
                 app:title="@string/pref_background_audio" />
 
-            <SwitchPreferenceCompat
-                app:key="keepScreenOn"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="keepScreenOn"
                 app:defaultValue="false"
                 app:summary="@string/pref_keep_screen_on_on"
                 app:title="@string/pref_keep_screen_on" />
 
-            <SwitchPreferenceCompat
-                app:key="frameRateMatching"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="frameRateMatching"
                 app:defaultValue="false"
                 app:summary="@string/pref_framerate_matching_on"
                 app:title="@string/pref_framerate_matching" />
 
-            <SwitchPreferenceCompat
-                app:key="skipSilence"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="skipSilence"
                 app:defaultValue="false"
                 app:title="@string/pref_skip_silence" />
 
@@ -300,20 +300,20 @@
                 app:summary="@string/pref_repeat_toggle_summary"
                 app:title="@string/pref_repeat_toggle" />
 
-            <SwitchPreferenceCompat
-                app:key="warnCapability"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="warnCapability"
                 app:defaultValue="true"
                 app:summary="@string/pref_warn_capability_on"
                 app:title="@string/pref_warn_capability" />
 
-            <SwitchPreferenceCompat
-                app:key="adaptiveBuffering"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="adaptiveBuffering"
                 app:defaultValue="true"
                 app:summary="@string/pref_adaptive_buffering_on"
                 app:title="@string/pref_adaptive_buffering" />
 
-            <SwitchPreferenceCompat
-                app:key="flowBufferGraph"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="flowBufferGraph"
                 app:defaultValue="false"
                 app:summary="@string/flow_buffer_summary"
                 app:title="@string/flow_buffer_title" />
@@ -339,19 +339,19 @@
             app:summary="@string/pref_language_audio_priority_summary"
             app:title="@string/pref_language_audio_priority" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="volumeBoost"
             app:defaultValue="false"
             app:summary="@string/pref_volume_boost_on"
             app:title="@string/pref_volume_boost" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="evenVolume"
             app:defaultValue="false"
             app:summary="@string/pref_even_volume_summary"
             app:title="@string/pref_even_volume" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="volumeKeysPlayerOnly"
             app:defaultValue="false"
             app:title="@string/pref_volume_keys" />
@@ -419,7 +419,7 @@
             app:summary="@string/pref_language_subtitle_priority_summary"
             app:title="@string/pref_language_subtitle_priority" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="subtitleAutoSearch"
             app:defaultValue="false"
             app:title="@string/pref_auto_search" />
@@ -432,7 +432,7 @@
             app:title="@string/subtitle_color_title"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="subtitleBox"
             app:defaultValue="false"
             app:title="@string/subbox_box" />
@@ -484,7 +484,7 @@
             app:showSeekBarValue="true"
             app:title="@string/subbox_text_see_through" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="subtitleCustomFontEnabled"
             app:defaultValue="false"
             app:title="@string/pref_custom_subtitle_font" />
@@ -562,7 +562,7 @@
             app:title="@string/pref_identify"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="aniListHelp"
             app:defaultValue="true"
             app:summary="@string/set_anilist_summary"
@@ -600,12 +600,12 @@
             app:switchSketch="@drawable/sketch_skip"
             app:title="@string/pref_skip" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="prefillSearch"
             app:defaultValue="true"
             app:title="@string/pref_prefill" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="linkSubtitleAndInfo"
             app:defaultValue="true"
             app:summary="@string/pref_link_titles_on"
@@ -623,8 +623,8 @@
 
         <PreferenceCategory app:title="@string/pref_mdblist_header">
 
-            <SwitchPreferenceCompat
-                app:key="mdblistEnabled"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="mdblistEnabled"
                 app:defaultValue="false"
                 app:summary="@string/pref_mdblist_summary"
                 app:title="@string/pref_mdblist" />
@@ -634,8 +634,8 @@
                 app:dialogMessage="@string/pref_key_mdblist_dialog"
                 app:title="@string/pref_key_mdblist" />
 
-            <SwitchPreferenceCompat
-                app:key="mdblistOnCard"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:key="mdblistOnCard"
                 app:defaultValue="true"
                 app:dependency="mdblistEnabled"
                 app:summary="@string/pref_mdblist_card_summary"
@@ -717,8 +717,8 @@
                 app:persistent="false"
                 app:title="WeTrakr" />
 
-            <SwitchPreferenceCompat
-                app:defaultValue="true"
+            <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
+            app:defaultValue="true"
                 app:key="watchedAuto"
                 app:summary="@string/watched_auto_desc"
                 app:title="@string/watched_auto" />
@@ -748,7 +748,7 @@
             app:key="historyOpen"
             app:title="@string/pref_history" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="historyKeepFailed"
             app:defaultValue="false"
             app:title="@string/pref_history_failed" />
@@ -789,19 +789,19 @@
             app:title="@string/pref_decoder_priority"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="tunneling"
             app:defaultValue="false"
             app:summary="@string/pref_tunneling_summary"
             app:title="@string/pref_tunneling" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="mapDV7ToHevc"
             app:defaultValue="false"
             app:summary="@string/pref_map_dv7_summary"
             app:title="@string/pref_map_dv7" />
 
-        <SwitchPreferenceCompat
+        <SwitchPreferenceCompat app:widgetLayout="@layout/flow_switch"
             app:key="convertDvToHdr10Plus"
             app:defaultValue="false"
             app:singleLineTitle="false"

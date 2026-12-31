@@ -1,6 +1,6 @@
 package com.brouken.player;
 
-import android.app.Activity;
+import androidx.fragment.app.FragmentActivity;
 import android.content.Intent;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,14 +17,20 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
-import androidx.preference.PreferenceManager;
+import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-final class SettingsSearch {
+public final class SettingsSearch {
+    // Use the public preference lifecycle for a full-tree index, even on a subpage.
+    public static final class SearchTree extends PreferenceFragmentCompat {
+        @Override public void onCreatePreferences(android.os.Bundle state, String rootKey) {
+            setPreferencesFromResource(R.xml.root_preferences, null);
+        }
+    }
 
     private static final class Hit {
         final String title;
@@ -47,7 +53,7 @@ final class SettingsSearch {
     private SettingsSearch() {
     }
 
-    static void show(final Activity activity) {
+    static void show(final FragmentActivity activity) {
         final List<Hit> all = index(activity);
         final float density = activity.getResources().getDisplayMetrics().density;
 
@@ -84,7 +90,7 @@ final class SettingsSearch {
         };
         results.setAdapter(adapter);
 
-        final AlertDialog dialog = new AlertDialog.Builder(activity)
+        final AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setView(box)
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
@@ -125,10 +131,16 @@ final class SettingsSearch {
         input.requestFocus();
     }
 
-    private static List<Hit> index(final Activity activity) {
+    private static List<Hit> index(final FragmentActivity activity) {
         final List<Hit> hits = new ArrayList<>();
-        final PreferenceManager manager = new PreferenceManager(activity);
-        final PreferenceScreen root = manager.inflateFromResource(activity, R.xml.root_preferences, null);
+        final androidx.fragment.app.FragmentManager manager = activity.getSupportFragmentManager();
+        if (manager.isStateSaved()) return hits;
+        final SearchTree index = new SearchTree();
+        manager.beginTransaction().add(index, "preference-search")
+                .setMaxLifecycle(index, androidx.lifecycle.Lifecycle.State.CREATED).commitNow();
+        final PreferenceScreen root = index.getPreferenceScreen();
+        manager.beginTransaction().remove(index).commitNow();
+        if (root == null) return hits;
         // the page hides it on a device without a battery, so the search does too
         final Preference battery = root.findPreference(PlayerCorner.BATTERY);
         if (battery != null && !PlayerCorner.hasBattery(activity)) {

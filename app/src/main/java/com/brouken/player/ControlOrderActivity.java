@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,11 +25,14 @@ public class ControlOrderActivity extends AppCompatActivity {
 
     private LinearLayout rows;
 
+    private FlowSurface surface;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         Accent.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_control_order);
+        surface=FlowSurface.settingsPage(this,R.layout.activity_control_order);
+        surface.pressable(findViewById(R.id.control_bar_mode_row));
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -49,7 +52,7 @@ public class ControlOrderActivity extends AppCompatActivity {
             for (int i = 0; i < modes.length; i++) {
                 labels[i] = getText(modes[i].label);
             }
-            new androidx.appcompat.app.AlertDialog.Builder(this)
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.controls_bar_mode)
                     .setSingleChoiceItems(labels, ControlOrder.barMode(this).ordinal(), (dialog, which) -> {
                         ControlOrder.setBarMode(this, modes[which]);
@@ -89,9 +92,13 @@ public class ControlOrderActivity extends AppCompatActivity {
             final TextView note = row.findViewById(R.id.row_note);
             final ImageButton up = row.findViewById(R.id.row_up);
             final ImageButton down = row.findViewById(R.id.row_down);
-            final CheckBox shown = row.findViewById(R.id.row_shown);
+            final MaterialSwitch shown = row.findViewById(R.id.row_shown);
+            surface.orderRow(row);
 
             name.setText(ControlOrder.label(key));
+            for (View button : new View[]{up,down,shown}) {
+                button.setContentDescription(name.getText()+" · "+button.getContentDescription());
+            }
             final android.widget.ImageView icon = row.findViewById(R.id.row_icon);
             icon.setImageResource(ControlOrder.icon(key));
 

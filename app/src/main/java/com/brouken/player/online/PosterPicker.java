@@ -1,7 +1,7 @@
 package com.brouken.player.online;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.res.Configuration;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -67,7 +67,7 @@ final class PosterPicker {
         grid.setPadding(pad, pad, pad, pad);
         grid.setClipToPadding(false);
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(com.brouken.player.AppTheme.panels(activity))
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(com.brouken.player.AppTheme.panels(activity))
                 .setTitle(title)
                 .setView(grid)
                 .setNegativeButton(android.R.string.cancel, null);

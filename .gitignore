@@ -30,3 +30,7 @@ local.properties
 
 # Local planning note, not part of the project
 v4.1.0Roadmap.md
+/debug.keystore
+*.p12
+*.dpapi
+*.jks

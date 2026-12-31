@@ -3,6 +3,12 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <com.brouken.player.SettingsHeaderPreference
+        app:key="header_flow"
+        app:icon="@drawable/ic_settings_home"
+        app:title="@string/flow_hub"
+        app:summary="@string/flow_hub_hint" />
+
+    <com.brouken.player.SettingsHeaderPreference
         app:fragment="com.brouken.player.SettingsActivity$SettingsFragment"
         app:icon="@drawable/ic_settings_appearance"
         app:key="header_appearance"

@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">Синхронизиране на гледането офлайн</string>
+    <string name="flow_copy_scope">За новите изтегляния на профила изпращай позицията при връщане в библиотеката. Нужни са права за изтегляне и редактиране.</string>
+    <string name="flow_sync_now">Синхронизиране сега</string>
+    <string name="flow_copy_conflict">Друг екран е активен или позицията е променена. Запазена е позицията на сървъра.</string>
+    <string name="flow_synced">Позицията е синхронизирана</string>
+    <string name="flow_no_pending">Няма чакащи промени за профила</string>
+    <string name="flow_queue_first">В началото на опашката</string>
+    <string name="flow_queue_up">Нагоре</string>
+    <string name="flow_queue_down">Надолу</string>
+    <string name="flow_grid">Плакати</string>
+    <string name="flow_list">Списък</string>
+    <string name="flow_start_page">Начална страница на библиотеката</string>
+    <string name="flow_compact">Компактна навигация</string>
+    <string name="flow_home_queue">Показване на следващите</string>
+    <string name="flow_home_recent">Показване на наскоро добавените</string>
+    <string name="flow_recent">Наскоро добавени</string>
+    <string name="flow_up_next">Следват</string>
+    <string name="flow_favs">Любими</string>
+    <string name="flow_all">Всички</string>
+    <string name="flow_groups">Колекции</string>
+    <string name="flow_started">Започнати</string>
+    <string name="flow_not_watched">Негледани</string>
+    <string name="flow_completed">Гледани</string>
+    <string name="flow_newest">Първо най-новите</string>
+    <string name="flow_alpha">Заглавие</string>
+    <string name="flow_copy_export">Експортиране на проверения видеоклип</string>
+    <string name="flow_export_done">Експортирането завърши</string>
+    <string name="flow_export_error">Неуспешно експортиране. Проверете свободното място и изтрийте непълния файл.</string>
+    <string name="flow_auto_switch">При прекъсване премини към провереното копие</string>
+    <string name="flow_local_recovery">Гледането продължава от изтегленото копие</string>
+    <string name="flow_review_progress">Преглед на напредъка</string>
+    <string name="flow_keep_server">Запазване от сървъра</string>
+    <string name="flow_use_phone">Използване от устройството</string>
+    <string name="flow_navigation">Навигация</string>
+    <string name="flow_library_first">Отваряне на библиотеката Flow при стартиране</string>
+</resources>

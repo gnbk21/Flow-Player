@@ -73,7 +73,7 @@ public final class PlayerStyle {
 
     public static String stored(@NonNull final Context context) {
         final String value = PreferenceManager.getDefaultSharedPreferences(context)
-                .getString(PREF_KEY, CLASSIC);
+                .getString(PREF_KEY, MATERIAL);
         return GLASS.equals(value) || MATERIAL.equals(value) ? value : CLASSIC;
     }
 
@@ -290,7 +290,7 @@ public final class PlayerStyle {
         final View view = playerView.findViewById(R.id.exo_play_pause);
         if (view instanceof ImageButton) {
             final ImageButton play = (ImageButton) view;
-            final int size = dp(glass ? 64 : 72);
+            final int size = dp(glass ? 64 : activity.getResources().getConfiguration().screenWidthDp<360 ? 64 : 76);
             final ViewGroup.LayoutParams params = play.getLayoutParams();
             params.width = size;
             params.height = size;
@@ -300,7 +300,8 @@ public final class PlayerStyle {
             play.setScaleType(ImageView.ScaleType.FIT_CENTER);
             play.setBackground(withFocusRing(() -> glass
                     ? frost.drawable(Frost.ROUND)
-                    : oval(palette.primaryContainer)));
+                    : rounded(palette.primaryContainer, 26, 0)));
+            FlowSurface.motion(play,true);
             play.setImageTintList(ColorStateList.valueOf(glass ? Color.WHITE : palette.onPrimaryContainer));
             plainPlayIcons(playerView);
         }
@@ -361,7 +362,7 @@ public final class PlayerStyle {
         }
         final GradientDrawable shape = new GradientDrawable();
         shape.setColor(palette.panel);
-        final float r = dp(28);
+        final float r = dp(32);
         final boolean rtl = activity.getResources().getConfiguration().getLayoutDirection()
                 == View.LAYOUT_DIRECTION_RTL;
         shape.setCornerRadii(rtl
@@ -372,6 +373,10 @@ public final class PlayerStyle {
 
     public void dressPanel(@NonNull final View root) {
         root.setBackground(panelBackground());
+        if (!glass) {
+            root.setElevation(dp(4));
+            root.setClipToOutline(true);
+        }
         final TextView title = root.findViewById(android.R.id.text1);
         if (title == null) {
             return;
@@ -390,6 +395,10 @@ public final class PlayerStyle {
         }
         if (summary != null) {
             text(summary, glass ? palette.onSurfaceVariant : palette.primary);
+        }
+        if (!glass) {
+            row.setMinimumHeight(Math.max(row.getMinimumHeight(),dp(56)));
+            FlowSurface.motion(row,false);
         }
         dressRow(row);
         // the halves flash pressed under a remote's left and right too
@@ -423,7 +432,8 @@ public final class PlayerStyle {
         final StateListDrawable focus = new StateListDrawable();
         focus.addState(new int[]{android.R.attr.state_focused}, new InsetDrawable(
                 rounded(glass ? 0x24FFFFFF : palette.tonal, 14, focusColour()), dp(6), dp(2), dp(6), dp(2)));
-        focus.addState(new int[]{}, new ColorDrawable(Color.TRANSPARENT));
+        focus.addState(new int[]{},glass ? new ColorDrawable(Color.TRANSPARENT) :
+                new InsetDrawable(rounded(palette.surfaceHigh,18,0),dp(6),dp(2),dp(6),dp(2)));
         final Drawable mask = new InsetDrawable(rounded(Color.WHITE, 14, 0), dp(6), dp(2), dp(6), dp(2));
         final int left = row.getPaddingLeft();
         final int top = row.getPaddingTop();

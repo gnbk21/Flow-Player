@@ -6,12 +6,39 @@ import static org.junit.Assert.*;
 public class FlowStreamPolicyTest {
     private static final String VIDEO = "http://192.0.2.1:8091/flow/play/0123456789abcdef.0123456789abcdef";
 
+    @Test public void recoveryNeedsExactOwnedFileAndKnownClock() {
+        String hash="0123456789abcdef0123456789abcdef01234567";
+        String key="flow:"+hash+":14";
+        assertEquals(hash+"-14.job",FlowStreamPolicy.recoveryJournal(key,VIDEO,93_000,600_000,0));
+        for (String wrong:new String[]{null,"",key+"/../",key+":5", "flow:"+hash+":0"})
+            assertNull(FlowStreamPolicy.recoveryJournal(wrong,VIDEO,93_000,600_000,0));
+        assertNull(FlowStreamPolicy.recoveryJournal(key,"https://example.org",93_000,600_000,0));
+        assertNull(FlowStreamPolicy.recoveryJournal(key,VIDEO,593_000,600_000,0));
+        assertNull(FlowStreamPolicy.recoveryJournal(key,VIDEO,93_000,-1,0));
+        for (int code:new int[]{401,403,404,410,416})
+            assertNull(FlowStreamPolicy.recoveryJournal(key,VIDEO,93_000,600_000,code));
+    }
+
     @Test public void repeatedBreakDoesNotFinishMovie() {
         assertTrue(FlowStreamPolicy.interrupted(VIDEO, 90_000, 600_000));
         assertTrue(FlowStreamPolicy.interrupted(VIDEO, 530_000, 600_000));
         assertFalse(FlowStreamPolicy.interrupted(VIDEO, 592_000, 600_000));
         assertFalse(FlowStreamPolicy.interrupted(VIDEO, 90_000, -1));
         assertFalse(FlowStreamPolicy.interrupted("https://example.org/movie", 90_000, 600_000));
+    }
+
+    @Test public void prematureEndIsNotCompletion() {
+        assertFalse(FlowStreamPolicy.confirmedEnd(12_000, 7200_000));
+        assertFalse(FlowStreamPolicy.confirmedEnd(599_000, -1));
+        assertFalse(FlowStreamPolicy.confirmedEnd(599_000, 520_000));
+        assertFalse(FlowStreamPolicy.confirmedEnd(0, 1_000));
+        assertTrue(FlowStreamPolicy.confirmedEnd(599_000, 600_000));
+        assertTrue(FlowStreamPolicy.confirmedEnd(100, 100));
+    }
+
+    @Test public void denialDoesNotReopenDecoder() {
+        for(int status : new int[]{401,403,404,410,416}) assertTrue(FlowStreamPolicy.stopHttpRecovery(status));
+        for(int status : new int[]{0,408,429,502,503}) assertFalse(FlowStreamPolicy.stopHttpRecovery(status));
     }
 
     @Test public void directVideoOnly() {

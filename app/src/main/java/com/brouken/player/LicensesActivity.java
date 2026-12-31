@@ -36,7 +36,7 @@ public class LicensesActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         Accent.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_licenses);
+        FlowSurface.settingsPage(this,R.layout.activity_licenses);
 
         list = findViewById(R.id.licenses_list);
         textHolder = findViewById(R.id.licenses_text_holder);

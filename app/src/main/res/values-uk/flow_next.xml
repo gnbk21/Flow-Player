@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">Синхронізувати перегляд офлайн</string>
+    <string name="flow_copy_scope">Після повернення до бібліотеки надсилати позицію перегляду нових завантажень цього профілю. Потрібні дозволи на завантаження та редагування.</string>
+    <string name="flow_sync_now">Синхронізувати</string>
+    <string name="flow_copy_conflict">Триває перегляд на іншому екрані або позиція змінилася. Збережено позицію на сервері.</string>
+    <string name="flow_synced">Позицію синхронізовано</string>
+    <string name="flow_no_pending">Немає змін для цього профілю</string>
+    <string name="flow_queue_first">На початок черги</string>
+    <string name="flow_queue_up">Вище</string>
+    <string name="flow_queue_down">Нижче</string>
+    <string name="flow_grid">Постери</string>
+    <string name="flow_list">Список</string>
+    <string name="flow_start_page">Початкова сторінка бібліотеки</string>
+    <string name="flow_compact">Компактна навігація</string>
+    <string name="flow_home_queue">Показувати «Далі»</string>
+    <string name="flow_home_recent">Показувати останні додавання</string>
+    <string name="flow_recent">Нещодавно додано</string>
+    <string name="flow_up_next">Далі</string>
+    <string name="flow_favs">Обране</string>
+    <string name="flow_all">Усі</string>
+    <string name="flow_groups">Колекції</string>
+    <string name="flow_started">Розпочаті</string>
+    <string name="flow_not_watched">Не переглянуто</string>
+    <string name="flow_completed">Переглянуто</string>
+    <string name="flow_newest">Спочатку нові</string>
+    <string name="flow_alpha">Назва</string>
+    <string name="flow_copy_export">Експортувати перевірене відео</string>
+    <string name="flow_export_done">Експорт завершено</string>
+    <string name="flow_export_error">Не вдалося завершити експорт. Перевірте вільне місце й видаліть неповний файл.</string>
+    <string name="flow_auto_switch">Переходити на перевірену копію в разі обриву потоку</string>
+    <string name="flow_local_recovery">Продовження перегляду завантаженої копії</string>
+    <string name="flow_review_progress">Виберіть позицію перегляду</string>
+    <string name="flow_keep_server">Залишити серверну</string>
+    <string name="flow_use_phone">Із цього пристрою</string>
+    <string name="flow_navigation">Навігація</string>
+    <string name="flow_library_first">Під час запуску відкривати бібліотеку Flow</string>
+</resources>

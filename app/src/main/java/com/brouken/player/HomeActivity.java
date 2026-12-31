@@ -1,7 +1,7 @@
 package com.brouken.player;
 
 import android.Manifest;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -95,6 +95,8 @@ public class HomeActivity extends AppCompatActivity {
     private ImageButton searchButton;
     private ImageButton sortButton;
     private ImageButton viewButton;
+    private boolean compactBar;
+    private FlowSurface flowSurface;
     private RecyclerView list;
     private TextView emptyView;
     private Button grantButton;
@@ -132,12 +134,21 @@ public class HomeActivity extends AppCompatActivity {
 
         // after super: AppCompat re-applies the manifest theme in its onCreate
         Accent.apply(this);
-        appliedAccent = Accent.stored(this);
+        appliedAccent = FlowSurface.identity(this);
         appliedNight = AppTheme.isNight(this);
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
         picking = Intent.ACTION_PICK.equals(getIntent().getAction());
 
+        // Opening a URL, picking media and recovering a film never go via the hub.
+        // A library-first launch must not prompt for storage access on startup.
+        if (savedInstanceState==null && Intent.ACTION_MAIN.equals(getIntent().getAction())
+                && getIntent().getData()==null && wantsHome() && !interruptedPlayback()
+                && getSharedPreferences("flow_hub",MODE_PRIVATE).getBoolean("library_first",!BuildConfig.DEBUG)) {
+            startActivity(new Intent(this,FlowLibraryActivity.class).putExtra("launcher",true));
+            finish();
+            return;
+        }
         // before setContentView so the folder list never flashes on the way past
         if (!picking && !wantsHome() && !interruptedPlayback() && savedInstanceState == null
                 && getIntent().getData() == null) {
@@ -147,7 +158,15 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_home);
+        flowSurface=new FlowSurface(this);
+        flowSurface.home(this);
 
+        View flowLibrary = findViewById(R.id.flow_library);
+        flowLibrary.setVisibility(picking ? View.GONE : View.VISIBLE);
+        flowLibrary.setOnClickListener(v -> {
+            if (getIntent().getBooleanExtra("from_library",false)) finish();
+            else FlowLibraryActivity.open(this);
+        });
         upButton = findViewById(R.id.home_up);
         titleView = findViewById(R.id.home_title);
         searchField = findViewById(R.id.home_search);
@@ -183,6 +202,33 @@ public class HomeActivity extends AppCompatActivity {
             network.setVisibility(View.GONE);
             settings.setVisibility(View.GONE);
         }
+
+        // Retain full touch targets and a usable search field in a narrow window.
+        final View bar = findViewById(R.id.home_bar);
+        final View overflow = findViewById(R.id.home_more);
+        overflow.setOnClickListener(anchor -> {
+            androidx.appcompat.widget.PopupMenu menu = new androidx.appcompat.widget.PopupMenu(this, anchor);
+            View[] choices = {sortButton, viewButton, servers, network, settings};
+            for (View action : choices) {
+                if (action == viewButton && (folderId == null || picking)) continue;
+                if (picking && action != sortButton) continue;
+                menu.getMenu().add(action.getContentDescription()).setOnMenuItemClickListener(item -> {
+                    action.performClick();
+                    return true;
+                });
+            }
+            menu.show();
+        });
+        bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
+            boolean compact = r - l < FlowDesign.dp(this, picking ? 356 : 548);
+            if (compactBar == compact) return;
+            compactBar = compact;
+            overflow.setVisibility(compact ? View.VISIBLE : View.GONE);
+            sortButton.setVisibility(compact ? View.GONE : View.VISIBLE);
+            viewButton.setVisibility(!compact && !picking && folderId != null ? View.VISIBLE : View.GONE);
+            for (View action : new View[]{network, servers, settings})
+                action.setVisibility(compact || picking ? View.GONE : View.VISIBLE);
+        });
 
         searchField.addTextChangedListener(new TextWatcher() {
             @Override
@@ -251,7 +297,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // the accent is a theme overlay set at creation; a change needs recreate()
-        if (appliedAccent != null && !appliedAccent.equals(Accent.stored(this))) {
+        if (appliedAccent != null && !appliedAccent.equals(FlowSurface.identity(this))) {
             recreate();
             return;
         }
@@ -330,7 +376,7 @@ public class HomeActivity extends AppCompatActivity {
             Utils.showPlaybackConnectionError(this, true);
             return;
         }
-        final AlertDialog resume = new AlertDialog.Builder(this)
+        final AlertDialog resume = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.resume_title)
                 .setMessage(name)
                 .setNegativeButton(R.string.resume_decline, null)
@@ -663,7 +709,7 @@ public class HomeActivity extends AppCompatActivity {
         }
         setTitleText();
         upButton.setVisibility(folderId != null ? View.VISIBLE : View.GONE);
-        viewButton.setVisibility(folderId != null && !picking ? View.VISIBLE : View.GONE);
+        viewButton.setVisibility(folderId != null && !picking && !compactBar ? View.VISIBLE : View.GONE);
 
         list.setVisibility(rows.isEmpty() ? View.GONE : View.VISIBLE);
         emptyView.setVisibility(nothing && scanned ? View.VISIBLE : View.GONE);
@@ -1389,12 +1435,12 @@ public class HomeActivity extends AppCompatActivity {
         final ScrollView scroll = new ScrollView(this);
         scroll.addView(content);
 
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setView(scroll)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (dialog, button) -> {
                     final int by = Math.max(0, byGroup.getCheckedRadioButtonId());
-                    final boolean reversed = orderGroup.getCheckedRadioButtonId() == 1;
+                    final boolean reversed = ((RadioButton) orderGroup.getChildAt(1)).isChecked();
                     if (foldersShowing) {
                         Sort.setFolders(preferences, Sort.Folders.values()[by]);
                         Sort.setFoldersReversed(preferences, reversed);
@@ -1568,22 +1614,23 @@ public class HomeActivity extends AppCompatActivity {
                         header.setPaddingRelative(gap, header.getPaddingTop(), gap,
                                 header.getPaddingBottom());
                     }
+                    FlowDesign.type((TextView)header,22);
                     return new HeaderHolder(header);
                 case TYPE_FOLDER:
                     return new FolderHolder(
-                            inflater.inflate(R.layout.home_item_folder, parent, false));
+                            flowSurface.item(inflater.inflate(R.layout.home_item_folder, parent, false), false));
                 case TYPE_FOLDER_TILE:
                     return new FolderTileHolder(
-                            inflater.inflate(R.layout.home_tile_folder, parent, false));
+                            flowSurface.item(inflater.inflate(R.layout.home_tile_folder, parent, false), true));
                 case TYPE_VIDEO_TILE:
                     return new VideoTileHolder(
-                            inflater.inflate(R.layout.home_tile_video, parent, false));
+                            flowSurface.item(inflater.inflate(R.layout.home_tile_video, parent, false), true));
                 case TYPE_POSTER_TILE:
                     return new PosterTileHolder(
-                            inflater.inflate(R.layout.home_tile_poster, parent, false));
+                            flowSurface.item(inflater.inflate(R.layout.home_tile_poster, parent, false), true));
                 default:
                     return new VideoHolder(
-                            inflater.inflate(R.layout.home_item_video, parent, false));
+                            flowSurface.item(inflater.inflate(R.layout.home_item_video, parent, false), false));
             }
         }
 
@@ -2115,7 +2162,7 @@ public class HomeActivity extends AppCompatActivity {
                 checked = i;
             }
         }
-        new AlertDialog.Builder(this)
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.home_view)
                 .setSingleChoiceItems(names, checked, (dialog, which) -> {
                     dialog.dismiss();

@@ -145,7 +145,7 @@ public final class AppTheme {
         if (!(activity instanceof AppCompatActivity) || isNight(activity)) {
             return activity;
         }
-        return Accent.themed(new ContextThemeWrapper(activity, android.R.style.Theme_Material),
+        return Accent.themed(new ContextThemeWrapper(activity, R.style.Theme_Player),
                 Accent.stored(activity));
     }
 

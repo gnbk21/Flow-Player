@@ -589,14 +589,14 @@ public class Utils {
 
     static void showPlaybackConnectionError(android.app.Activity activity, boolean offline) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
-        showFocused(new android.app.AlertDialog.Builder(activity)
+        showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(offline ? R.string.playback_offline : R.string.playback_connection_failed)
                 .setMessage(R.string.playback_connection_help)
                 .setNegativeButton(android.R.string.cancel, null)
-                .create(), android.app.AlertDialog.BUTTON_NEGATIVE);
+                .create(), androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE);
     }
 
-    static void watchResumeConnection(android.app.Activity activity, Uri uri, android.app.AlertDialog dialog) {
+    static void watchResumeConnection(android.app.Activity activity, Uri uri, androidx.appcompat.app.AlertDialog dialog) {
         if (!isSupportedNetworkUri(uri)
                 && !com.brouken.player.network.NetworkProvider.isRemote(uri)) return;
         final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -1050,7 +1050,7 @@ public class Utils {
             return false;
         }
     }
-    public static void showFocused(final android.app.AlertDialog dialog, final int button) {
+    public static void showFocused(final androidx.appcompat.app.AlertDialog dialog, final int button) {
         dialog.show();
         // a no-op outside the player or with Classic
         PlayerStyle.dress(dialog);

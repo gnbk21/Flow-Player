@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">Synchroniser la lecture hors connexion</string>
+    <string name="flow_copy_scope">Pour les nouveaux téléchargements de ce profil, envoyer la position au retour à la bibliothèque. Nécessite les droits de téléchargement et de modification.</string>
+    <string name="flow_sync_now">Synchroniser</string>
+    <string name="flow_copy_conflict">Un autre écran est actif ou la position a changé. La position du serveur est conservée.</string>
+    <string name="flow_synced">Position synchronisée</string>
+    <string name="flow_no_pending">Aucune mise à jour en attente pour ce profil</string>
+    <string name="flow_queue_first">Lire en premier</string>
+    <string name="flow_queue_up">Monter</string>
+    <string name="flow_queue_down">Descendre</string>
+    <string name="flow_grid">Affiches</string>
+    <string name="flow_list">Liste</string>
+    <string name="flow_start_page">Page initiale de la bibliothèque</string>
+    <string name="flow_compact">Navigation compacte</string>
+    <string name="flow_home_queue">Afficher la suite</string>
+    <string name="flow_home_recent">Afficher les ajouts récents</string>
+    <string name="flow_recent">Ajouts récents</string>
+    <string name="flow_up_next">À suivre</string>
+    <string name="flow_favs">Favoris</string>
+    <string name="flow_all">Tout</string>
+    <string name="flow_groups">Collections</string>
+    <string name="flow_started">En cours</string>
+    <string name="flow_not_watched">Non vus</string>
+    <string name="flow_completed">Vus</string>
+    <string name="flow_newest">Plus récents en premier</string>
+    <string name="flow_alpha">Titre</string>
+    <string name="flow_copy_export">Exporter la vidéo vérifiée</string>
+    <string name="flow_export_done">Exportation terminée</string>
+    <string name="flow_export_error">Échec de l’exportation. Vérifiez l’espace disponible et supprimez le fichier incomplet.</string>
+    <string name="flow_auto_switch">Passer à la copie vérifiée si le flux s’arrête</string>
+    <string name="flow_local_recovery">Reprise à partir de la copie téléchargée</string>
+    <string name="flow_review_progress">Vérifier la progression</string>
+    <string name="flow_keep_server">Garder le serveur</string>
+    <string name="flow_use_phone">Utiliser cet appareil</string>
+    <string name="flow_navigation">Navigation</string>
+    <string name="flow_library_first">Ouvrir la bibliothèque Flow au démarrage</string>
+</resources>

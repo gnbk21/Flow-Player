@@ -1,7 +1,7 @@
 package com.brouken.player;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.os.Build;
 
@@ -19,7 +19,7 @@ public final class PlaybackError {
                 ? activity.getString(R.string.flow_link_gone) : plainly(activity, error);
         final String details = details(activity, error, engine, uri);
 
-        Utils.showFocused(new AlertDialog.Builder(activity)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.error_title)
                 .setMessage(plain)
                 .setPositiveButton(android.R.string.ok, null)
@@ -28,7 +28,7 @@ public final class PlaybackError {
                 .create(), AlertDialog.BUTTON_POSITIVE);
     }
 
-    private static int status(PlaybackException error) {
+    static int status(PlaybackException error) {
         Throwable cause = error;
         for (int i = 0; i < 6 && cause != null; i++, cause = cause.getCause()) {
             if (cause instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
@@ -119,7 +119,7 @@ public final class PlaybackError {
         image.setPadding(pad, pad, pad, pad);
         image.setBackgroundColor(android.graphics.Color.WHITE);
 
-        Utils.showFocused(new AlertDialog.Builder(activity)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.error_code)
                 .setView(image)
                 .setPositiveButton(android.R.string.ok, null)
@@ -127,7 +127,7 @@ public final class PlaybackError {
     }
 
     private static void showDetails(final Activity activity, final String details) {
-        Utils.showFocused(new AlertDialog.Builder(activity)
+        Utils.showFocused(new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.error_title)
                 .setMessage(details)
                 .setPositiveButton(android.R.string.ok, null)

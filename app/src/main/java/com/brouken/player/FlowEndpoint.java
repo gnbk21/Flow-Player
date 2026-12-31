@@ -14,12 +14,28 @@ final class FlowEndpoint {
                 || uri.getPort()==0 || uri.getPort()>65535 || host.contains("%")
                 || !(uri.getRawPath().isEmpty() || "/".equals(uri.getRawPath()))) throw new IOException();
         if (!"https".equals(uri.getScheme())) {
-            if (!"http".equals(uri.getScheme()) ||
-                    !host.matches("(?:192\\.168|10\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01]))\\.\\d{1,3}\\.\\d{1,3}|127\\.0\\.0\\.1")) {
-                throw new IOException();
-            }
+            if (!"http".equals(uri.getScheme()) || !localLiteral(host)) throw new IOException();
         }
         return uri.getScheme()+"://"+uri.getRawAuthority();
+    }
+
+    // Cleartext is a manually approved LAN exception. Do not resolve untrusted
+    // hostnames to decide whether they qualify.
+    private static boolean localLiteral(String raw) throws IOException {
+        if (raw.startsWith("[") && raw.endsWith("]")) {
+            String address = raw.substring(1, raw.length() - 1);
+            if (!address.matches("[a-fA-F0-9:]+")) return false;
+            byte[] bytes = InetAddress.getByName(address).getAddress();
+            return bytes.length == 16 && (bytes[0] & 0xfe) == 0xfc;
+        }
+        String[] octets = raw.split("\\.", -1);
+        if (octets.length != 4) return false;
+        for (String part : octets) {
+            if (!part.matches("0|[1-9][0-9]{0,2}") || Integer.parseInt(part) > 255) return false;
+        }
+        int a = Integer.parseInt(octets[0]), b = Integer.parseInt(octets[1]);
+        return a == 10 || (a == 192 && b == 168) || (a == 172 && b >= 16 && b <= 31)
+                || raw.equals("127.0.0.1");
     }
 
     static String format(InetAddress ip, int port, byte[] https) {

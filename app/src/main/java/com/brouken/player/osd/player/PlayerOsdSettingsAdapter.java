@@ -58,6 +58,8 @@ public class PlayerOsdSettingsAdapter extends OsdSettingsAdapter {
         if (videoTracks > 1) {
             items.add(createVideoTrackItem());
         }
+        items.add(new SimpleOsdSettingsItem(context.getString(R.string.flow_stream_details),
+                getDrawable(R.drawable.ic_settings_home), position -> listener.onFlowDetails()));
         items.add(createInfoCardItem());
         items.add(createFilmDetailsItem());
         items.add(createAudioTrackItem());
@@ -282,6 +284,7 @@ public class PlayerOsdSettingsAdapter extends OsdSettingsAdapter {
 
         void onBrightnessChange(int level);
 
+        void onFlowDetails();
         void onShowInfoCard();
 
         void onShowFilmDetails();

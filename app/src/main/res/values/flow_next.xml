@@ -1,0 +1,37 @@
+<resources>
+    <string name="flow_copy_sync">Sync offline playback</string>
+    <string name="flow_copy_scope">For new downloads with this profile, send your last position when you return to the library. Requires download and editing access.</string>
+    <string name="flow_sync_now">Sync now</string>
+    <string name="flow_copy_conflict">Another screen is active or progress changed. The server bookmark was kept.</string>
+    <string name="flow_synced">Progress synced</string>
+    <string name="flow_no_pending">No pending updates for this profile</string>
+    <string name="flow_queue_first">Play first in queue</string>
+    <string name="flow_queue_up">Move up</string>
+    <string name="flow_queue_down">Move down</string>
+    <string name="flow_grid">Posters</string>
+    <string name="flow_list">List</string>
+    <string name="flow_start_page">Open Flow library on</string>
+    <string name="flow_compact">Compact navigation</string>
+    <string name="flow_home_queue">Show Up next</string>
+    <string name="flow_home_recent">Show recent additions</string>
+    <string name="flow_recent">Recently added</string>
+    <string name="flow_up_next">Up next</string>
+    <string name="flow_favs">Favorites</string>
+    <string name="flow_all">All</string>
+    <string name="flow_groups">Collections</string>
+    <string name="flow_started">In progress</string>
+    <string name="flow_not_watched">Unwatched</string>
+    <string name="flow_completed">Watched</string>
+    <string name="flow_newest">Newest first</string>
+    <string name="flow_alpha">Title</string>
+    <string name="flow_copy_export">Export verified video</string>
+    <string name="flow_export_done">Export complete</string>
+    <string name="flow_export_error">Could not finish the export. Check free space and remove any incomplete output.</string>
+    <string name="flow_auto_switch">Switch to a verified download if streaming stops</string>
+    <string name="flow_local_recovery">Continuing from your downloaded copy</string>
+    <string name="flow_review_progress">Review playback progress</string>
+    <string name="flow_keep_server">Keep server position</string>
+    <string name="flow_use_phone">Use device position</string>
+    <string name="flow_navigation">Navigation</string>
+    <string name="flow_library_first">Open Flow library on launch</string>
+</resources>

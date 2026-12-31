@@ -1,7 +1,7 @@
 package com.brouken.player.online;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.LayoutInflater;
@@ -69,7 +69,7 @@ public final class ListPicker {
         list.setLayoutManager(new LinearLayoutManager(activity));
         list.addItemDecoration(new Separator(activity));
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(com.brouken.player.AppTheme.panels(activity))
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(com.brouken.player.AppTheme.panels(activity))
                 .setTitle(title)
                 .setView(list)
                 .setNegativeButton(android.R.string.cancel, null);

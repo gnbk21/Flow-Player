@@ -25,6 +25,24 @@ public final class FlowStreamPolicy {
 
     // A decoder may report zero temporarily while rebuilding its index.
     // Re-reading the same range must not count as progress indefinitely.
+    static boolean confirmedEnd(long position, long duration) {
+        return duration > 0 && position >= 0 && position <= duration + 2000
+                && position >= duration - Math.min(2000L, duration / 20);
+    }
+
+    // Only a known direct source may continue locally. A handoff, an expired
+    // grant or a near-end demuxer error must stay on the normal recovery path.
+    static String recoveryJournal(String key,String address,long position,long duration,int status) {
+        if (key==null || !key.matches("flow:(?:[a-f0-9]{40}|[a-f0-9]{64}):[1-9][0-9]{0,8}")
+                || stopHttpRecovery(status) || position<=0 || position>Integer.MAX_VALUE
+                || !interrupted(address,position,duration)) return null;
+        return key.substring(5).replace(':','-')+".job";
+    }
+
+    static boolean stopHttpRecovery(int status) {
+        return status >= 400 && status < 500 && status != 408 && status != 429;
+    }
+
     static final class Progress {
         private final long timeout;
         private long last, buffered, position;

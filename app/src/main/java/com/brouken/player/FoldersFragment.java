@@ -102,7 +102,7 @@ public class FoldersFragment extends PreferenceFragmentCompat {
     }
 
     private void confirmRemove(final Uri uri) {
-        new AlertDialog.Builder(requireContext())
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setTitle(describe(uri))
                 .setMessage(R.string.pref_folders_remove_confirm)
                 .setNegativeButton(android.R.string.cancel, null)

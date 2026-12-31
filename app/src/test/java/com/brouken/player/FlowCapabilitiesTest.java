@@ -12,6 +12,19 @@ public class FlowCapabilitiesTest {
                 .put("features", new JSONArray().put("progress").put("sessions").put("future_feature"));
     }
 
+    @Test public void permissionsFailClosed() throws Exception {
+        JSONObject source = proposed();
+        assertFalse(FlowCapabilities.read(source).offline);
+        source.getJSONArray("features").put("device_shelf_edit");
+        assertFalse(FlowCapabilities.read(source).editShelf);
+        source.getJSONArray("features").put("device_shelf").put("device_offline");
+        assertTrue(FlowCapabilities.read(source).editShelf);
+        assertTrue(FlowCapabilities.read(source).offline);
+        source.put("paired_devices", false);
+        assertFalse(FlowCapabilities.read(source).offline);
+        assertFalse(FlowCapabilities.read(source).editShelf);
+    }
+
     @Test public void previousServerKeepsGuestHandoffSeparate() throws Exception {
         JSONObject previous = new JSONObject().put("version", 1).put("paired_devices", false)
                 .put("features", new JSONArray().put("caption_choices").put("file_handoff").put("caption_attachment"));

@@ -1,7 +1,7 @@
 package com.brouken.player.online;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -98,7 +98,7 @@ public final class FilmPanel {
         scroll.addView(column, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(com.brouken.player.AppTheme.panels(activity))
+        final AlertDialog.Builder builder = new com.google.android.material.dialog.MaterialAlertDialogBuilder(com.brouken.player.AppTheme.panels(activity))
                 .setView(scroll)
                 .setNegativeButton(R.string.web_close, (dialog, which) -> {
                     if (onClose != null) {

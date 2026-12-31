@@ -12,7 +12,7 @@ import androidx.lifecycle.LifecycleOwner;
 import java.util.ArrayDeque;
 import java.util.LinkedHashSet;
 
-/** Foreground, opt-in diagnostics only. Never connect to, or persist, a discovered endpoint. */
+/** Foreground discovery. Selection fills the pairing form without sending credentials. */
 final class FlowDiscovery implements NsdManager.DiscoveryListener, DefaultLifecycleObserver {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final LinkedHashSet<String> addresses = new LinkedHashSet<>();
@@ -30,10 +30,19 @@ final class FlowDiscovery implements NsdManager.DiscoveryListener, DefaultLifecy
     private FlowDiscovery(FragmentActivity owner) {
         this.owner = owner;
         manager = owner.getSystemService(NsdManager.class);
-        dialog = new AlertDialog.Builder(owner)
+        dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(owner)
                 .setTitle(R.string.flow_discovery)
                 .setMessage(R.string.flow_searching)
-                .setPositiveButton(android.R.string.ok, null).create();
+                .setNeutralButton(R.string.flow_connect, (d,w) -> select())
+                .setPositiveButton(android.R.string.cancel, null).create();
+    }
+
+    private void select() {
+        String[] targets = addresses.toArray(new String[0]);
+        if (targets.length == 0) { FlowConnection.show(owner); return; }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(owner).setTitle(R.string.flow_discovery)
+            .setItems(targets,(dialog,which) -> FlowConnection.show(owner,targets[which]))
+            .setNegativeButton(android.R.string.cancel,null).show();
     }
 
     private void start() {
